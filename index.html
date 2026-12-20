@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工程数学 · 常微分方程问答题（第 1–3 章）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231558d6'/%3E%3Ccircle cx='20' cy='20' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M20 7v26M7 20h26' stroke='white' stroke-width='1' opacity='.45'/%3E%3Ccircle cx='20' cy='20' r='2' fill='white'/%3E%3C/svg%3E">
+<style>
+
+  :root{
+    --ink:#0f2338;
+    --ink-2:#39516a;
+    --muted:#71869a;
+    --line:#dbe4ed;
+    --blue:#1558d6;
+    --blue-dark:#0d3f9e;
+    --teal:#0a9c9c;
+    --green:#0f7a55;
+    --red:#bf3b2f;
+    --amber:#b7791f;
+    --paper:#ffffff;
+    --shadow:0 24px 60px -32px rgba(15,35,56,.42), 0 2px 8px rgba(15,35,56,.04);
+    --mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1100px 560px at 12% -8%, #e2edf9 0%, transparent 62%),
+      radial-gradient(900px 520px at 108% 4%, #e3f2ef 0%, transparent 58%),
+      #f2f6fa;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(15,35,56,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,35,56,.045) 1px, transparent 1px);
+    background-size:28px 28px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 78%);
+    mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 78%);
+    z-index:0;
+  }
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .shell{position:relative;z-index:1;width:min(920px,100%);margin:0 auto;padding:26px 22px 56px}
+  .screen[hidden]{display:none !important}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#123a63,#1558d6);display:grid;place-items:center;box-shadow:0 10px 22px -10px rgba(21,88,214,.7)}
+  .brand-text strong{display:block;font-size:15px;letter-spacing:.02em;line-height:1.3}
+  .brand-text span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em;font-family:var(--mono);text-transform:uppercase}
+  .top-meta{font-size:11.5px;color:var(--muted);letter-spacing:.08em;font-family:var(--mono);white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{padding:6px 4px 28px}
+  .eyebrow{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--blue);margin:0 0 14px;text-transform:uppercase}
+  .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+  .hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.18;letter-spacing:-.015em;margin:0 0 16px;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--blue);white-space:nowrap}
+  .lead{max-width:640px;margin:0 0 22px;color:var(--ink-2);font-size:14.5px;line-height:1.8}
+  .stats{display:flex;flex-wrap:wrap;gap:9px}
+  .stat{display:flex;align-items:baseline;gap:7px;padding:9px 14px;border-radius:11px;border:1px solid rgba(15,35,56,.09);background:rgba(255,255,255,.72);backdrop-filter:blur(6px)}
+  .stat b{font-family:var(--mono);font-size:17px;line-height:1.2;letter-spacing:-.02em}
+  .stat span{font-size:11.5px;color:var(--muted)}
+
+  /* ---------- panels ---------- */
+  .panel{background:var(--paper);border:1px solid rgba(15,35,56,.08);border-radius:22px;box-shadow:var(--shadow);padding:26px;margin-bottom:16px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .panel-head h2{font-size:13px;letter-spacing:.08em;color:var(--ink-2);margin:0;font-weight:700}
+  .panel-head .meta{font-size:11.5px;color:var(--muted)}
+  .mini-actions{display:flex;gap:4px}
+  .minibtn{background:none;border:0;color:var(--muted);font-size:12px;padding:4px 9px;border-radius:7px;cursor:pointer;transition:.15s}
+  .minibtn:hover{color:var(--blue);background:#eef4ff}
+
+  /* ---------- modes ---------- */
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+  .mode-card{position:relative;text-align:left;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:#fbfdff;cursor:pointer;transition:border-color .18s, background .18s, box-shadow .18s;font-family:inherit;color:inherit}
+  .mode-card:hover{border-color:#b9cde4}
+  .mode-card.is-active{border-color:var(--blue);background:linear-gradient(180deg,#f8fbff,#eef4ff);box-shadow:0 0 0 3px rgba(21,88,214,.08)}
+  .mode-card::after{content:"";position:absolute;top:17px;right:17px;width:15px;height:15px;border-radius:50%;border:1.5px solid #c6d4e3;background:#fff;transition:.18s}
+  .mode-card.is-active::after{border-color:var(--blue);background:radial-gradient(circle,#1558d6 0 4.5px,#fff 4.8px)}
+  .mode-name{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:5px}
+  .mode-desc{display:block;font-size:12.5px;color:var(--muted);padding-right:14px}
+  .pill{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;padding:2px 7px;border-radius:999px;background:#e5eeff;color:var(--blue);text-transform:uppercase}
+
+  /* ---------- chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--ink-2);cursor:pointer;transition:border-color .15s, background .15s, color .15s;font-family:inherit}
+  .chip:hover{border-color:#b9cde4}
+  .chip::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;border:1.5px solid #c6d4e3;background:#fff;display:grid;place-items:center;font-size:10px;line-height:1;color:#fff;transition:.15s}
+  .chip[aria-pressed="true"]{border-color:rgba(21,88,214,.45);background:#f4f8ff;color:var(--blue)}
+  .chip[aria-pressed="true"]::before{content:"✓";background:var(--blue);border-color:var(--blue)}
+  .chip .num{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .chip .count{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:6px;background:#eef3f8;color:var(--muted)}
+  .chip[aria-pressed="true"] .count{background:#e2ecff;color:var(--blue)}
+
+  /* ---------- start bar ---------- */
+  .startbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:20px;border-top:1px dashed var(--line);flex-wrap:wrap}
+  .switch{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);cursor:pointer;user-select:none}
+  .switch input{position:absolute;opacity:0;width:0;height:0}
+  .switch .track{position:relative;width:38px;height:22px;border-radius:999px;background:#d7e1ec;transition:.2s;flex:none}
+  .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:.2s}
+  .switch input:checked + .track{background:var(--blue)}
+  .switch input:checked + .track::after{transform:translateX(16px)}
+  .start-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .start-meta{font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .best{margin:14px 0 0;font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .kbd-hint{text-align:center;font-size:11.5px;color:#93a6b8;margin:22px 0 0;font-family:var(--mono);letter-spacing:.03em}
+  .foot{text-align:center;font-size:11px;color:#a3b3c2;margin:10px 0 0}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:14px;font-weight:600;border-radius:12px;border:1px solid transparent;padding:12px 20px;cursor:pointer;transition:transform .15s, box-shadow .15s, border-color .15s, background .15s;white-space:nowrap}
+  .btn-primary{background:linear-gradient(135deg,#1558d6,#0b48b3);color:#fff;box-shadow:0 10px 24px -12px rgba(21,88,214,.8)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px -12px rgba(21,88,214,.85)}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+  .btn-ghost:hover{border-color:#b9cde4;background:#f8fbff}
+  .linkbtn{background:none;border:0;color:var(--muted);font-family:inherit;font-size:12.5px;cursor:pointer;padding:6px 9px;border-radius:8px;transition:.15s}
+  .linkbtn:hover{color:var(--ink);background:rgba(15,35,56,.05)}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .quiz-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .mode-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;padding:4px 9px;border-radius:7px;background:#0f2a43;color:#fff}
+  .counter{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.02em}
+  .counter b{font-size:16px;color:var(--ink)}
+  .live{font-family:var(--mono);font-size:11.5px;display:inline-flex;gap:8px;padding:3px 9px;border-radius:7px;background:#fff;border:1px solid var(--line)}
+  .live .ok{color:var(--green)}
+  .live .no{color:var(--red)}
+  .quiz-tools{display:flex;align-items:center;gap:5px}
+  .timer{font-family:var(--mono);font-size:12px;color:var(--muted);padding:5px 11px;background:#fff;border:1px solid var(--line);border-radius:999px;letter-spacing:.06em}
+  .progress{height:6px;border-radius:999px;background:#e4ecf4;overflow:hidden;margin-bottom:18px}
+  #progressFill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1558d6,#0a9c9c);transition:width .3s ease}
+  .qcard{background:var(--paper);border:1px solid rgba(15,35,56,.08);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,3.6vw,34px)}
+  .qcard.enter{animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .q-tags{display:flex;align-items:center;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+  .sec-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:4px 8px;border-radius:7px;background:#0f2a43;color:#fff;white-space:nowrap}
+  .ch-tag{font-size:10.5px;letter-spacing:.05em;color:var(--muted);padding:4px 9px;border-radius:7px;background:#f0f4f8;white-space:nowrap}
+  .qtext{font-size:clamp(17px,2.2vw,20px);line-height:1.7;font-weight:650;margin:0 0 20px;letter-spacing:.005em}
+  .options{display:flex;flex-direction:column;gap:10px}
+  .option{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font-family:inherit;font-size:14.5px;line-height:1.65;color:var(--ink);padding:13px 16px;border-radius:13px;border:1.5px solid #e0e8f0;background:#fdfeff;cursor:pointer;transition:border-color .15s, background .15s, transform .15s, box-shadow .15s}
+  .option:hover:not(:disabled){border-color:#a9c1dd;background:#f7faff;transform:translateX(2px)}
+  .option:disabled{cursor:default}
+  .option .badge{flex:none;width:28px;height:28px;border-radius:8px;background:#eef3f8;color:#51677d;font-family:var(--mono);font-size:12.5px;font-weight:700;display:grid;place-items:center;transition:.15s}
+  .option .opt-text{flex:1;padding-top:2px}
+  .option .mark{flex:none;font-size:14px;font-weight:700;padding-top:3px;opacity:0;transition:opacity .15s}
+  .option.selected{border-color:var(--blue);background:#f5f9ff;box-shadow:0 0 0 3px rgba(21,88,214,.08)}
+  .option.selected .badge{background:var(--blue);color:#fff}
+  .option.correct{border-color:#1a9a6c;background:#f3fbf7}
+  .option.correct .badge{background:#1a9a6c;color:#fff}
+  .option.correct .mark{opacity:1;color:#1a9a6c}
+  .option.wrong{border-color:#d2564a;background:#fdf5f4}
+  .option.wrong .badge{background:#d2564a;color:#fff}
+  .option.wrong .mark{opacity:1;color:#d2564a}
+  .option.dim{opacity:.48}
+  .feedback{margin-top:18px;border-radius:14px;padding:15px 18px;border:1px solid;animation:rise .22s ease both}
+  .feedback.good{background:#f2fbf7;border-color:#c7e8d9}
+  .feedback.bad{background:#fdf5f4;border-color:#f0cfcb}
+  .feedback-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin-bottom:6px;flex-wrap:wrap}
+  .feedback.good .feedback-title{color:var(--green)}
+  .feedback.bad .feedback-title{color:#a9342a}
+  .feedback-title .ref{font-weight:400;font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+  .feedback p{margin:0;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+  .feedback .ans{font-weight:700;color:var(--ink)}
+  .qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+  .navhint{flex:1;text-align:center;font-size:11px;color:#93a6b8;font-family:var(--mono);letter-spacing:.04em}
+
+  /* ---------- result ---------- */
+  #result .panel:first-of-type{margin-top:0}
+  .result-hero{display:flex;align-items:center;gap:clamp(22px,5vw,42px);background:#fff;border:1px solid rgba(15,35,56,.08);border-radius:22px;box-shadow:var(--shadow);padding:clamp(22px,4vw,34px);margin-bottom:16px;flex-wrap:wrap}
+  .ring{--pct:0;--ring:#1558d6;position:relative;flex:none;width:clamp(140px,24vw,176px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ring) calc(var(--pct) * 1%), #e8eff6 0);display:grid;place-items:center}
+  .ring-inner{position:absolute;inset:11px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center;box-shadow:inset 0 0 0 1px #eef3f8}
+  .ring-inner strong{display:block;font-family:var(--mono);font-size:clamp(34px,6vw,44px);line-height:1;letter-spacing:-.04em}
+  .ring-inner span{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.18em;margin-top:5px;font-family:var(--mono)}
+  .score-copy{flex:1;min-width:240px}
+  .score-copy h1{font-size:clamp(21px,3vw,27px);line-height:1.35;margin:0 0 8px;letter-spacing:-.01em}
+  .score-copy .lead{margin:0 0 16px;font-size:13.5px;line-height:1.7}
+  .score-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .sc{display:inline-flex;align-items:baseline;gap:5px;font-size:11.5px;color:var(--muted);padding:6px 11px;border-radius:9px;background:#f5f8fb;border:1px solid #e9eff5}
+  .sc b{font-family:var(--mono);font-size:15px;color:var(--ink)}
+  .sc.ok b{color:var(--green)}
+  .sc.no b{color:var(--red)}
+  .sc.blank b{color:var(--amber)}
+  .muted-small{font-size:11.5px;color:var(--muted)}
+  .breakdown{display:flex;flex-direction:column;gap:11px}
+  .brow{display:grid;grid-template-columns:minmax(120px,170px) 1fr 58px;gap:12px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+  .bname{display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bdot{flex:none;width:7px;height:7px;border-radius:50%;background:#b8c8d8}
+  .bdot.high{background:#1a9a6c}
+  .bdot.mid{background:#1558d6}
+  .bdot.low{background:#d2564a}
+  .btrack{height:8px;border-radius:999px;background:#eaf1f7;overflow:hidden}
+  .bfill{display:block;height:100%;border-radius:999px;background:#1558d6;transition:width .5s ease}
+  .bfill.high{background:linear-gradient(90deg,#0f7a55,#1a9a6c)}
+  .bfill.mid{background:linear-gradient(90deg,#1558d6,#0a9c9c)}
+  .bfill.low{background:linear-gradient(90deg,#b5372b,#d2564a)}
+  .bnum{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
+  .review{display:flex;flex-direction:column;gap:12px}
+  .rcard{border:1px solid var(--line);border-radius:15px;padding:16px 18px;background:#fdfeff}
+  .rcard-head{display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap}
+  .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 8px;border-radius:6px;font-weight:700}
+  .tag-wrong{background:#fdeceb;color:#a9342a}
+  .tag-blank{background:#fdf6e7;color:#96620f}
+  .rcard .q{font-size:14px;font-weight:650;line-height:1.65;margin:0 0 12px}
+  .answer-row{display:flex;flex-direction:column;gap:5px;font-size:12.5px;margin-bottom:10px}
+  .answer-row .line{display:flex;gap:9px;align-items:baseline}
+  .answer-row .lbl{flex:none;color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;width:52px}
+  .answer-row .bad-ans{color:#a9342a}
+  .answer-row .good-ans{color:var(--green);font-weight:600}
+  .answer-row .none{color:var(--muted)}
+  .rcard .exp{font-size:12.5px;line-height:1.75;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:10px;margin:0}
+  .perfect{padding:26px;text-align:center;border-radius:14px;background:#f2fbf7;border:1px solid #c7e8d9}
+  .perfect strong{display:block;font-size:16px;color:var(--green);margin-bottom:4px}
+  .perfect span{font-size:12.5px;color:var(--ink-2)}
+  .result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .result-actions .btn-primary{flex:1;min-width:180px}
+  .result-note{font-size:11px;color:#93a6b8;margin:12px 2px 0;font-family:var(--mono)}
+
+  @media (max-width:700px){
+    .shell{padding:20px 14px 44px}
+    .modes{grid-template-columns:1fr}
+    .panel{padding:20px;border-radius:18px}
+    .qcard{padding:20px 18px;border-radius:18px}
+    .option{font-size:14px;padding:12px 13px}
+    .top-meta{display:none}
+    .brow{grid-template-columns:minmax(96px,120px) 1fr 52px;font-size:11.5px}
+    .qnav .btn{padding:11px 15px;font-size:13px}
+    .navhint{display:none}
+    .result-hero{padding:22px;justify-content:center;text-align:center}
+    .score-copy{min-width:0}
+    .score-chips{justify-content:center}
+    .result-actions .btn{flex:1;min-width:130px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+
+  /* ---------- 多选 ---------- */
+  .option.multi .badge{border-radius:7px}
+  .multi-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
+  .multi-hint{font-size:12px;color:var(--muted)}
+
+  /* ---------- 题库切换 tabs ---------- */
+  .lib-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:#e6eef7;margin:0 0 22px;flex-wrap:wrap}
+  .lib-tab{border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:650;color:var(--ink-2);padding:8px 14px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s,box-shadow .15s}
+  .lib-tab:hover{color:var(--blue)}
+  .lib-tab.is-active{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(15,35,56,.12)}
+  .lib-tab .tnum{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:6px;background:#d7e4f2;color:var(--ink-2)}
+  .lib-tab.is-active .tnum{background:#e2ecff;color:var(--blue)}
+
+  /* ---------- 大题首页 / 速记表 ---------- */
+  .essay-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .essay-actions .switch{margin-left:auto}
+  .essay-progress-line{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);font-family:var(--mono)}
+  .essay-progress-track{flex:1;min-width:120px;height:8px;border-radius:999px;background:#eaf1f7;overflow:hidden}
+  .essay-progress-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1558d6,#0a9c9c);transition:width .4s}
+  .cheat-list{display:flex;flex-direction:column;gap:8px}
+  .cheat-row{border:1px solid var(--line);border-radius:13px;background:#fdfeff;overflow:hidden}
+  .cheat-row[open]{border-color:#c9dcf3;background:#fff}
+  .cheat-row summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:flex-start;gap:10px}
+  .cheat-row summary::-webkit-details-marker{display:none}
+  .cheat-no{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:#0f2a43;border-radius:7px;padding:2px 6px;flex:none;margin-top:2px}
+  .cheat-main{flex:1;min-width:0;display:block}
+  .cheat-title{display:block;font-size:13.5px;font-weight:650;color:var(--ink);line-height:1.5}
+  .cheat-kw{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cheat-state{font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:6px;flex:none;white-space:nowrap}
+  .state-new{background:#eef3f8;color:var(--muted)}
+  .state-mid{background:#fdf6e7;color:#96620f}
+  .state-low{background:#fdeceb;color:#a9342a}
+  .state-high{background:#e8f7ef;color:var(--green)}
+  .cheat-body{padding:2px 14px 14px 14px}
+  .block-h{font-size:10.5px;letter-spacing:.1em;color:var(--muted);font-family:var(--mono);margin:12px 0 5px}
+  .kw-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .kwc{font-size:12px;line-height:1.45;padding:4px 9px;border-radius:999px;background:#eef4ff;color:#164a9e;border:1px solid #d5e3fb}
+  .ans-list{margin:4px 0 0;padding-left:20px;font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+  .ans-list li{margin-bottom:6px}
+  .essay-variants{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin:0 0 14px}
+  .essay-hint{font-size:12px;color:var(--muted);font-family:var(--mono);margin:0 0 16px}
+  .essay-front-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .rate-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .rate-btn{display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:13.5px;font-weight:650;padding:12px 10px;border-radius:12px;border:1.5px solid;cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .rate-btn:hover{transform:translateY(-1px)}
+  .rate-btn kbd{font-family:var(--mono);font-size:10px;opacity:.55;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+  .rate-0{background:#fdf5f4;border-color:#f0cfcb;color:#a9342a}
+  .rate-1{background:#fdf8ec;border-color:#f0e0bd;color:#96620f}
+  .rate-2{background:#f2fbf7;border-color:#c7e8d9;color:var(--green)}
+  .tpl-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+  .tpl-table td{border-top:1px dashed var(--line);padding:10px 4px;vertical-align:top}
+  .tpl-table tr:first-child td{border-top:0}
+  .tpl-table td:first-child{white-space:nowrap;font-weight:650;color:var(--ink);padding-right:16px}
+  @media (max-width:700px){
+    .rate-bar{grid-template-columns:1fr}
+    .rate-btn{padding:11px}
+    .tpl-table td:first-child{white-space:normal}
+    .essay-actions .switch{margin-left:0}
+  }
+
+
+  /* ---------- ODE Q&A additions ---------- */
+  .qa-item{background:var(--paper);border:1px solid rgba(15,35,56,.08);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,3.6vw,34px);margin-bottom:16px}
+  .qa-item[hidden]{display:none !important}
+  .qa-tags{display:flex;align-items:center;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+  .qa-no{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:4px 8px;border-radius:7px;background:#0f2a43;color:#fff;white-space:nowrap}
+  .qa-ch{font-size:10.5px;letter-spacing:.05em;color:var(--muted);padding:4px 9px;border-radius:7px;background:#f0f4f8;white-space:nowrap}
+  .qa-bloom{font-family:var(--mono);font-size:10.5px;padding:4px 8px;border-radius:7px;background:#eef4ff;color:#164a9e;white-space:nowrap}
+  .qa-type{font-size:10.5px;color:var(--muted);padding:4px 9px;border-radius:7px;background:#f0f4f8;white-space:nowrap}
+  .qa-diff{font-size:11px;color:#b7791f;letter-spacing:.06em;white-space:nowrap}
+  .qa-title{font-size:12px;color:var(--muted);margin:0 0 12px;font-family:var(--mono);letter-spacing:.02em}
+  .qa-q{font-size:clamp(15px,1.9vw,16.5px);line-height:1.85;color:var(--ink);margin:0}
+  .qa-q p{margin:0 0 10px;font-weight:500;font-size:14.5px;line-height:1.85}
+  .qa-q p:last-child{margin-bottom:0}
+  .qa-q p.stem{font-weight:650;font-size:clamp(16px,2.1vw,18px)}
+  .opt-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .opt-line{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.7;color:var(--ink);padding:10px 12px;border-radius:10px;border:1px solid #e6edf4;background:#fbfdff}
+  .opt-badge{flex:none;min-width:24px;height:24px;padding:0 4px;border-radius:6px;background:#eef3f8;color:#51677d;font-family:var(--mono);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+  .subqs{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:14.5px;line-height:1.75;color:var(--ink)}
+  .subqs div{padding:8px 12px;border-radius:10px;background:#f7faff;border:1px solid #e6eef7}
+  .qa-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .qa-hint{font-size:11.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.03em}
+  .qa-answer{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px;animation:rise .22s ease both}
+  .qa-answer[hidden]{display:none !important}
+  .ans-box{background:#f2fbf7;border:1px solid #c7e8d9;border-radius:14px;padding:15px 18px;margin-bottom:10px}
+  .ans-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;color:var(--green);margin-bottom:8px}
+  .ans-box p{margin:0 0 8px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+  .ans-box p:last-child{margin-bottom:0}
+  .exp-box{background:#f7faff;border:1px solid #d9e6f7;border-radius:14px;padding:15px 18px}
+  .exp-title{font-size:11px;letter-spacing:.1em;color:var(--muted);font-family:var(--mono);margin-bottom:8px}
+  .exp-list{margin:0;padding-left:20px;font-size:13px;line-height:1.85;color:var(--ink-2)}
+  .exp-list li{margin-bottom:5px}
+  .exp-list li:last-child{margin-bottom:0}
+  .center-eq{text-align:center;font-family:var(--mono);font-size:15px;background:#f7faff;border:1px solid #e6eef7;border-radius:10px;padding:10px 12px;margin:8px 0 10px;color:var(--ink)}
+  @media (max-width:700px){
+    .qa-foot{align-items:flex-start;flex-direction:column}
+    .qa-hint{line-height:1.5}
+  }
+
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="9.5" stroke="#fff" stroke-width="2"/>
+          <path d="M20 6.5v27M6.5 20h27" stroke="#fff" stroke-width="1" opacity=".45"/>
+          <circle cx="20" cy="20" r="2.2" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>工程数学 · 常微分方程问答题</strong>
+        <span>Engineering Math · ODE Q&amp;A</span>
+      </div>
+    </div>
+    <div class="top-meta" id="topMeta">题库 12 题 · 第 1–3 章 ODE</div>
+  </header>
+
+  <section class="screen" id="screen-home">
+    <div class="hero">
+      <p class="eyebrow">工程数学 · 第 1–3 章 ODE 考前复习</p>
+      <h1>把 12 道 ODE 问答题，<br>练成 <em>解题手感</em></h1>
+      <p class="lead">依据《工程数学 1–3 章 ODE 考前精解》的 24 道母题命制，覆盖一阶微分方程、二阶线性微分方程、高阶线性方程与微分方程组。全部为问答题：先自己写出解答，再点「查看答案」核对参考答案与解析。</p>
+      <div class="stats">
+        <span class="stat"><b>12</b><span>道问答题</span></span>
+        <span class="stat"><b>3</b><span>个章节</span></span>
+        <span class="stat"><b>L1–L6</b><span>认知层次</span></span>
+        <span class="stat"><b>可选</b><span>查看 / 隐藏答案</span></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>答案显示</h2>
+        <span class="meta" id="answerMeta">答案已隐藏 · 先自己作答</span>
+      </div>
+      <div class="essay-actions">
+        <button type="button" class="btn btn-primary" id="showAllBtn">全部显示答案</button>
+        <button type="button" class="btn btn-ghost" id="hideAllBtn">全部隐藏答案</button>
+      </div>
+      <p class="kbd-hint" style="margin:12px 0 0">答案默认隐藏；每题可单独「查看答案 / 收起答案」，显示状态自动保存在本机浏览器。</p>
+      <div class="panel-head" style="margin-top:22px">
+        <h2>按章节筛选</h2>
+        <span class="meta" id="filterMeta">显示 12 / 12 题</span>
+      </div>
+      <div class="chips" id="chapterChips"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>题目列表</h2>
+        <span class="meta">点击每题下方按钮查看 / 收起答案</span>
+      </div>
+      <div id="qlist"></div>
+    </div>
+
+    <p class="kbd-hint">提示：答案默认隐藏，可单题切换，也可用上方按钮一键全部显示 / 隐藏</p>
+    <p class="foot">依据《工程数学 1–3 章 ODE 考前精解》考点命制，仅供期末复习使用</p>
+  </section>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    "no": "01",
+    "chapter": "第1章",
+    "bloom": "L1 记忆",
+    "type": "选择题",
+    "diff": 1,
+    "title": "一阶 ODE 类型与解法对应",
+    "q": "<p class=\"stem\">关于一阶微分方程的常见类型与解法，下列对应<strong>正确</strong>的是：</p>\n<div class=\"opt-list\">\n<div class=\"opt-line\"><span class=\"opt-badge\">A</span><span>齐次方程 y′ = f(y/x)，令 u = x/y 化为可分离变量方程</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">B</span><span>恰当方程 M dx + N dy = 0 的充要条件是 ∂M/∂x = ∂N/∂y</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">C</span><span>伯努利方程 y′ + p(x)y = f(x)y<sup>n</sup>（n ≠ 0, 1），令 u = y<sup>1−n</sup> 化为一阶线性方程</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">D</span><span>一阶线性方程 y′ + p(x)y = q(x) 的积分因子为 μ = e<sup>∫q(x)dx</sup></span></div>\n</div>",
+    "ans": "<p><strong>正确答案：C</strong></p>\n<p>伯努利方程两边除以 y<sup>n</sup> 得 y<sup>−n</sup>y′ + p(x)y<sup>1−n</sup> = f(x)，令 u = y<sup>1−n</sup>，则 u′ = (1−n)y<sup>−n</sup>y′，化为 u′ + (1−n)p(x)u = (1−n)f(x)，即一阶线性方程。</p>",
+    "exp": [
+      "考点：一阶 ODE 六类标准型与核心换元 / 判定条件。",
+      "干扰项分析：A 应为令 u = y/x（设 y = ux）；B 应为 ∂M/∂y = ∂N/∂x；D 积分因子应为 μ = e<sup>∫p(x)dx</sup>，不是 q(x)。",
+      "认知层次说明：L1 记忆，考查标准型与解法的直接回忆。"
+    ],
+    "exp_html": "<li>考点：一阶 ODE 六类标准型与核心换元 / 判定条件。</li><li>干扰项分析：A 应为令 u = y/x（设 y = ux）；B 应为 ∂M/∂y = ∂N/∂x；D 积分因子应为 μ = e<sup>∫p(x)dx</sup>，不是 q(x)。</li><li>认知层次说明：L1 记忆，考查标准型与解法的直接回忆。</li>"
+  },
+  {
+    "no": "02",
+    "chapter": "第2·3章",
+    "bloom": "L1 记忆",
+    "type": "选择题",
+    "diff": 1,
+    "title": "特征根与通解形式对应",
+    "q": "<p class=\"stem\">关于特征根与通解形式的对应，下列<strong>正确</strong>的是：</p>\n<div class=\"opt-list\">\n<div class=\"opt-line\"><span class=\"opt-badge\">A</span><span>常系数方程二重实根 λ：y = c₁e<sup>λx</sup> + c₂e<sup>λx</sup></span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">B</span><span>常系数方程相异实根 λ₁ ≠ λ₂：y = c₁e<sup>λ₁x</sup> + c₂e<sup>λ₂x</sup></span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">C</span><span>常系数方程共轭复根 p ± iq：y = e<sup>qx</sup>(c₁cos px + c₂sin px)</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">D</span><span>欧拉-柯西方程二重实根 m：y = (c₁ + c₂x)x<sup>m</sup></span></div>\n</div>",
+    "ans": "<p><strong>正确答案：B</strong></p>\n<p>相异实根直接对应两个指数解：y = c₁e<sup>λ₁x</sup> + c₂e<sup>λ₂x</sup>。</p>",
+    "exp": [
+      "考点：常系数齐次线性方程与欧拉-柯西方程的特征根—通解对应。",
+      "干扰项分析：A 二重根应乘 x，得 (c₁ + c₂x)e<sup>λx</sup>；C 实部虚部写反，应为 e<sup>px</sup>(c₁cos qx + c₂sin qx)；D 欧拉-柯西重根乘 ln x，应为 (c₁ + c₂ln x)x<sup>m</sup>。",
+      "认知层次说明：L1 记忆，考查公式的准确再认。"
+    ],
+    "exp_html": "<li>考点：常系数齐次线性方程与欧拉-柯西方程的特征根—通解对应。</li><li>干扰项分析：A 二重根应乘 x，得 (c₁ + c₂x)e<sup>λx</sup>；C 实部虚部写反，应为 e<sup>px</sup>(c₁cos qx + c₂sin qx)；D 欧拉-柯西重根乘 ln x，应为 (c₁ + c₂ln x)x<sup>m</sup>。</li><li>认知层次说明：L1 记忆，考查公式的准确再认。</li>"
+  },
+  {
+    "no": "03",
+    "chapter": "第1章",
+    "bloom": "L2 理解",
+    "type": "选择题",
+    "diff": 1,
+    "title": "一阶方程类型判别",
+    "q": "<p class=\"stem\">下列一阶方程中，属于<strong>伯努利方程</strong>的是：</p>\n<div class=\"opt-list\">\n<div class=\"opt-line\"><span class=\"opt-badge\">A</span><span>y′ + y = x²</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">B</span><span>y′ = (x + y)/(x − y)</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">C</span><span>(2xy + 3)dx + (x² − 4y)dy = 0</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">D</span><span>y′ + (1/x)y = (1/x)y³</span></div>\n</div>",
+    "ans": "<p><strong>正确答案：D</strong></p>\n<p>D 形如 y′ + p(x)y = f(x)y<sup>n</sup>，其中 n = 3，是伯努利方程。</p>",
+    "exp": [
+      "考点：一阶方程类型判别。",
+      "干扰项分析：A 是一阶线性非齐次方程；B 右端化为 (1 + y/x)/(1 − y/x)，是齐次方程；C 满足 ∂M/∂y = 2x = ∂N/∂x，是恰当方程。",
+      "认知层次说明：L2 理解，要求将标准型与具体方程对应分类。"
+    ],
+    "exp_html": "<li>考点：一阶方程类型判别。</li><li>干扰项分析：A 是一阶线性非齐次方程；B 右端化为 (1 + y/x)/(1 − y/x)，是齐次方程；C 满足 ∂M/∂y = 2x = ∂N/∂x，是恰当方程。</li><li>认知层次说明：L2 理解，要求将标准型与具体方程对应分类。</li>"
+  },
+  {
+    "no": "04",
+    "chapter": "第2章",
+    "bloom": "L2 理解",
+    "type": "简答题",
+    "diff": 2,
+    "title": "待定系数法设特解形式与乘法修正",
+    "q": "<p class=\"stem\">用待定系数法求下列方程的特解时，应如何设 y<sub>p</sub>？说明理由（不必求系数）。</p>\n<div class=\"subqs\">\n<div>(1) y″ − 3y′ + 2y = 2e<sup>2x</sup> + 3x</div>\n<div>(2) y″ + 2y′ + y = e<sup>−x</sup> + sin x</div>\n<div>(3) y″ + 4y = x cos 2x</div>\n</div>",
+    "ans": "<p><strong>(1)</strong> 特征方程 λ² − 3λ + 2 = (λ−1)(λ−2) = 0，特征根 1, 2。2e<sup>2x</sup> 与 λ = 2 重复（单重），乘 x，设 A x e<sup>2x</sup>；3x 为一次多项式，0 不是特征根，设 Bx + C。故 <strong>y<sub>p</sub> = A x e<sup>2x</sup> + Bx + C</strong>。</p>\n<p><strong>(2)</strong> 特征方程 λ² + 2λ + 1 = (λ+1)² = 0，二重根 −1。e<sup>−x</sup> 与二重根重复，乘 x²，设 A x² e<sup>−x</sup>；sin x 对应 ±i，不是特征根，设 B sin x + C cos x。故 <strong>y<sub>p</sub> = A x² e<sup>−x</sup> + B sin x + C cos x</strong>。</p>\n<p><strong>(3)</strong> 特征方程 λ² + 4 = 0，特征根 ±2i。右端 x cos 2x 与 ±2i 共振，且含一次因子 x：<strong>y<sub>p</sub> = x[(Ax + B)cos 2x + (Cx + D)sin 2x]</strong>。</p>",
+    "exp": [
+      "考点：待定系数法特解设法、共振时的乘法修正。",
+      "得分要点：正确求特征根（每问 2 分）；正确判断是否重复及乘 x 的次数（每问 3 分）；正确写出设法（每问 2 分）。",
+      "常见失分点：忘记先求特征根；只对 e<sup>2x</sup> 乘 x 却把多项式项也乘 x；二重根只乘 x 而非 x²；三角项只设 sin 或 cos 一个。",
+      "认知层次说明：L2 理解，要求把“特征根—右端类型—是否共振”规则应用到具体方程并解释。"
+    ],
+    "exp_html": "<li>考点：待定系数法特解设法、共振时的乘法修正。</li><li>得分要点：正确求特征根（每问 2 分）；正确判断是否重复及乘 x 的次数（每问 3 分）；正确写出设法（每问 2 分）。</li><li>常见失分点：忘记先求特征根；只对 e<sup>2x</sup> 乘 x 却把多项式项也乘 x；二重根只乘 x 而非 x²；三角项只设 sin 或 cos 一个。</li><li>认知层次说明：L2 理解，要求把“特征根—右端类型—是否共振”规则应用到具体方程并解释。</li>"
+  },
+  {
+    "no": "05",
+    "chapter": "第1章",
+    "bloom": "L3 应用",
+    "type": "简答题",
+    "diff": 2,
+    "title": "一阶线性方程与积分因子、初值",
+    "q": "<p class=\"stem\">求初值问题 <strong>x y′ − 2y = x³，y(1) = 2</strong> 的解。</p>",
+    "ans": "<p>x ≠ 0 时两边除以 x：y′ − (2/x)y = x²。</p>\n<p>p(x) = −2/x，积分因子 μ = e<sup>∫−2/x dx</sup> = e<sup>−2ln|x|</sup> = x<sup>−2</sup>。</p>\n<p>两边乘 x<sup>−2</sup>：(x<sup>−2</sup>y)′ = 1。</p>\n<p>积分：x<sup>−2</sup>y = x + C ⇒ y = x³ + C x²。</p>\n<p>代入 y(1) = 2：1 + C = 2 ⇒ C = 1。</p>\n<p>故 <strong>y = x³ + x²</strong>。</p>",
+    "exp": [
+      "考点：一阶线性方程、积分因子、初值问题。",
+      "得分要点：化标准型（2 分）；求 μ（3 分）；积分（3 分）；定常数（2 分）。",
+      "常见失分点：忘记先除以 x 把 y′ 系数化为 1；把 μ 算成 e<sup>∫q dx</sup>；漏写常数 C。",
+      "认知层次说明：L3 应用，要求在具体方程中执行标准解法。"
+    ],
+    "exp_html": "<li>考点：一阶线性方程、积分因子、初值问题。</li><li>得分要点：化标准型（2 分）；求 μ（3 分）；积分（3 分）；定常数（2 分）。</li><li>常见失分点：忘记先除以 x 把 y′ 系数化为 1；把 μ 算成 e<sup>∫q dx</sup>；漏写常数 C。</li><li>认知层次说明：L3 应用，要求在具体方程中执行标准解法。</li>"
+  },
+  {
+    "no": "06",
+    "chapter": "第2章",
+    "bloom": "L3 应用",
+    "type": "简答题",
+    "diff": 2,
+    "title": "二阶常系数非齐次方程与初值",
+    "q": "<p class=\"stem\">求初值问题 <strong>y″ + y′ − 2y = 4x，y(0) = 1，y′(0) = 2</strong> 的解。</p>",
+    "ans": "<p>特征方程 λ² + λ − 2 = (λ−1)(λ+2) = 0 ⇒ λ₁ = 1，λ₂ = −2。</p>\n<p>齐次通解 y<sub>h</sub> = c₁e<sup>x</sup> + c₂e<sup>−2x</sup>。</p>\n<p>设 y<sub>p</sub> = Ax + B（0 不是特征根）：y<sub>p</sub>′ = A，y<sub>p</sub>″ = 0。</p>\n<p>代入：0 + A − 2(Ax + B) = 4x ⇒ −2Ax + (A − 2B) = 4x。</p>\n<p>比较系数：−2A = 4 ⇒ A = −2；A − 2B = 0 ⇒ B = −1。</p>\n<p>故 y<sub>p</sub> = −2x − 1，通解 y = c₁e<sup>x</sup> + c₂e<sup>−2x</sup> − 2x − 1。</p>\n<p>代入初值：y(0) = c₁ + c₂ − 1 = 1 ⇒ c₁ + c₂ = 2；<br>\ny′ = c₁e<sup>x</sup> − 2c₂e<sup>−2x</sup> − 2，y′(0) = c₁ − 2c₂ − 2 = 2 ⇒ c₁ − 2c₂ = 4。</p>\n<p>解得 c₂ = −2/3，c₁ = 8/3。</p>\n<p>故 <strong>y = (8/3)e<sup>x</sup> − (2/3)e<sup>−2x</sup> − 2x − 1</strong>。</p>",
+    "exp": [
+      "考点：二阶常系数非齐次方程、待定系数法、初值问题。",
+      "得分要点：特征根（2 分）；求 y<sub>p</sub>（4 分）；通解（1 分）；代初值（3 分）。",
+      "常见失分点：先把初值代入 y<sub>h</sub> 定常数再加 y<sub>p</sub>（必须先合成完整通解再代初值）；设 y<sub>p</sub> 时漏掉常数项 B。",
+      "认知层次说明：L3 应用，要求完整执行“齐次通解 + 特解 + 初值”流程。"
+    ],
+    "exp_html": "<li>考点：二阶常系数非齐次方程、待定系数法、初值问题。</li><li>得分要点：特征根（2 分）；求 y<sub>p</sub>（4 分）；通解（1 分）；代初值（3 分）。</li><li>常见失分点：先把初值代入 y<sub>h</sub> 定常数再加 y<sub>p</sub>（必须先合成完整通解再代初值）；设 y<sub>p</sub> 时漏掉常数项 B。</li><li>认知层次说明：L3 应用，要求完整执行“齐次通解 + 特解 + 初值”流程。</li>"
+  },
+  {
+    "no": "07",
+    "chapter": "第1章",
+    "bloom": "L3 应用",
+    "type": "简答题",
+    "diff": 2,
+    "title": "伯努利方程与恰当方程",
+    "q": "<p class=\"stem\">求解下列方程：</p>\n<div class=\"subqs\">\n<div>(1) y′ + y/x = y²（x &gt; 0）</div>\n<div>(2) (3x² + 2y)dx + (2x − 4y)dy = 0，y(1) = 1</div>\n</div>",
+    "ans": "<p><strong>(1)</strong> 这是 n = 2 的伯努利方程。两边除以 y²：y<sup>−2</sup>y′ + (1/x)y<sup>−1</sup> = 1。令 u = y<sup>1−2</sup> = y<sup>−1</sup>，则 u′ = −y<sup>−2</sup>y′，代入得 −u′ + u/x = 1，即 u′ − (1/x)u = −1。μ = e<sup>∫−1/x dx</sup> = 1/x（x &gt; 0）。两边乘 1/x：(u/x)′ = −1/x。积分：u/x = −ln x + C ⇒ u = x(C − ln x)。回代 u = 1/y：<strong>y = 1/[x(C − ln x)]</strong>。</p>\n<p><strong>(2)</strong> M = 3x² + 2y，N = 2x − 4y。∂M/∂y = 2，∂N/∂x = 2 ⇒ 恰当方程。设 f(x, y) = ∫M dx = x³ + 2xy + h(y)。f<sub>y</sub> = 2x + h′(y) = N = 2x − 4y ⇒ h′(y) = −4y ⇒ h(y) = −2y²。通解：x³ + 2xy − 2y² = C。代入 y(1) = 1：1 + 2 − 2 = 1 ⇒ C = 1。特解：<strong>x³ + 2xy − 2y² = 1</strong>。</p>",
+    "exp": [
+      "考点：伯努利换元、恰当方程。",
+      "得分要点：(1) 定 n 与换元（2 分）；化线性（2 分）；积分（3 分）；回代（1 分）。(2) 验证恰当（2 分）；求 f（4 分）；定 C（2 分）。",
+      "常见失分点：伯努利换元公式 u = y<sup>1−n</sup> 写反；恰当方程对 y 积分时把 x 当常数漏项；忘记回代 y。",
+      "认知层次说明：L3 应用，要求根据类型选择并执行解法。"
+    ],
+    "exp_html": "<li>考点：伯努利换元、恰当方程。</li><li>得分要点：(1) 定 n 与换元（2 分）；化线性（2 分）；积分（3 分）；回代（1 分）。(2) 验证恰当（2 分）；求 f（4 分）；定 C（2 分）。</li><li>常见失分点：伯努利换元公式 u = y<sup>1−n</sup> 写反；恰当方程对 y 积分时把 x 当常数漏项；忘记回代 y。</li><li>认知层次说明：L3 应用，要求根据类型选择并执行解法。</li>"
+  },
+  {
+    "no": "08",
+    "chapter": "第2章",
+    "bloom": "L4 分析",
+    "type": "简答题",
+    "diff": 2,
+    "title": "参数变易法错例诊断",
+    "q": "<p class=\"stem\">题目：求 y″ + y = csc x 的一个特解。两位同学的解答如下：</p>\n<p><strong>学生甲：</strong>“右端是三角函数 csc x，所以用待定系数法，设 y<sub>p</sub> = A csc x + B cot x，代入求出 A、B。”</p>\n<p><strong>学生乙：</strong>“齐次方程 y″ + y = 0 的基解为 y₁ = cos x，y₂ = sin x，W = y₁y₂′ − y₁′y₂ = cos²x + sin²x = 1。用参数变易法：v₁′ = −y₂·csc x / W = −sin x·csc x = −1 ⇒ v₁ = −x；v₂′ = y₁·csc x / W = cos x·csc x = cot x ⇒ v₂ = ln|sin x|。所以 y<sub>p</sub> = v₁y₁ + v₂y₁ = −x cos x + cos x·ln|sin x|。”</p>\n<p><strong>问题：</strong>(1) 指出学生甲的方法错误在哪里；(2) 找出学生乙最后一步的错误，并写出正确的 y<sub>p</sub>；(3) 归纳参数变易法的适用条件和两个关键易错点。</p>",
+    "ans": "<p><strong>(1)</strong> 待定系数法只适用于右端为多项式、指数函数、正弦/余弦及其有限次乘积与和的情形；csc x 不属于该类型，对其求导会出现 csc x·cot x 等不封闭的新形式，设 A csc x + B cot x 代入后无法比较系数求解。本题必须用参数变易法（或降阶法等其他方法）。</p>\n<p><strong>(2)</strong> 学生乙前面 W、v₁、v₂ 的计算均正确，但最后一项应乘 y₂ = sin x，而不是 y₁ = cos x。正确特解：<strong>y<sub>p</sub> = v₁y₁ + v₂y₂ = −x cos x + sin x·ln|sin x|</strong>。</p>\n<p><strong>(3)</strong> 适用条件：方程已化为标准型 y″ + p(x)y′ + q(x)y = f(x)（首项系数为 1），且已知齐次方程的两个线性无关解 y₁、y₂；f(x) 连续即可。关键易错点：① 首项系数不是 1 时必须先除，否则公式中的 f(x) 会错；② 记住 v₁ 带负号、v₂ 不带负号（W = y₁y₂′ − y₁′y₂），合成时是 v₁y₁ + v₂y₂，不要乘错基解。</p>",
+    "exp": [
+      "考点：参数变易法公式与适用条件、待定系数法的局限。",
+      "得分要点：(1) 指出类型不匹配并说明理由（3 分）；(2) 定位错误并改正（3 分）；(3) 条件与易错点（4 分）。",
+      "常见失分点：把参数变易法当成“万能待定系数法”；W 算成 −1 导致符号全反；最后一项基解配错。",
+      "认知层次说明：L4 分析，要求分解解题过程、定位错误并归因。"
+    ],
+    "exp_html": "<li>考点：参数变易法公式与适用条件、待定系数法的局限。</li><li>得分要点：(1) 指出类型不匹配并说明理由（3 分）；(2) 定位错误并改正（3 分）；(3) 条件与易错点（4 分）。</li><li>常见失分点：把参数变易法当成“万能待定系数法”；W 算成 −1 导致符号全反；最后一项基解配错。</li><li>认知层次说明：L4 分析，要求分解解题过程、定位错误并归因。</li>"
+  },
+  {
+    "no": "09",
+    "chapter": "第3章",
+    "bloom": "L4 分析",
+    "type": "简答题",
+    "diff": 2,
+    "title": "高阶非齐次三重根的特解形式",
+    "q": "<p class=\"stem\">四位同学对 y‴ + 3y″ + 3y′ + y = 12e<sup>−x</sup> + 2x + 3 的特解形式提出以下方案：</p>\n<div class=\"opt-list\">\n<div class=\"opt-line\"><span class=\"opt-badge\">甲</span><span>y<sub>p</sub> = A e<sup>−x</sup> + Bx + C</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">乙</span><span>y<sub>p</sub> = A x e<sup>−x</sup> + Bx + C</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">丙</span><span>y<sub>p</sub> = A x³ e<sup>−x</sup> + Bx + C</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">丁</span><span>y<sub>p</sub> = A x³ e<sup>−x</sup> + Bx² + Cx + D</span></div>\n</div>\n<p><strong>问题：</strong>(1) 判断哪位同学的设法正确，说明理由；(2) 求出该特解（确定系数）。</p>",
+    "ans": "<p><strong>(1) 丙正确。</strong>特征方程 λ³ + 3λ² + 3λ + 1 = (λ+1)³ = 0，λ = −1 是三重特征根。右端 12e<sup>−x</sup> 中的 e<sup>−x</sup> 与三重根共振，按乘法修正规则须乘 x³；右端多项式 2x + 3 是一次式，0 不是特征根，故设 Bx + C 即可，不需要乘 x。甲、乙乘的次数不够，丁把多项式项多乘了 x（0 不是根）。</p>\n<p><strong>(2)</strong> 设 y<sub>p</sub> = A x³e<sup>−x</sup> + Bx + C。对 x³e<sup>−x</sup> 项：记 D = d/dx，利用 (D+1)(e<sup>−x</sup>g) = e<sup>−x</sup>Dg，故 (D+1)³(A x³e<sup>−x</sup>) = A e<sup>−x</sup>D³(x³) = 6A e<sup>−x</sup>。由 6A = 12 得 A = 2。对 Bx + C 项：(D+1)³(Bx + C) = Bx + 3B + C。由 B = 2，3B + C = 3 得 B = 2，C = −3。所以 <strong>y<sub>p</sub> = 2x³e<sup>−x</sup> + 2x − 3</strong>。</p>",
+    "exp": [
+      "考点：高阶常系数非齐次、三重特征根、乘法修正、多项式特解。",
+      "得分要点：(1) 特征方程与三重根（3 分）；x³ 与 x⁰ 的对比分析（3 分）；(2) 求 A（2 分）；求 B、C（2 分）。",
+      "常见失分点：看到 e<sup>−x</sup> 只乘 x 或 x²；把多项式项也乘 x³；计算 (D+1)³(x³e<sup>−x</sup>) 时忘记 e<sup>−x</sup> 移位后只剩 D³。",
+      "认知层次说明：L4 分析，要求比较不同设法的依据、识别重复根次数并完成计算验证。"
+    ],
+    "exp_html": "<li>考点：高阶常系数非齐次、三重特征根、乘法修正、多项式特解。</li><li>得分要点：(1) 特征方程与三重根（3 分）；x³ 与 x⁰ 的对比分析（3 分）；(2) 求 A（2 分）；求 B、C（2 分）。</li><li>常见失分点：看到 e<sup>−x</sup> 只乘 x 或 x²；把多项式项也乘 x³；计算 (D+1)³(x³e<sup>−x</sup>) 时忘记 e<sup>−x</sup> 移位后只剩 D³。</li><li>认知层次说明：L4 分析，要求比较不同设法的依据、识别重复根次数并完成计算验证。</li>"
+  },
+  {
+    "no": "10",
+    "chapter": "第2·3章",
+    "bloom": "L5 评价",
+    "type": "简答题",
+    "diff": 3,
+    "title": "待定系数法与参数变易法的适用性评价",
+    "q": "<p class=\"stem\">有同学认为：“待定系数法能求出所有非齐次线性微分方程的特解，参数变易法只是多此一举，没必要学。”请评价这一观点，并举例说明。</p>",
+    "ans": "<p>该观点错误，混淆了两种方法的适用范围。</p>\n<p><strong>1. 待定系数法的适用范围有限：</strong>只适用于常系数线性方程，且右端 f(x) 必须是多项式、指数函数、正弦/余弦及其有限次乘积与和（如 P(x)e<sup>ax</sup>、e<sup>ax</sup>cos bx 等）。例如 y″ + y = csc x 的右端是 csc x，待定系数法无法设出封闭形式，必须用参数变易法；变系数方程也不能直接套用待定系数法。</p>\n<p><strong>2. 参数变易法适用范围更广：</strong>只要已知齐次方程的两个线性无关解，且首项系数化为 1，对任意连续右端 f(x) 都可用，是更一般的理论方法；但它需要计算朗斯基行列式和积分，积分可能很复杂，计算量往往大于待定系数法。</p>\n<p><strong>3. 两者是互补关系：</strong>右端为“标准型”时优先待定系数法（快）；右端为非标准型（csc x、tan x、ln x、1/x 等）或变系数时用参数变易法（通用）。</p>\n<p><strong>结论：</strong>不是“多此一举”，而是待定系数法有明确边界，参数变易法补足其无法处理的情形。</p>",
+    "exp": [
+      "考点：两种求特解方法的适用条件比较与评价。",
+      "得分要点：指出待定系数法适用条件（3 分）；给出反例（3 分）；说明参数变易法的通用性与代价（2 分）；结论辩证（2 分）。",
+      "常见失分点：只说“参数变易法更通用”而不提计算量；举不出反例；绝对化表述。",
+      "认知层次说明：L5 评价，要求依据适用条件对观点做有据判断。"
+    ],
+    "exp_html": "<li>考点：两种求特解方法的适用条件比较与评价。</li><li>得分要点：指出待定系数法适用条件（3 分）；给出反例（3 分）；说明参数变易法的通用性与代价（2 分）；结论辩证（2 分）。</li><li>常见失分点：只说“参数变易法更通用”而不提计算量；举不出反例；绝对化表述。</li><li>认知层次说明：L5 评价，要求依据适用条件对观点做有据判断。</li>"
+  },
+  {
+    "no": "11",
+    "chapter": "第2章",
+    "bloom": "L6 创造",
+    "type": "案例分析题",
+    "diff": 3,
+    "title": "由通解反推方程（逆向构造）",
+    "q": "<p class=\"stem\">某同学在复习时只记得一个二阶常系数非齐次线性方程 y″ + p y′ + q y = f(x) 的通解为</p>\n<p class=\"center-eq\">y = c₁e<sup>x</sup> + c₂e<sup>−2x</sup> + x e<sup>x</sup> − 2x − 1</p>\n<p>（其中 c₁、c₂ 为任意常数），但原方程抄丢了。</p>\n<p><strong>问题：</strong>(1) 求 p、q 与 f(x)；(2) 解释通解中 x e<sup>x</sup> 与 −2x − 1 这两部分的来源，并说明为什么 x e<sup>x</sup> 前必须带因子 x；(3) 仿照本题，自编一道“由通解反推方程”的同类题（写出方程、通解和答案要点）。</p>",
+    "ans": "<p><strong>(1)</strong> 齐次部分 c₁e<sup>x</sup> + c₂e<sup>−2x</sup> 说明特征根为 λ₁ = 1，λ₂ = −2。特征方程 (λ−1)(λ+2) = λ² + λ − 2 = 0 ⇒ <strong>p = 1，q = −2</strong>。取特解 y<sub>p</sub> = x e<sup>x</sup> − 2x − 1，计算 y<sub>p</sub>′ = e<sup>x</sup> + x e<sup>x</sup> − 2，y<sub>p</sub>″ = 2e<sup>x</sup> + x e<sup>x</sup>。代入 y″ + y′ − 2y：(2e<sup>x</sup> + x e<sup>x</sup>) + (e<sup>x</sup> + x e<sup>x</sup> − 2) − 2(x e<sup>x</sup> − 2x − 1) = 3e<sup>x</sup> + 4x。所以 <strong>f(x) = 3e<sup>x</sup> + 4x</strong>，原方程为 y″ + y′ − 2y = 3e<sup>x</sup> + 4x。</p>\n<p><strong>(2)</strong> 3e<sup>x</sup> 中的 e<sup>x</sup> 与特征根 λ = 1 重复（单重），按乘法修正须设 A x e<sup>x</sup>，代入得 A = 1；4x 对应一次多项式，0 不是特征根，设 Bx + C，代入得 B = −2，C = −1。两部分叠加即得 y<sub>p</sub> = x e<sup>x</sup> − 2x − 1。x e<sup>x</sup> 必须带 x，是因为 e<sup>x</sup> 已是齐次解，不带 x 的 A e<sup>x</sup> 代入左端会得 0，无法产生右端的 3e<sup>x</sup>。</p>\n<p><strong>(3)</strong> 参考设计：通解 y = c₁e<sup>2x</sup> + c₂e<sup>−x</sup> + x e<sup>2x</sup> + x + 1 ⇒ 特征根 2, −1 ⇒ (λ−2)(λ+1) = λ² − λ − 2 ⇒ 方程 y″ − y′ − 2y = f(x)。取 y<sub>p</sub> = x e<sup>2x</sup> + x + 1，算得 f(x) = 3e<sup>2x</sup> − 2x − 3。（其他自洽设计同样得分。）</p>",
+    "exp": [
+      "考点：特征根与齐次通解的反推、非齐次特解与右端项的对应、共振（乘法修正）的逆用。",
+      "得分要点：(1) 求 p、q（3 分）；求 f（4 分）；(2) 解释两部分来源与 x 因子（4 分）；(3) 自编题自洽（4 分）。",
+      "常见失分点：把 x e<sup>x</sup> 当作齐次解的一部分；只由特解反推 p、q；自编题后不验算。",
+      "认知层次说明：L6 创造，要求逆向构造并自编自洽的新题。"
+    ],
+    "exp_html": "<li>考点：特征根与齐次通解的反推、非齐次特解与右端项的对应、共振（乘法修正）的逆用。</li><li>得分要点：(1) 求 p、q（3 分）；求 f（4 分）；(2) 解释两部分来源与 x 因子（4 分）；(3) 自编题自洽（4 分）。</li><li>常见失分点：把 x e<sup>x</sup> 当作齐次解的一部分；只由特解反推 p、q；自编题后不验算。</li><li>认知层次说明：L6 创造，要求逆向构造并自编自洽的新题。</li>"
+  },
+  {
+    "no": "12",
+    "chapter": "第3章",
+    "bloom": "L6 创造",
+    "type": "案例分析题",
+    "diff": 3,
+    "title": "微分方程组消元、共振分析与题目设计",
+    "q": "<p class=\"stem\"><strong>案例背景：</strong>某同学在复习微分方程组时遇到系统</p>\n<p class=\"center-eq\">x′ = y，　y′ = 4x + e<sup>2t</sup></p>\n<p>他想用消元法求解，但不确定特解该怎么设；老师提醒他：“先消元化为一元高阶方程，再注意右端与特征根是否重复。”</p>\n<p><strong>问题：</strong>(1) 用消元法求 x(t)、y(t) 的通解，并说明独立常数个数为什么是 2；(2) 若把 e<sup>2t</sup> 改为 e<sup>3t</sup>，比较两种情形下特解形式的不同，并解释原因；(3) 请仿照本题设计一道“共振型”微分方程组题（总阶数 2，含一个非齐次项），写出方程和答案要点。</p>",
+    "ans": "<p><strong>(1)</strong> 由第一式 y = x′，代入第二式：x″ = 4x + e<sup>2t</sup>，即 x″ − 4x = e<sup>2t</sup>。齐次特征方程 λ² − 4 = 0 ⇒ λ = ±2，x<sub>h</sub> = c₁e<sup>2t</sup> + c₂e<sup>−2t</sup>。右端 e<sup>2t</sup> 与单根 λ = 2 共振，设 x<sub>p</sub> = A t e<sup>2t</sup>。计算：x<sub>p</sub>′ = A(1 + 2t)e<sup>2t</sup>，x<sub>p</sub>″ = A(4 + 4t)e<sup>2t</sup>；x<sub>p</sub>″ − 4x<sub>p</sub> = 4A e<sup>2t</sup> = e<sup>2t</sup> ⇒ A = 1/4。故 <strong>x(t) = c₁e<sup>2t</sup> + c₂e<sup>−2t</sup> + (1/4)t e<sup>2t</sup></strong>；<strong>y(t) = x′(t) = 2c₁e<sup>2t</sup> − 2c₂e<sup>−2t</sup> + (1/4)(1 + 2t)e<sup>2t</sup></strong>。独立常数 2 个，等于方程组的总阶数 2（两个一阶方程）。</p>\n<p><strong>(2)</strong> 改为 e<sup>3t</sup> 后，3 不是特征根，无共振，设 x<sub>p</sub> = A e<sup>3t</sup>；(9 − 4)A = 1 ⇒ A = 1/5。此时 x = c₁e<sup>2t</sup> + c₂e<sup>−2t</sup> + (1/5)e<sup>3t</sup>，y = 2c₁e<sup>2t</sup> − 2c₂e<sup>−2t</sup> + (3/5)e<sup>3t</sup>。区别：e<sup>2t</sup> 情形需乘 t（共振），e<sup>3t</sup> 情形不需要乘 t（非共振）。</p>\n<p><strong>(3)</strong> 参考设计：取 { x′ = y，y′ = 9x + e<sup>3t</sup> }。消元：x″ − 9x = e<sup>3t</sup>，特征根 ±3，e<sup>3t</sup> 与 λ = 3 共振 ⇒ x<sub>p</sub> = A t e<sup>3t</sup>，x<sub>p</sub>″ − 9x<sub>p</sub> = 6A e<sup>3t</sup> = e<sup>3t</sup> ⇒ A = 1/6。通解：x = c₁e<sup>3t</sup> + c₂e<sup>−3t</sup> + (1/6)t e<sup>3t</sup>，y = 3c₁e<sup>3t</sup> − 3c₂e<sup>−3t</sup> + (1/6)(1 + 3t)e<sup>3t</sup>。（其他自洽设计同样得分。）</p>",
+    "exp": [
+      "考点：微分方程组消元法、共振特解、总阶数与独立常数关系、逆向设计。",
+      "得分要点：(1) 消元（2 分）；齐次（2 分）；共振特解（3 分）；y(t)（2 分）；常数个数说明（1 分）。(2) 比较与解释（3 分）。(3) 设计自洽并给出要点（4 分）。",
+      "常见失分点：消元后忘记代回求 y(t)；把 e<sup>2t</sup> 当非共振直接设 A e<sup>2t</sup>（与齐次解重复，代入会得 0 = 1 矛盾）；只求 x 不求 y；设计题总阶数超过 2 或非齐次项与特征根不共振。",
+      "认知层次说明：L6 创造，要求综合运用消元、共振判定并自主设计新题。"
+    ],
+    "exp_html": "<li>考点：微分方程组消元法、共振特解、总阶数与独立常数关系、逆向设计。</li><li>得分要点：(1) 消元（2 分）；齐次（2 分）；共振特解（3 分）；y(t)（2 分）；常数个数说明（1 分）。(2) 比较与解释（3 分）。(3) 设计自洽并给出要点（4 分）。</li><li>常见失分点：消元后忘记代回求 y(t)；把 e<sup>2t</sup> 当非共振直接设 A e<sup>2t</sup>（与齐次解重复，代入会得 0 = 1 矛盾）；只求 x 不求 y；设计题总阶数超过 2 或非齐次项与特征根不共振。</li><li>认知层次说明：L6 创造，要求综合运用消元、共振判定并自主设计新题。</li>"
+  }
+];
+const CHAPTERS = ["全部", "第1章", "第2章", "第3章", "第2·3章"];
+const STORE_KEY = "ode_qa_revealed_v1";
+
+function loadRevealed(){
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch(e) { return {}; }
+}
+function saveRevealed(obj){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch(e) {}
+}
+let revealed = loadRevealed();
+let activeChapter = "全部";
+
+function renderChips(){
+  const counts = {};
+  QUESTIONS.forEach(q => { counts[q.chapter] = (counts[q.chapter] || 0) + 1; });
+  const el = document.getElementById("chapterChips");
+  el.innerHTML = CHAPTERS.map(ch => {
+    const n = ch === "全部" ? QUESTIONS.length : (counts[ch] || 0);
+    return '<button type="button" class="chip" data-ch="' + ch + '" aria-pressed="' + (ch === activeChapter) + '">' + ch + ' <span class="count">' + n + '</span></button>';
+  }).join("");
+  el.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeChapter = btn.dataset.ch;
+      renderChips();
+      renderList();
+    });
+  });
+}
+
+function questionCard(q){
+  const open = !!revealed[q.no];
+  const diff = "⭐".repeat(q.diff);
+  return '<article class="qa-item" data-no="' + q.no + '">' +
+    '<div class="qa-tags">' +
+      '<span class="qa-no">Q' + q.no + '</span>' +
+      '<span class="qa-ch">' + q.chapter + '</span>' +
+      '<span class="qa-bloom">' + q.bloom + '</span>' +
+      '<span class="qa-type">' + q.type + '</span>' +
+      '<span class="qa-diff" title="难度">' + diff + '</span>' +
+    '</div>' +
+    '<div class="qa-title">' + q.title + '</div>' +
+    '<div class="qa-q">' + q.q + '</div>' +
+    '<div class="qa-foot">' +
+      '<button type="button" class="btn ' + (open ? "btn-ghost" : "btn-primary") + ' answer-toggle" data-no="' + q.no + '" aria-expanded="' + open + '">' + (open ? "收起答案" : "查看答案") + '</button>' +
+      '<span class="qa-hint">' + (open ? "答案已展开" : "答案已隐藏 · 先自己写一遍") + '</span>' +
+    '</div>' +
+    '<div class="qa-answer"' + (open ? "" : " hidden") + '>' +
+      '<div class="ans-box">' +
+        '<div class="ans-title">✅ 参考答案</div>' +
+        q.ans +
+      '</div>' +
+      '<div class="exp-box">' +
+        '<div class="exp-title">📝 解析</div>' +
+        '<ul class="exp-list">' + q.exp_html + '</ul>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+function setCardOpen(card, open){
+  const ans = card.querySelector(".qa-answer");
+  const btn = card.querySelector(".answer-toggle");
+  const hint = card.querySelector(".qa-hint");
+  if(!ans || !btn || !hint) return;
+  ans.hidden = !open;
+  btn.textContent = open ? "收起答案" : "查看答案";
+  btn.classList.toggle("btn-ghost", open);
+  btn.classList.toggle("btn-primary", !open);
+  btn.setAttribute("aria-expanded", String(open));
+  hint.textContent = open ? "答案已展开" : "答案已隐藏 · 先自己写一遍";
+}
+
+function renderList(){
+  const list = document.getElementById("qlist");
+  const items = QUESTIONS.filter(q => activeChapter === "全部" || q.chapter === activeChapter);
+  document.getElementById("filterMeta").textContent = "显示 " + items.length + " / " + QUESTIONS.length + " 题";
+  list.innerHTML = items.map(questionCard).join("");
+  list.querySelectorAll(".answer-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const no = btn.dataset.no;
+      revealed[no] = !revealed[no];
+      saveRevealed(revealed);
+      const card = btn.closest(".qa-item");
+      setCardOpen(card, !!revealed[no]);
+      updateMeta();
+    });
+  });
+  updateMeta();
+}
+
+function updateMeta(){
+  const total = QUESTIONS.length;
+  const shown = QUESTIONS.filter(q => revealed[q.no]).length;
+  document.getElementById("answerMeta").textContent = shown === 0
+    ? "答案已隐藏 · 先自己作答"
+    : "已显示 " + shown + " / " + total + " 题答案";
+  document.getElementById("showAllBtn").disabled = shown === total;
+  document.getElementById("hideAllBtn").disabled = shown === 0;
+}
+
+document.getElementById("showAllBtn").addEventListener("click", () => {
+  QUESTIONS.forEach(q => { revealed[q.no] = true; });
+  saveRevealed(revealed);
+  document.querySelectorAll(".qa-item").forEach(card => setCardOpen(card, true));
+  updateMeta();
+});
+document.getElementById("hideAllBtn").addEventListener("click", () => {
+  revealed = {};
+  saveRevealed(revealed);
+  document.querySelectorAll(".qa-item").forEach(card => setCardOpen(card, false));
+  updateMeta();
+});
+
+renderChips();
+renderList();
+</script>
+</body>
+</html>
