@@ -317,6 +317,7 @@
   .qa-ch{font-size:10.5px;letter-spacing:.05em;color:var(--muted);padding:4px 9px;border-radius:7px;background:#f0f4f8;white-space:nowrap}
   .qa-bloom{font-family:var(--mono);font-size:10.5px;padding:4px 8px;border-radius:7px;background:#eef4ff;color:#164a9e;white-space:nowrap}
   .qa-type{font-size:10.5px;color:var(--muted);padding:4px 9px;border-radius:7px;background:#f0f4f8;white-space:nowrap}
+  .qa-new{font-size:10.5px;font-weight:700;color:#fff;padding:4px 9px;border-radius:7px;background:linear-gradient(135deg,#0a9c9c,#0f7a55);white-space:nowrap}
   .qa-diff{font-size:11px;color:#b7791f;letter-spacing:.06em;white-space:nowrap}
   .qa-title{font-size:12px;color:var(--muted);margin:0 0 12px;font-family:var(--mono);letter-spacing:.02em}
   .qa-q{font-size:clamp(15px,1.9vw,16.5px);line-height:1.85;color:var(--ink);margin:0}
@@ -399,23 +400,23 @@
         <span>ODE &amp; Circuit Principles · Big Questions</span>
       </div>
     </div>
-    <div class="top-meta" id="topMeta">工程数学 ODE 24 大题 · 电路原理 24 大题</div>
+    <div class="top-meta" id="topMeta">工程数学 ODE 48 大题 · 电路原理 24 大题</div>
   </header>
 
   <section class="screen" id="screen-home">
     <nav class="lib-tabs" id="libTabs" aria-label="题库切换">
-      <button type="button" class="lib-tab is-active" data-lib="ode">工程数学 ODE <span class="tnum">24 大题</span></button>
+      <button type="button" class="lib-tab is-active" data-lib="ode">工程数学 ODE <span class="tnum">48 大题</span></button>
       <button type="button" class="lib-tab" data-lib="ckt">电路原理 <span class="tnum">24 大题</span></button>
     </nav>
 
     <div id="heroOde" class="lib-hero">
       <div class="hero">
         <p class="eyebrow">工程数学 · 第 1–3 章 ODE 考前复习</p>
-        <h1>把 24 道 ODE 大题，<br>练成 <em>解题手感</em></h1>
-        <p class="lead">依据《工程数学 1–3 章 ODE 考前精解》的 24 道母题命制，覆盖一阶微分方程（9 题）、二阶线性微分方程（7 题）、高阶线性方程与微分方程组（8 题）。全部为计算/证明/简答大题：先自己写出步骤，再点「查看解析」核对分步解答、最终答案与避坑提示。</p>
+        <h1>把 48 道 ODE 大题，<br>练成 <em>解题手感</em></h1>
+        <p class="lead">依据《工程数学 1–3 章 ODE 考前精解》命制：24 道母题大题 + 24 道全新变式大题（换数字、换函数形式、换方程组），覆盖一阶微分方程、二阶线性微分方程、高阶线性方程与微分方程组。全部为计算/证明/简答大题：先自己写出步骤，再点「查看解析」核对分步解答、最终答案与避坑提示。</p>
         <div class="stats">
-          <span class="stat"><b>24</b><span>道大题</span></span>
-          <span class="stat"><b>3</b><span>个章节</span></span>
+          <span class="stat"><b>48</b><span>道大题</span></span>
+          <span class="stat"><b>24+24</b><span>母题 + 新题</span></span>
           <span class="stat"><b>分步</b><span>解答 + 答案</span></span>
           <span class="stat"><b>自测</b><span>隐藏 / 显示解析</span></span>
         </div>
@@ -512,6 +513,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-01",
+    "new": false,
     "exp_html": "<li>考点：微分方程的阶数与线性性定义。</li><li>得分要点：三题判断各 2 分；理由说明各 1 分；幂次与线性性关系 1 分。</li><li>认知层次说明：L2 理解，要求依据定义辨析阶数与线性性。</li>"
   },
   {
@@ -537,6 +539,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-02",
+    "new": false,
     "exp_html": "<li>考点：显函数解与隐函数解的验证、链式法则。</li><li>得分要点：(1) 求导正确（2 分）、代入验证（2 分）；(2) 隐函数求导（3 分）、化简得 y′ = x/y（3 分）。</li><li>认知层次说明：L2 理解，要求按定义验证解并正确使用链式法则。</li>"
   },
   {
@@ -562,6 +565,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-03",
+    "new": false,
     "exp_html": "<li>考点：可分离变量方程的分离与积分。</li><li>得分要点：(1) 分离（2 分）、积分与通解（3 分）；(2) 分离（2 分）、积分与通解（3 分）。</li><li>认知层次说明：L3 应用，要求识别并求解可分离变量方程。</li>"
   },
   {
@@ -589,6 +593,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-04",
+    "new": false,
     "exp_html": "<li>考点：齐次方程判别、换元 y = ux 化可分离变量。</li><li>得分要点：判别各 1 分；换元与分离各 2 分；积分与回代各 2 分。</li><li>认知层次说明：L3 应用，要求判别齐次方程并完成换元求解。</li>"
   },
   {
@@ -616,6 +621,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-05",
+    "new": false,
     "exp_html": "<li>考点：恰当方程判定、求原函数 f(x,y)。</li><li>得分要点：(1) 验证（2 分）、求 f（4 分）；(2) 验证（2 分）、求 f（4 分）。</li><li>认知层次说明：L3 应用，要求按恰当方程标准流程求解。</li>"
   },
   {
@@ -641,6 +647,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-06",
+    "new": false,
     "exp_html": "<li>考点：一阶线性方程标准型、积分因子。</li><li>得分要点：(1) 化标准型与 μ（3 分）、通解（3 分）；(2) 积分因子或分离变量（2 分）、通解（2 分）。</li><li>认知层次说明：L3 应用，要求用积分因子法解一阶线性方程。</li>"
   },
   {
@@ -667,6 +674,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-07",
+    "new": false,
     "exp_html": "<li>考点：取倒数互换自变量、一阶线性方程、分部积分。</li><li>得分要点：取倒数化线性（3 分）；积分因子（2 分）；积分（3 分）；通解（2 分）。</li><li>认知层次说明：L3 应用，要求灵活互换自变量化为一阶线性方程。</li>"
   },
   {
@@ -694,6 +702,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-08",
+    "new": false,
     "exp_html": "<li>考点：伯努利方程换元 u = y<sup>1−n</sup>、一阶线性方程。</li><li>得分要点：(1) 换元与化线性（3 分）、通解（3 分）；(2) 换元（2 分）、通解（2 分）。</li><li>认知层次说明：L3 应用，要求用换元法解伯努利方程。</li>"
   },
   {
@@ -719,6 +728,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-09",
+    "new": false,
     "exp_html": "<li>考点：线性组合换元 u = ax + by + c、可分离变量。</li><li>得分要点：(1) 换元（2 分）、分离积分（3 分）、回代（1 分）；(2) 换元（2 分）、通解（2 分）。</li><li>认知层次说明：L3 应用，要求识别线性组合结构并换元求解。</li>"
   },
   {
@@ -745,6 +755,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-10",
+    "new": false,
     "exp_html": "<li>考点：降阶法、Euler-Cauchy 方程的二重根情形。</li><li>得分要点：设 y = uy<sub>1</sub> 并求导（2 分）；代入化简（3 分）；令 w = u′ 求解（3 分）；通解（2 分）。</li><li>认知层次说明：L3 应用，要求用降阶法求第二线性无关解。</li>"
   },
   {
@@ -771,6 +782,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-11",
+    "new": false,
     "exp_html": "<li>考点：常系数二阶齐次方程、共轭复根、初值问题。</li><li>得分要点：(1) 特征根（2 分）、通解（2 分）；(2) 通解（2 分）、代初值（2 分）、特解（2 分）。</li><li>认知层次说明：L3 应用，要求求复根情形的通解与初值特解。</li>"
   },
   {
@@ -796,6 +808,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-12",
+    "new": false,
     "exp_html": "<li>考点：Euler-Cauchy 方程的特征方程与三种根型。</li><li>得分要点：每问特征方程 2 分、通解 1.5 分。</li><li>认知层次说明：L3 应用，要求按根型写出欧拉-柯西方程通解。</li>"
   },
   {
@@ -821,6 +834,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-13",
+    "new": false,
     "exp_html": "<li>考点：待定系数法三种基本型（多项式、指数、三角函数）。</li><li>得分要点：(1) 3 分；(2) 3 分；(3) 设形 2 分、系数 2 分。</li><li>认知层次说明：L3 应用，要求按右端类型正确设特解并求系数。</li>"
   },
   {
@@ -849,6 +863,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-14",
+    "new": false,
     "exp_html": "<li>考点：叠加原理、待定系数法的乘法修正（共振）。</li><li>得分要点：(1) 齐次 1 分、设形 3 分、系数 2 分、通解 1 分；(2) 齐次 1 分、设形 2 分、通解 2 分。</li><li>认知层次说明：L3 应用，要求处理共振项并完成特解叠加。</li>"
   },
   {
@@ -874,6 +889,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-15",
+    "new": false,
     "exp_html": "<li>考点：参数变易法、朗斯基行列式。</li><li>得分要点：基础解系与 W（2 分）；v₁、v₂（4 分）；合成特解（4 分）。</li><li>认知层次说明：L3 应用，要求用参数变易法求非齐次特解。</li>"
   },
   {
@@ -902,6 +918,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-16",
+    "new": false,
     "exp_html": "<li>考点：二阶常系数非齐次方程、待定系数法、初值问题。</li><li>得分要点：(1) 齐次 1 分、特解 3 分、初值 2 分；(2) 齐次 1 分、特解 1 分、初值 2 分。</li><li>认知层次说明：L3 应用，要求完整求解非齐次初值问题。</li>"
   },
   {
@@ -926,6 +943,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-17",
+    "new": false,
     "exp_html": "<li>考点：微分算子记号 D、高阶线性方程的算子表示。</li><li>得分要点：(1) 5 分；(2) 5 分。</li><li>认知层次说明：L2 理解，要求把高阶方程改写为算子形式。</li>"
   },
   {
@@ -951,6 +969,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-18",
+    "new": false,
     "exp_html": "<li>考点：高阶常系数齐次方程、特征方程因式分解、实根与复根。</li><li>得分要点：每问特征方程 2 分、通解 3 分。</li><li>认知层次说明：L3 应用，要求求三阶常系数齐次方程通解。</li>"
   },
   {
@@ -978,6 +997,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-19",
+    "new": false,
     "exp_html": "<li>考点：高阶齐次重根、复重根、初值问题。</li><li>得分要点：(1) 特征根与通解 3 分、代初值 2 分；(2) 通解 2 分、代初值 3 分。</li><li>认知层次说明：L3 应用，要求处理重根情形并求初值特解。</li>"
   },
   {
@@ -1004,6 +1024,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-20",
+    "new": false,
     "exp_html": "<li>考点：三阶 Euler-Cauchy 方程、特征方程。</li><li>得分要点：每问特征方程 2 分、通解 3 分。</li><li>认知层次说明：L3 应用，要求求三阶欧拉-柯西方程通解。</li>"
   },
   {
@@ -1033,6 +1054,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-21",
+    "new": false,
     "exp_html": "<li>考点：高阶非齐次待定系数法、三重根共振、算子法。</li><li>得分要点：(1) 齐次 2 分、设形 3 分、特解 3 分；(2) 齐次 1 分、特解 1 分。</li><li>认知层次说明：L3 应用，要求处理三重根共振与偶阶算子方程。</li>"
   },
   {
@@ -1059,6 +1081,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-22",
+    "new": false,
     "exp_html": "<li>考点：高阶参数变易法、朗斯基行列式、首项系数化 1。</li><li>得分要点：首项化 1（2 分）；W 与 W<sub>k</sub>（4 分）；积分（2 分）；合成特解（2 分）。</li><li>认知层次说明：L3 应用，要求用参数变易法求三阶非齐次特解。</li>"
   },
   {
@@ -1084,6 +1107,7 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-23",
+    "new": false,
     "exp_html": "<li>考点：复指数函数法、复数有理化、取虚部。</li><li>得分要点：改写复方程（2 分）；设复特解求 K（4 分）；取虚部（4 分）。</li><li>认知层次说明：L3 应用，要求用复指数法求三角函数右端的特解。</li>"
   },
   {
@@ -1110,7 +1134,648 @@ const QUESTIONS = [
     ],
     "lib": "ode",
     "id": "ode-24",
+    "new": false,
     "exp_html": "<li>考点：微分算子法解方程组、消元、代回定常数。</li><li>得分要点：算子化（2 分）；消元求 y、x（4 分）；代回定常数（2 分）；通解（2 分）。</li><li>认知层次说明：L3 应用，要求用算子消元法解一阶微分方程组。</li>"
+  },
+  {
+    "no": "25",
+    "chapter": "第1章",
+    "bloom": "L2 理解",
+    "type": "简答题",
+    "diff": 1,
+    "title": "阶数与线性性判别（新题）",
+    "q": "<p class=\"stem\">指出下列微分方程的阶数与线性性，并说明理由：(1) x(y″)² + y′ = sin x；(2) y′ + (sin x)y = tan x；(3) y‴ − 2y″ + x²y = e<sup>x</sup>。</p>",
+    "steps": [
+      "阶数看最高阶导数的阶数；线性要求 y 及各阶导数均为一次，且系数只含自变量 x。",
+      "(1) 最高导数为 y″（2 阶），但 (y″)² 是二次幂，故为 <strong>2 阶非线性</strong>方程。",
+      "(2) 最高导数为 y′（1 阶），y、y′ 均为一次，系数 sin x 与右端 tan x 只含 x，故为 <strong>1 阶线性</strong>方程。",
+      "(3) 最高导数为 y‴（3 阶），各项均为一次且系数只含 x，故为 <strong>3 阶线性</strong>方程。"
+    ],
+    "ans": "<p>(1) 2 阶非线性；(2) 1 阶线性；(3) 3 阶线性。</p>",
+    "note": "阶数只看最高阶导数的阶数；(y″)² 破坏的是线性性，不是阶数。",
+    "exp": [
+      "考点：微分方程的阶数与线性性。",
+      "得分要点：三题判断各 2 分；理由各 1 分。",
+      "认知层次说明：L2 理解，要求依据定义辨析阶数与线性性。"
+    ],
+    "lib": "ode",
+    "id": "ode-25",
+    "new": true,
+    "exp_html": "<li>考点：微分方程的阶数与线性性。</li><li>得分要点：三题判断各 2 分；理由各 1 分。</li><li>认知层次说明：L2 理解，要求依据定义辨析阶数与线性性。</li>"
+  },
+  {
+    "no": "26",
+    "chapter": "第1章",
+    "bloom": "L2 理解",
+    "type": "证明题",
+    "diff": 1,
+    "title": "显函数解与隐函数解验证（新题）",
+    "q": "<p class=\"stem\">验证：(1) y = 2e<sup>3x</sup> − e<sup>−3x</sup> 是微分方程 y″ − 9y = 0 的显函数解；(2) 由 x² + y² − 25 = 0 确定的隐函数 y = y(x) 是微分方程 x + y y′ = 0 的解（y ≠ 0）。</p>",
+    "steps": [
+      "(1) 求导：y′ = 6e<sup>3x</sup> + 3e<sup>−3x</sup>；y″ = 18e<sup>3x</sup> − 9e<sup>−3x</sup>。",
+      "代入左端：y″ − 9y = (18e<sup>3x</sup> − 9e<sup>−3x</sup>) − 9(2e<sup>3x</sup> − e<sup>−3x</sup>) = 0，恒成立，故是显函数解。",
+      "(2) 对 x² + y² − 25 = 0 两边关于 x 求导（y 是 x 的函数，用链式法则）：2x + 2y·y′ = 0。",
+      "化简得 x + y y′ = 0（y ≠ 0），与方程一致，故该隐函数是解。"
+    ],
+    "ans": "<p>(1) y″ = 18e<sup>3x</sup> − 9e<sup>−3x</sup> = 9y，代入 y″ − 9y = 0 恒成立；(2) 两边求导得 2x + 2y·y′ = 0 ⇒ x + y y′ = 0，证毕。</p>",
+    "note": "对 y² 关于 x 求导用链式法则：d(y²)/dx = 2y·y′，不是 2y。",
+    "exp": [
+      "考点：显函数解与隐函数解的验证、链式法则。",
+      "得分要点：(1) 求导 2 分、代入验证 2 分；(2) 求导 3 分、化简 3 分。",
+      "认知层次说明：L2 理解，要求按定义验证解。"
+    ],
+    "lib": "ode",
+    "id": "ode-26",
+    "new": true,
+    "exp_html": "<li>考点：显函数解与隐函数解的验证、链式法则。</li><li>得分要点：(1) 求导 2 分、代入验证 2 分；(2) 求导 3 分、化简 3 分。</li><li>认知层次说明：L2 理解，要求按定义验证解。</li>"
+  },
+  {
+    "no": "27",
+    "chapter": "第1章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "可分离变量微分方程（新题）",
+    "q": "<p class=\"stem\">求下列可分离变量微分方程的通解：(1) y′ = x e<sup>−y</sup>；(2) y′ = y cos x。</p>",
+    "steps": [
+      "(1) 分离变量：e<sup>y</sup> dy = x dx。",
+      "积分：e<sup>y</sup> = x²/2 + C，故 <strong>y = ln(x²/2 + C)</strong>。",
+      "(2) 分离变量（y ≠ 0）：dy/y = cos x dx。",
+      "积分：ln|y| = sin x + C₁ ⇒ <strong>y = C e<sup>sin x</sup></strong>（C 为任意常数）。"
+    ],
+    "ans": "<p>(1) y = ln(x²/2 + C)；(2) y = C e<sup>sin x</sup>。</p>",
+    "note": "分离变量后两边积分加同一个常数；除以 y 时注意 y = 0 是否为特解。",
+    "exp": [
+      "考点：可分离变量方程的分离与积分。",
+      "得分要点：(1) 分离 2 分、通解 3 分；(2) 分离 2 分、通解 3 分。",
+      "认知层次说明：L3 应用，要求求解可分离变量方程。"
+    ],
+    "lib": "ode",
+    "id": "ode-27",
+    "new": true,
+    "exp_html": "<li>考点：可分离变量方程的分离与积分。</li><li>得分要点：(1) 分离 2 分、通解 3 分；(2) 分离 2 分、通解 3 分。</li><li>认知层次说明：L3 应用，要求求解可分离变量方程。</li>"
+  },
+  {
+    "no": "28",
+    "chapter": "第1章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "齐次微分方程判别与求解（新题）",
+    "q": "<p class=\"stem\">(1) 判断 y′ = y/x + tan(y/x) 是否为齐次方程，并求通解；(2) 判断 (x² − y²)dx + 2xy dy = 0 是否为齐次方程，并求通解。</p>",
+    "steps": [
+      "(1) 右端是 y/x 的函数，故为齐次方程。令 y = ux，则 y′ = u + x u′：u + x u′ = u + tan u ⇒ x u′ = tan u。",
+      "分离变量：cot u du = dx/x；积分 ln|sin u| = ln|x| + C₁ ⇒ sin u = Cx ⇒ <strong>sin(y/x) = Cx</strong>。",
+      "(2) M = x² − y²，N = 2xy 均为二次齐次函数，故为齐次方程。令 y = ux，dy = u dx + x du：[(1 − u²) + 2u²]dx + 2ux du = 0 ⇒ (1 + u²)dx + 2ux du = 0。",
+      "分离变量：dx/x + 2u/(1 + u²) du = 0；积分 ln|x| + ln(1 + u²) = C₁ ⇒ x(1 + u²) = C ⇒ <strong>x² + y² = Cx</strong>。"
+    ],
+    "ans": "<p>(1) 是齐次方程，通解 sin(y/x) = Cx；(2) 是齐次方程，通解 x² + y² = Cx。</p>",
+    "note": "齐次方程判别看右端能否写成 y/x 的函数（或 M、N 是否同次齐次）；换元 y = ux 后要回代 u = y/x。",
+    "exp": [
+      "考点：齐次方程判别、换元 y = ux。",
+      "得分要点：判别各 1 分；换元与分离各 2 分；积分与回代各 2 分。",
+      "认知层次说明：L3 应用，要求判别并求解齐次方程。"
+    ],
+    "lib": "ode",
+    "id": "ode-28",
+    "new": true,
+    "exp_html": "<li>考点：齐次方程判别、换元 y = ux。</li><li>得分要点：判别各 1 分；换元与分离各 2 分；积分与回代各 2 分。</li><li>认知层次说明：L3 应用，要求判别并求解齐次方程。</li>"
+  },
+  {
+    "no": "29",
+    "chapter": "第1章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "恰当（全）微分方程（新题）",
+    "q": "<p class=\"stem\">求解下列恰当（全）微分方程：(1) (3x² + 2y)dx + (2x + 6y²)dy = 0；(2) (e<sup>x</sup> sin y + 2x)dx + (e<sup>x</sup> cos y + 2y)dy = 0。</p>",
+    "steps": [
+      "(1) M = 3x² + 2y，N = 2x + 6y²；∂M/∂y = 2，∂N/∂x = 2，恰当。",
+      "f = ∫M dx = x³ + 2xy + h(y)；f<sub>y</sub> = 2x + h′(y) = N = 2x + 6y² ⇒ h′(y) = 6y² ⇒ h(y) = 2y³。通解 <strong>x³ + 2xy + 2y³ = C</strong>。",
+      "(2) M = e<sup>x</sup> sin y + 2x，N = e<sup>x</sup> cos y + 2y；∂M/∂y = e<sup>x</sup> cos y，∂N/∂x = e<sup>x</sup> cos y，恰当。",
+      "f = ∫M dx = e<sup>x</sup> sin y + x² + h(y)；f<sub>y</sub> = e<sup>x</sup> cos y + h′(y) = N ⇒ h′(y) = 2y ⇒ h(y) = y²。通解 <strong>e<sup>x</sup> sin y + x² + y² = C</strong>。"
+    ],
+    "ans": "<p>(1) x³ + 2xy + 2y³ = C；(2) e<sup>x</sup> sin y + x² + y² = C。</p>",
+    "note": "先验证 ∂M/∂y = ∂N/∂x；积分时加待定函数 h(y)，再由 f<sub>y</sub> = N 定出。",
+    "exp": [
+      "考点：恰当方程判定、求原函数。",
+      "得分要点：(1) 验证 2 分、求 f 4 分；(2) 验证 2 分、求 f 4 分。",
+      "认知层次说明：L3 应用，要求按恰当方程流程求解。"
+    ],
+    "lib": "ode",
+    "id": "ode-29",
+    "new": true,
+    "exp_html": "<li>考点：恰当方程判定、求原函数。</li><li>得分要点：(1) 验证 2 分、求 f 4 分；(2) 验证 2 分、求 f 4 分。</li><li>认知层次说明：L3 应用，要求按恰当方程流程求解。</li>"
+  },
+  {
+    "no": "30",
+    "chapter": "第1章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "一阶线性微分方程与积分因子（新题）",
+    "q": "<p class=\"stem\">求下列一阶线性微分方程的通解：(1) y′ + 2xy = 2x；(2) y′ − (1/x)y = x²（x &gt; 0）。</p>",
+    "steps": [
+      "(1) p(x) = 2x，积分因子 μ = e<sup>∫2x dx</sup> = e<sup>x²</sup>。",
+      "两边乘 e<sup>x²</sup>：(y e<sup>x²</sup>)′ = 2x e<sup>x²</sup>；积分 y e<sup>x²</sup> = e<sup>x²</sup> + C ⇒ <strong>y = 1 + C e<sup>−x²</sup></strong>。",
+      "(2) p(x) = −1/x，积分因子 μ = e<sup>∫−1/x dx</sup> = 1/x。",
+      "两边乘 1/x：(y/x)′ = x；积分 y/x = x²/2 + C ⇒ <strong>y = x³/2 + Cx</strong>。"
+    ],
+    "ans": "<p>(1) y = 1 + C e<sup>−x²</sup>；(2) y = x³/2 + Cx。</p>",
+    "note": "先化标准型 y′ + p(x)y = q(x)；积分因子 μ = e<sup>∫p dx</sup>，别把 p 与 q 弄混。",
+    "exp": [
+      "考点：一阶线性方程、积分因子。",
+      "得分要点：(1) 积分因子 2 分、通解 3 分；(2) 积分因子 2 分、通解 3 分。",
+      "认知层次说明：L3 应用，要求用积分因子法解一阶线性方程。"
+    ],
+    "lib": "ode",
+    "id": "ode-30",
+    "new": true,
+    "exp_html": "<li>考点：一阶线性方程、积分因子。</li><li>得分要点：(1) 积分因子 2 分、通解 3 分；(2) 积分因子 2 分、通解 3 分。</li><li>认知层次说明：L3 应用，要求用积分因子法解一阶线性方程。</li>"
+  },
+  {
+    "no": "31",
+    "chapter": "第1章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "取倒数互换自变量化线性（新题）",
+    "q": "<p class=\"stem\">求微分方程 y′ = 1/(y − x) 的通解（提示：把 x 看作 y 的函数）。</p>",
+    "steps": [
+      "取倒数：dx/dy = y − x，即 dx/dy + x = y，这是关于 x(y) 的一阶线性方程。",
+      "p(y) = 1，积分因子 μ = e<sup>∫1 dy</sup> = e<sup>y</sup>。",
+      "两边乘 e<sup>y</sup>：(x e<sup>y</sup>)′ = y e<sup>y</sup>；分部积分 ∫y e<sup>y</sup>dy = (y − 1)e<sup>y</sup> + C。",
+      "故 x e<sup>y</sup> = (y − 1)e<sup>y</sup> + C ⇒ <strong>x = y − 1 + C e<sup>−y</sup></strong>。"
+    ],
+    "ans": "<p>x = y − 1 + C e<sup>−y</sup>。</p>",
+    "note": "遇到 y′ = 1/(g(y) − x) 这类关于 y 非线性的方程，取倒数把 x 当因变量；本题 μ 是对 y 的函数 e<sup>y</sup>。",
+    "exp": [
+      "考点：取倒数互换自变量、一阶线性方程、分部积分。",
+      "得分要点：取倒数化线性 3 分；积分因子 2 分；积分 3 分；通解 2 分。",
+      "认知层次说明：L3 应用，要求互换自变量化线性方程。"
+    ],
+    "lib": "ode",
+    "id": "ode-31",
+    "new": true,
+    "exp_html": "<li>考点：取倒数互换自变量、一阶线性方程、分部积分。</li><li>得分要点：取倒数化线性 3 分；积分因子 2 分；积分 3 分；通解 2 分。</li><li>认知层次说明：L3 应用，要求互换自变量化线性方程。</li>"
+  },
+  {
+    "no": "32",
+    "chapter": "第1章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "伯努利微分方程（新题）",
+    "q": "<p class=\"stem\">求下列伯努利方程的通解：(1) y′ + y = e<sup>−x</sup>y²；(2) y′ + (1/x)y = y³（x &gt; 0）。</p>",
+    "steps": [
+      "(1) n = 2，两边除以 y²：y<sup>−2</sup>y′ + y<sup>−1</sup> = e<sup>−x</sup>；令 u = y<sup>1−2</sup> = y<sup>−1</sup>，u′ = −y<sup>−2</sup>y′，代入得 −u′ + u = e<sup>−x</sup> ⇒ u′ − u = −e<sup>−x</sup>。",
+      "μ = e<sup>−x</sup>；两边乘 e<sup>−x</sup>：(u e<sup>−x</sup>)′ = −e<sup>−2x</sup>；积分 u e<sup>−x</sup> = ½e<sup>−2x</sup> + C ⇒ u = ½e<sup>−x</sup> + C e<sup>x</sup>。",
+      "回代 u = 1/y：<strong>y = 1/(½e<sup>−x</sup> + C e<sup>x</sup>) = 2e<sup>x</sup>/(1 + 2C e<sup>2x</sup>)</strong>。",
+      "(2) n = 3，两边除以 y³：y<sup>−3</sup>y′ + (1/x)y<sup>−2</sup> = 1；令 u = y<sup>1−3</sup> = y<sup>−2</sup>，u′ = −2y<sup>−3</sup>y′，代入得 −½u′ + (1/x)u = 1 ⇒ u′ − (2/x)u = −2。",
+      "μ = e<sup>∫−2/x dx</sup> = x<sup>−2</sup>；两边乘 x<sup>−2</sup>：(u x<sup>−2</sup>)′ = −2x<sup>−2</sup>；积分 u x<sup>−2</sup> = 2/x + C ⇒ u = 2x + Cx²。",
+      "回代 u = y<sup>−2</sup>：<strong>y<sup>−2</sup> = 2x + Cx²</strong>，即 y = 1/√(2x + Cx²)。"
+    ],
+    "ans": "<p>(1) y = 2e<sup>x</sup>/(1 + 2C e<sup>2x</sup>)（等价 y<sup>−1</sup> = ½e<sup>−x</sup> + C e<sup>x</sup>）；(2) y<sup>−2</sup> = 2x + Cx²（即 y = 1/√(2x + Cx²)）。</p>",
+    "note": "伯努利换元 u = y<sup>1−n</sup>；两边除以 y<sup>n</sup> 时注意 y = 0 是否为特解。",
+    "exp": [
+      "考点：伯努利方程换元 u = y<sup>1−n</sup>、一阶线性方程。",
+      "得分要点：(1) 换元与化线性 3 分、通解 3 分；(2) 换元 2 分、通解 2 分。",
+      "认知层次说明：L3 应用，要求用换元法解伯努利方程。"
+    ],
+    "lib": "ode",
+    "id": "ode-32",
+    "new": true,
+    "exp_html": "<li>考点：伯努利方程换元 u = y<sup>1−n</sup>、一阶线性方程。</li><li>得分要点：(1) 换元与化线性 3 分、通解 3 分；(2) 换元 2 分、通解 2 分。</li><li>认知层次说明：L3 应用，要求用换元法解伯努利方程。</li>"
+  },
+  {
+    "no": "33",
+    "chapter": "第1章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "线性组合换元型方程（新题）",
+    "q": "<p class=\"stem\">用换元法求解下列方程：(1) y′ = (x − y + 3)²；(2) y′ = (2x + y)²。</p>",
+    "steps": [
+      "(1) 令 u = x − y + 3，则 u′ = 1 − y′ = 1 − u²；分离变量 du/(1 − u²) = dx。",
+      "积分 artanh u = x + C ⇒ u = tanh(x + C)；回代 u = x − y + 3：<strong>y = x + 3 − tanh(x + C)</strong>。",
+      "(2) 令 u = 2x + y，则 u′ = 2 + y′ = 2 + u²；分离变量 du/(u² + 2) = dx。",
+      "积分 (1/√2)arctan(u/√2) = x + C ⇒ arctan(u/√2) = √2(x + C) ⇒ u = √2 tan[√2(x + C)]。",
+      "回代 u = 2x + y：<strong>y = √2 tan[√2(x + C)] − 2x</strong>。"
+    ],
+    "ans": "<p>(1) y = x + 3 − tanh(x + C)；(2) y = √2 tan[√2(x + C)] − 2x。</p>",
+    "note": "令 u = ax + by + c 时 u′ = a + b y′；注意 (1) 中 u′ = 1 − y′，(2) 中 u′ = 2 + y′。",
+    "exp": [
+      "考点：线性组合换元 u = ax + by + c、可分离变量。",
+      "得分要点：(1) 换元 2 分、分离积分 3 分、回代 1 分；(2) 换元 2 分、通解 2 分。",
+      "认知层次说明：L3 应用，要求识别线性组合结构并换元求解。"
+    ],
+    "lib": "ode",
+    "id": "ode-33",
+    "new": true,
+    "exp_html": "<li>考点：线性组合换元 u = ax + by + c、可分离变量。</li><li>得分要点：(1) 换元 2 分、分离积分 3 分、回代 1 分；(2) 换元 2 分、通解 2 分。</li><li>认知层次说明：L3 应用，要求识别线性组合结构并换元求解。</li>"
+  },
+  {
+    "no": "34",
+    "chapter": "第2章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "降阶法求第二线性无关解（新题）",
+    "q": "<p class=\"stem\">已知 y<sub>1</sub> = x 是 Euler-Cauchy 方程 x²y″ + xy′ − y = 0 的一个解，用降阶法求另一个线性无关解 y<sub>2</sub>，并写出通解。</p>",
+    "steps": [
+      "设 y = u(x)·y<sub>1</sub> = ux，则 y′ = u′x + u，y″ = u″x + 2u′。",
+      "代入原方程：x²(u″x + 2u′) + x(u′x + u) − ux = u″x³ + 3u′x² = 0（u 项系数 1 − 1 = 0，天然验算）。",
+      "令 w = u′，得 x w′ + 3w = 0 ⇒ dw/w = −3dx/x ⇒ w = C₁x<sup>−3</sup>。",
+      "积分 u = C₁x<sup>−2</sup>/(−2) + C₂；取最简常数 C₁ = −2，C₂ = 0，得 u = x<sup>−2</sup>，故 <strong>y<sub>2</sub> = ux = 1/x</strong>。",
+      "通解 <strong>y = c₁x + c₂/x</strong>。"
+    ],
+    "ans": "<p>y<sub>2</sub> = 1/x；通解 y = c₁x + c₂/x。</p>",
+    "note": "代入后 u 的系数必为 0（天然验算）；求第二解时积分常数取最简即可。",
+    "exp": [
+      "考点：降阶法、Euler-Cauchy 方程。",
+      "得分要点：设 y = uy<sub>1</sub> 并求导 2 分；代入化简 3 分；令 w = u′ 求解 3 分；通解 2 分。",
+      "认知层次说明：L3 应用，要求用降阶法求第二线性无关解。"
+    ],
+    "lib": "ode",
+    "id": "ode-34",
+    "new": true,
+    "exp_html": "<li>考点：降阶法、Euler-Cauchy 方程。</li><li>得分要点：设 y = uy<sub>1</sub> 并求导 2 分；代入化简 3 分；令 w = u′ 求解 3 分；通解 2 分。</li><li>认知层次说明：L3 应用，要求用降阶法求第二线性无关解。</li>"
+  },
+  {
+    "no": "35",
+    "chapter": "第2章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "常系数二阶齐次：复根与初值（新题）",
+    "q": "<p class=\"stem\">求下列二阶常系数齐次线性微分方程：(1) y″ − 2y′ + 5y = 0 的通解；(2) y″ + 2y′ + 2y = 0 满足 y(0) = 1、y′(0) = 0 的特解。</p>",
+    "steps": [
+      "(1) 特征方程 λ² − 2λ + 5 = 0 ⇒ λ = (2 ± √(4 − 20))/2 = 1 ± 2i。",
+      "由共轭复根公式（p = 1，q = 2）：<strong>y = e<sup>x</sup>(c₁cos 2x + c₂sin 2x)</strong>。",
+      "(2) 特征方程 λ² + 2λ + 2 = 0 ⇒ λ = −1 ± i，通解 y = e<sup>−x</sup>(c₁cos x + c₂sin x)。",
+      "代入初值：y(0) = c₁ = 1；y′ = e<sup>−x</sup>[(−c₁ + c₂)cos x + (−c₁ − c₂)sin x]，y′(0) = −c₁ + c₂ = 0 ⇒ c₂ = 1。",
+      "故 <strong>y = e<sup>−x</sup>(cos x + sin x)</strong>。"
+    ],
+    "ans": "<p>(1) y = e<sup>x</sup>(c₁cos 2x + c₂sin 2x)；(2) y = e<sup>−x</sup>(cos x + sin x)。</p>",
+    "note": "复根 p ± iq 时实部放指数 e<sup>px</sup>，虚部放三角函数；求导代初值时注意乘积法则。",
+    "exp": [
+      "考点：常系数二阶齐次方程、共轭复根、初值问题。",
+      "得分要点：(1) 特征根 2 分、通解 2 分；(2) 通解 2 分、代初值 2 分、特解 2 分。",
+      "认知层次说明：L3 应用，要求求复根通解与初值特解。"
+    ],
+    "lib": "ode",
+    "id": "ode-35",
+    "new": true,
+    "exp_html": "<li>考点：常系数二阶齐次方程、共轭复根、初值问题。</li><li>得分要点：(1) 特征根 2 分、通解 2 分；(2) 通解 2 分、代初值 2 分、特解 2 分。</li><li>认知层次说明：L3 应用，要求求复根通解与初值特解。</li>"
+  },
+  {
+    "no": "36",
+    "chapter": "第2章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "欧拉-柯西方程三种根型（新题）",
+    "q": "<p class=\"stem\">求下列 Euler-Cauchy 方程的通解：(1) x²y″ + 2xy′ − 2y = 0；(2) x²y″ + 3xy′ + y = 0；(3) x²y″ − 3xy′ + 13y = 0。</p>",
+    "steps": [
+      "令 y = x<sup>m</sup>，代入得特征方程 m(m−1) + am + b = 0。",
+      "(1) m(m−1) + 2m − 2 = m² + m − 2 = (m + 2)(m − 1) = 0 ⇒ m = 1, −2；通解 <strong>y = c₁x + c₂x<sup>−2</sup></strong>。",
+      "(2) m(m−1) + 3m + 1 = m² + 2m + 1 = (m + 1)² = 0 ⇒ m = −1（二重）；通解 <strong>y = (c₁ + c₂ ln x)/x</strong>。",
+      "(3) m(m−1) − 3m + 13 = m² − 4m + 13 = 0 ⇒ m = 2 ± 3i；通解 <strong>y = x²[c₁cos(3 ln x) + c₂sin(3 ln x)]</strong>。"
+    ],
+    "ans": "<p>(1) y = c₁x + c₂x<sup>−2</sup>；(2) y = (c₁ + c₂ln x)/x；(3) y = x²[c₁cos(3 ln x) + c₂sin(3 ln x)]。</p>",
+    "note": "欧拉-柯西方程特征方程是 m(m−1) + am + b = 0；重根乘 ln x，复根把 x 换成 ln x。",
+    "exp": [
+      "考点：Euler-Cauchy 方程三种根型。",
+      "得分要点：每问特征方程 2 分、通解 1.5 分。",
+      "认知层次说明：L3 应用，要求按根型写通解。"
+    ],
+    "lib": "ode",
+    "id": "ode-36",
+    "new": true,
+    "exp_html": "<li>考点：Euler-Cauchy 方程三种根型。</li><li>得分要点：每问特征方程 2 分、通解 1.5 分。</li><li>认知层次说明：L3 应用，要求按根型写通解。</li>"
+  },
+  {
+    "no": "37",
+    "chapter": "第2章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "待定系数法三大基本型（新题）",
+    "q": "<p class=\"stem\">已知 y″ + 4y′ + 3y = u(x)，其特征根为 λ<sub>1</sub> = −1、λ<sub>2</sub> = −3。用待定系数法求下列 u(x) 时的特解：(1) u(x) = 3x + 1；(2) u(x) = 5e<sup>2x</sup>；(3) u(x) = cos 2x。</p>",
+    "steps": [
+      "(1) 0 不是特征根，设 y<sub>p</sub> = Ax + B；y<sub>p</sub>′ = A，y<sub>p</sub>″ = 0。代入：4A + 3(Ax + B) = 3Ax + (4A + 3B) = 3x + 1 ⇒ 3A = 3，4A + 3B = 1 ⇒ A = 1，B = −1。故 <strong>y<sub>p</sub> = x − 1</strong>。",
+      "(2) 2 不是特征根，设 y<sub>p</sub> = Ae<sup>2x</sup>；y<sub>p</sub>′ = 2Ae<sup>2x</sup>，y<sub>p</sub>″ = 4Ae<sup>2x</sup>。代入：(4 + 8 + 3)Ae<sup>2x</sup> = 15Ae<sup>2x</sup> = 5e<sup>2x</sup> ⇒ A = 1/3。故 <strong>y<sub>p</sub> = (1/3)e<sup>2x</sup></strong>。",
+      "(3) ±2i 不是特征根，设 y<sub>p</sub> = A sin 2x + B cos 2x；y<sub>p</sub>′ = 2A cos 2x − 2B sin 2x，y<sub>p</sub>″ = −4A sin 2x − 4B cos 2x。",
+      "代入并比较系数：sin 2x 项 −A − 8B = 0；cos 2x 项 8A − B = 1。解得 A = 8/65，B = −1/65。故 <strong>y<sub>p</sub> = (8/65)sin 2x − (1/65)cos 2x</strong>。"
+    ],
+    "ans": "<p>(1) y<sub>p</sub> = x − 1；(2) y<sub>p</sub> = (1/3)e<sup>2x</sup>；(3) y<sub>p</sub> = (8/65)sin 2x − (1/65)cos 2x。</p>",
+    "note": "右端只有 cos 2x 时也必须同时设 A sin 2x 与 B cos 2x；先求特征根判断是否重复。",
+    "exp": [
+      "考点：待定系数法三种基本型。",
+      "得分要点：(1) 3 分；(2) 3 分；(3) 设形 2 分、系数 2 分。",
+      "认知层次说明：L3 应用，要求按右端类型设特解并求系数。"
+    ],
+    "lib": "ode",
+    "id": "ode-37",
+    "new": true,
+    "exp_html": "<li>考点：待定系数法三种基本型。</li><li>得分要点：(1) 3 分；(2) 3 分；(3) 设形 2 分、系数 2 分。</li><li>认知层次说明：L3 应用，要求按右端类型设特解并求系数。</li>"
+  },
+  {
+    "no": "38",
+    "chapter": "第2章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "叠加原理与乘法修正（新题）",
+    "q": "<p class=\"stem\">用待定系数法（注意乘法修正）求下列方程的通解：(1) y″ − 4y′ + 3y = 2e<sup>3x</sup> + 3x − 4；(2) y″ + 4y′ + 4y = e<sup>−2x</sup> + 2e<sup>x</sup>。</p>",
+    "steps": [
+      "(1) 特征方程 λ² − 4λ + 3 = (λ − 1)(λ − 3) = 0 ⇒ 特征根 1, 3；y<sub>h</sub> = c₁e<sup>x</sup> + c₂e<sup>3x</sup>。",
+      "右端 2e<sup>3x</sup> 与 λ = 3 重复，设 A x e<sup>3x</sup>；3x − 4 为一次多项式，0 不是特征根，设 Bx + C。故 y<sub>p</sub> = A x e<sup>3x</sup> + Bx + C。",
+      "代入：对 A x e<sup>3x</sup>，L[y] = 2A e<sup>3x</sup> = 2e<sup>3x</sup> ⇒ A = 1；对 Bx + C，L[y] = 3Bx + (−4B + 3C) = 3x − 4 ⇒ B = 1，C = 0。故 y<sub>p</sub> = x e<sup>3x</sup> + x。",
+      "通解 <strong>y = c₁e<sup>x</sup> + c₂e<sup>3x</sup> + x e<sup>3x</sup> + x</strong>。",
+      "(2) 特征方程 λ² + 4λ + 4 = (λ + 2)² = 0 ⇒ λ = −2（二重）；y<sub>h</sub> = (c₁ + c₂x)e<sup>−2x</sup>。",
+      "e<sup>−2x</sup> 与二重根重复，须乘 x²，设 A x² e<sup>−2x</sup>；2e<sup>x</sup> 不重复，设 B e<sup>x</sup>。故 y<sub>p</sub> = A x² e<sup>−2x</sup> + B e<sup>x</sup>。",
+      "代入：对 A x² e<sup>−2x</sup>，L[y] = 2A e<sup>−2x</sup> = e<sup>−2x</sup> ⇒ A = 1/2；对 B e<sup>x</sup>，L[y] = 9B e<sup>x</sup> = 2e<sup>x</sup> ⇒ B = 2/9。故 y<sub>p</sub> = (1/2)x² e<sup>−2x</sup> + (2/9)e<sup>x</sup>。",
+      "通解 <strong>y = (c₁ + c₂x)e<sup>−2x</sup> + (1/2)x² e<sup>−2x</sup> + (2/9)e<sup>x</sup></strong>。"
+    ],
+    "ans": "<p>(1) y = c₁e<sup>x</sup> + c₂e<sup>3x</sup> + x e<sup>3x</sup> + x；(2) y = (c₁ + c₂x)e<sup>−2x</sup> + (1/2)x²e<sup>−2x</sup> + (2/9)e<sup>x</sup>。</p>",
+    "note": "与齐次解重复的项按重数乘 x、x²……；二重根重复必须乘 x²。",
+    "exp": [
+      "考点：叠加原理、乘法修正（共振）。",
+      "得分要点：(1) 齐次 1 分、设形 3 分、系数 2 分、通解 1 分；(2) 齐次 1 分、设形 2 分、通解 2 分。",
+      "认知层次说明：L3 应用，要求处理共振项并叠加特解。"
+    ],
+    "lib": "ode",
+    "id": "ode-38",
+    "new": true,
+    "exp_html": "<li>考点：叠加原理、乘法修正（共振）。</li><li>得分要点：(1) 齐次 1 分、设形 3 分、系数 2 分、通解 1 分；(2) 齐次 1 分、设形 2 分、通解 2 分。</li><li>认知层次说明：L3 应用，要求处理共振项并叠加特解。</li>"
+  },
+  {
+    "no": "39",
+    "chapter": "第2章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "参数变易法（新题）",
+    "q": "<p class=\"stem\">用参数变易法求 y″ − 2y′ + y = e<sup>x</sup>/x（x &gt; 0）的一个特解。</p>",
+    "steps": [
+      "齐次方程 y″ − 2y′ + y = 0 的特征方程 (λ − 1)² = 0，基础解系 y<sub>1</sub> = e<sup>x</sup>，y<sub>2</sub> = x e<sup>x</sup>。",
+      "朗斯基行列式 W = y<sub>1</sub>y<sub>2</sub>′ − y<sub>1</sub>′y<sub>2</sub> = e<sup>x</sup>·e<sup>x</sup>(1 + x) − e<sup>x</sup>·x e<sup>x</sup> = e<sup>2x</sup>。",
+      "参数变易法（首项系数已为 1，f(x) = e<sup>x</sup>/x）：v<sub>1</sub>′ = −y<sub>2</sub>f/W = −x e<sup>x</sup>·(e<sup>x</sup>/x)/e<sup>2x</sup> = −1 ⇒ v<sub>1</sub> = −x。",
+      "v<sub>2</sub>′ = y<sub>1</sub>f/W = e<sup>x</sup>·(e<sup>x</sup>/x)/e<sup>2x</sup> = 1/x ⇒ v<sub>2</sub> = ln x。",
+      "合成特解：y<sub>p</sub> = v<sub>1</sub>y<sub>1</sub> + v<sub>2</sub>y<sub>2</sub> = −x e<sup>x</sup> + x e<sup>x</sup> ln x = <strong>x e<sup>x</sup>(ln x − 1)</strong>。"
+    ],
+    "ans": "<p>y<sub>p</sub> = x e<sup>x</sup>(ln x − 1)。</p>",
+    "note": "记住 v<sub>1</sub> 带负号、v<sub>2</sub> 不带负号；W = y<sub>1</sub>y<sub>2</sub>′ − y<sub>1</sub>′y<sub>2</sub>，合成时是 v<sub>1</sub>y<sub>1</sub> + v<sub>2</sub>y<sub>2</sub>。",
+    "exp": [
+      "考点：参数变易法、朗斯基行列式。",
+      "得分要点：基础解系与 W 2 分；v<sub>1</sub>、v<sub>2</sub> 4 分；合成特解 4 分。",
+      "认知层次说明：L3 应用，要求用参数变易法求特解。"
+    ],
+    "lib": "ode",
+    "id": "ode-39",
+    "new": true,
+    "exp_html": "<li>考点：参数变易法、朗斯基行列式。</li><li>得分要点：基础解系与 W 2 分；v<sub>1</sub>、v<sub>2</sub> 4 分；合成特解 4 分。</li><li>认知层次说明：L3 应用，要求用参数变易法求特解。</li>"
+  },
+  {
+    "no": "40",
+    "chapter": "第2章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "二阶非齐次综合初值问题（新题）",
+    "q": "<p class=\"stem\">求下列初值问题的解：(1) y″ − y = 2e<sup>x</sup> + 3x，y(0) = 1，y′(0) = 0；(2) y″ + y = 4 cos x，y(0) = 2，y′(0) = 1。</p>",
+    "steps": [
+      "(1) 特征方程 λ² − 1 = 0 ⇒ λ = ±1；y<sub>h</sub> = c₁e<sup>x</sup> + c₂e<sup>−x</sup>。",
+      "设 y<sub>p</sub> = A x e<sup>x</sup> + Bx + C：对 A x e<sup>x</sup>，L[y] = 2A e<sup>x</sup> = 2e<sup>x</sup> ⇒ A = 1；对 Bx + C，L[y] = −Bx − C = 3x ⇒ B = −3，C = 0。故 y<sub>p</sub> = x e<sup>x</sup> − 3x。",
+      "通解 y = c₁e<sup>x</sup> + c₂e<sup>−x</sup> + x e<sup>x</sup> − 3x。代入初值：y(0) = c₁ + c₂ = 1；y′(0) = c₁ − c₂ + 1 − 3 = 0 ⇒ c₁ − c₂ = 2。解得 c₁ = 3/2，c₂ = −1/2。故 <strong>y = (3/2)e<sup>x</sup> − (1/2)e<sup>−x</sup> + x e<sup>x</sup> − 3x</strong>。",
+      "(2) 特征方程 λ² + 1 = 0 ⇒ λ = ±i；y<sub>h</sub> = c₁cos x + c₂sin x。",
+      "右端 4 cos x 与 ±i 共振，设 y<sub>p</sub> = A x cos x + B x sin x；代入得 L[y<sub>p</sub>] = −2A sin x + 2B cos x = 4 cos x ⇒ A = 0，B = 2。故 y<sub>p</sub> = 2x sin x。",
+      "通解 y = c₁cos x + c₂sin x + 2x sin x。代入初值：y(0) = c₁ = 2；y′(0) = c₂ = 1。故 <strong>y = 2cos x + sin x + 2x sin x</strong>。"
+    ],
+    "ans": "<p>(1) y = (3/2)e<sup>x</sup> − (1/2)e<sup>−x</sup> + x e<sup>x</sup> − 3x；(2) y = 2cos x + sin x + 2x sin x。</p>",
+    "note": "必须先合成完整通解再代初值；cos x 与 ±i 共振时设 x(A cos x + B sin x)。",
+    "exp": [
+      "考点：二阶常系数非齐次方程、待定系数法、初值问题。",
+      "得分要点：(1) 齐次 1 分、特解 3 分、初值 2 分；(2) 齐次 1 分、特解 1 分、初值 2 分。",
+      "认知层次说明：L3 应用，要求完整求解非齐次初值问题。"
+    ],
+    "lib": "ode",
+    "id": "ode-40",
+    "new": true,
+    "exp_html": "<li>考点：二阶常系数非齐次方程、待定系数法、初值问题。</li><li>得分要点：(1) 齐次 1 分、特解 3 分、初值 2 分；(2) 齐次 1 分、特解 1 分、初值 2 分。</li><li>认知层次说明：L3 应用，要求完整求解非齐次初值问题。</li>"
+  },
+  {
+    "no": "41",
+    "chapter": "第3章",
+    "bloom": "L2 理解",
+    "type": "简答题",
+    "diff": 1,
+    "title": "用微分算子 D 表示高阶方程（新题）",
+    "q": "<p class=\"stem\">用微分算子 D = d/dx（或 d/dt）表示：(1) 2y‴ − y″ + 5y′ − 7y = sin 2x；(2) d⁴y/dt⁴ + 3d²y/dt² − 2dy/dt + y = e<sup>−t</sup>。</p>",
+    "steps": [
+      "记 D = d/dx，y<sup>(n)</sup> = D<sup>n</sup>y；提取 y 到括号右侧。",
+      "(1) 2y‴ − y″ + 5y′ − 7y = <strong>(2D³ − D² + 5D − 7)y = sin 2x</strong>。",
+      "(2) 令 D = d/dt：d⁴y/dt⁴ + 3d²y/dt² − 2dy/dt + y = <strong>(D⁴ + 3D² − 2D + 1)y = e<sup>−t</sup></strong>。"
+    ],
+    "ans": "<p>(1) (2D³ − D² + 5D − 7)y = sin 2x；(2) (D⁴ + 3D² − 2D + 1)y = e<sup>−t</sup>。</p>",
+    "note": "最后一项 −7y 或 +y 提取 y 后括号内必须留下常数项 −7 或 1。",
+    "exp": [
+      "考点：微分算子记号 D、算子表示。",
+      "得分要点：(1) 5 分；(2) 5 分。",
+      "认知层次说明：L2 理解，要求把高阶方程改写为算子形式。"
+    ],
+    "lib": "ode",
+    "id": "ode-41",
+    "new": true,
+    "exp_html": "<li>考点：微分算子记号 D、算子表示。</li><li>得分要点：(1) 5 分；(2) 5 分。</li><li>认知层次说明：L2 理解，要求把高阶方程改写为算子形式。</li>"
+  },
+  {
+    "no": "42",
+    "chapter": "第3章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "高阶常系数齐次：实根 + 复根（新题）",
+    "q": "<p class=\"stem\">求下列高阶常系数齐次方程的通解：(1) y‴ − 2y″ − y′ + 2y = 0；(2) y‴ + 2y″ + 5y′ = 0。</p>",
+    "steps": [
+      "(1) 特征方程 λ³ − 2λ² − λ + 2 = 0；分组分解：λ²(λ − 2) − (λ − 2) = (λ − 2)(λ² − 1) = (λ − 2)(λ − 1)(λ + 1) = 0 ⇒ λ = 2, 1, −1。",
+      "通解 <strong>y = c₁e<sup>2x</sup> + c₂e<sup>x</sup> + c₃e<sup>−x</sup></strong>。",
+      "(2) 特征方程 λ³ + 2λ² + 5λ = λ(λ² + 2λ + 5) = 0 ⇒ λ₁ = 0，λ₂,₃ = −1 ± 2i。",
+      "通解 <strong>y = c₁ + e<sup>−x</sup>(c₂cos 2x + c₃sin 2x)</strong>。"
+    ],
+    "ans": "<p>(1) y = c₁e<sup>2x</sup> + c₂e<sup>x</sup> + c₃e<sup>−x</sup>；(2) y = c₁ + e<sup>−x</sup>(c₂cos 2x + c₃sin 2x)。</p>",
+    "note": "三次特征方程先试小整数根（±1、±2）因式分解；缺常数项时先提取 λ。",
+    "exp": [
+      "考点：高阶常系数齐次方程、特征方程因式分解。",
+      "得分要点：每问特征方程 2 分、通解 3 分。",
+      "认知层次说明：L3 应用，要求求三阶常系数齐次方程通解。"
+    ],
+    "lib": "ode",
+    "id": "ode-42",
+    "new": true,
+    "exp_html": "<li>考点：高阶常系数齐次方程、特征方程因式分解。</li><li>得分要点：每问特征方程 2 分、通解 3 分。</li><li>认知层次说明：L3 应用，要求求三阶常系数齐次方程通解。</li>"
+  },
+  {
+    "no": "43",
+    "chapter": "第3章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "高阶齐次重根与初值问题（新题）",
+    "q": "<p class=\"stem\">求下列初值问题的解：(1) y‴ − 6y″ + 12y′ − 8y = 0，y(0) = 1，y′(0) = 0，y″(0) = 0；(2) y⁗ − 4y‴ + 6y″ − 4y′ + y = 0，y(0) = 1，y′(0) = y″(0) = y‴(0) = 0。</p>",
+    "steps": [
+      "(1) 特征方程 λ³ − 6λ² + 12λ − 8 = (λ − 2)³ = 0 ⇒ λ = 2（三重根）；通解 y = (c₁ + c₂x + c₃x²)e<sup>2x</sup>。",
+      "代入初值：y(0) = c₁ = 1；y′(0) = c₂ + 2c₁ = 0 ⇒ c₂ = −2；y″(0) = 2(c₂ + 2c₁) + (2c₃ + 2c₂) = 0 ⇒ 2c₃ − 4 = 0 ⇒ c₃ = 2。故 <strong>y = (1 − 2x + 2x²)e<sup>2x</sup></strong>。",
+      "(2) 特征方程 λ⁴ − 4λ³ + 6λ² − 4λ + 1 = (λ − 1)⁴ = 0 ⇒ λ = 1（四重根）；通解 y = (c₁ + c₂x + c₃x² + c₄x³)e<sup>x</sup>。",
+      "代入初值：y(0) = c₁ = 1；y′(0) = c₁ + c₂ = 0 ⇒ c₂ = −1；y″(0) = c₁ + 2c₂ + 2c₃ = 0 ⇒ 1 − 2 + 2c₃ = 0 ⇒ c₃ = 1/2；y‴(0) = c₁ + 3c₂ + 6c₃ + 6c₄ = 0 ⇒ 1 − 3 + 3 + 6c₄ = 0 ⇒ c₄ = −1/6。",
+      "故 <strong>y = (1 − x + x²/2 − x³/6)e<sup>x</sup></strong>。"
+    ],
+    "ans": "<p>(1) y = (1 − 2x + 2x²)e<sup>2x</sup>；(2) y = (1 − x + x²/2 − x³/6)e<sup>x</sup>。</p>",
+    "note": "k 重根乘 x、…、x<sup>k−1</sup>；初值个数等于阶数，逐次求导代入。",
+    "exp": [
+      "考点：高阶齐次重根、初值问题。",
+      "得分要点：(1) 特征根与通解 3 分、代初值 2 分；(2) 通解 2 分、代初值 3 分。",
+      "认知层次说明：L3 应用，要求处理重根并求初值特解。"
+    ],
+    "lib": "ode",
+    "id": "ode-43",
+    "new": true,
+    "exp_html": "<li>考点：高阶齐次重根、初值问题。</li><li>得分要点：(1) 特征根与通解 3 分、代初值 2 分；(2) 通解 2 分、代初值 3 分。</li><li>认知层次说明：L3 应用，要求处理重根并求初值特解。</li>"
+  },
+  {
+    "no": "44",
+    "chapter": "第3章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "三阶欧拉-柯西方程（新题）",
+    "q": "<p class=\"stem\">求下列三阶 Euler-Cauchy 方程的通解：(1) x³y‴ − 6x²y″ + 18xy′ − 24y = 0；(2) x³y‴ + 3x²y″ − 6xy′ + 6y = 0。</p>",
+    "steps": [
+      "令 y = x<sup>m</sup>，代入得 m(m−1)(m−2) + a m(m−1) + b m + c = 0。",
+      "(1) a = −6，b = 18，c = −24：m(m−1)(m−2) − 6m(m−1) + 18m − 24 = m³ − 9m² + 26m − 24 = (m − 2)(m − 3)(m − 4) = 0 ⇒ m = 2, 3, 4；通解 <strong>y = c₁x² + c₂x³ + c₃x⁴</strong>。",
+      "(2) a = 3，b = −6，c = 6：m(m−1)(m−2) + 3m(m−1) − 6m + 6 = m³ − 7m + 6 = (m − 1)(m − 2)(m + 3) = 0 ⇒ m = 1, 2, −3；通解 <strong>y = c₁x + c₂x² + c₃x<sup>−3</sup></strong>。"
+    ],
+    "ans": "<p>(1) y = c₁x² + c₂x³ + c₃x⁴；(2) y = c₁x + c₂x² + c₃x<sup>−3</sup>。</p>",
+    "note": "现场展开 m(m−1)(m−2) 比死背公式稳；三次特征方程先试小整数根。",
+    "exp": [
+      "考点：三阶 Euler-Cauchy 方程、特征方程。",
+      "得分要点：每问特征方程 2 分、通解 3 分。",
+      "认知层次说明：L3 应用，要求求三阶欧拉-柯西方程通解。"
+    ],
+    "lib": "ode",
+    "id": "ode-44",
+    "new": true,
+    "exp_html": "<li>考点：三阶 Euler-Cauchy 方程、特征方程。</li><li>得分要点：每问特征方程 2 分、通解 3 分。</li><li>认知层次说明：L3 应用，要求求三阶欧拉-柯西方程通解。</li>"
+  },
+  {
+    "no": "45",
+    "chapter": "第3章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "高阶非齐次待定系数法（含重根）（新题）",
+    "q": "<p class=\"stem\">求下列高阶常系数非齐次方程的通解：(1) y‴ − 3y″ + 3y′ − y = 6e<sup>x</sup> + x；(2) (D⁴ − 5D² + 4)y = sin x。</p>",
+    "steps": [
+      "(1) 特征方程 λ³ − 3λ² + 3λ − 1 = (λ − 1)³ = 0 ⇒ λ = 1 三重根；y<sub>h</sub> = (c₁ + c₂x + c₃x²)e<sup>x</sup>。",
+      "右端 6e<sup>x</sup> 与三重根共振，须乘 x³，设 A x³e<sup>x</sup>；x 为一次式，0 不是特征根，设 Bx + C。故 y<sub>p</sub> = A x³e<sup>x</sup> + Bx + C。",
+      "利用 (D − 1)(e<sup>x</sup>g) = e<sup>x</sup>Dg：(D − 1)³(A x³e<sup>x</sup>) = A e<sup>x</sup>D³(x³) = 6A e<sup>x</sup> = 6e<sup>x</sup> ⇒ A = 1。",
+      "对 Bx + C：(D − 1)³(Bx + C) = −Bx + 3B − C = x ⇒ B = −1，C = −3。故 y<sub>p</sub> = x³e<sup>x</sup> − x − 3。通解 <strong>y = (c₁ + c₂x + c₃x²)e<sup>x</sup> + x³e<sup>x</sup> − x − 3</strong>。",
+      "(2) 特征方程 λ⁴ − 5λ² + 4 = (λ² − 1)(λ² − 4) = 0 ⇒ λ = ±1, ±2；y<sub>h</sub> = c₁e<sup>x</sup> + c₂e<sup>−x</sup> + c₃e<sup>2x</sup> + c₄e<sup>−2x</sup>。",
+      "右端 sin x，±i 不是特征根，设 y<sub>p</sub> = A sin x + B cos x；D² → −1，D⁴ → 1，代入得 (1 + 5 + 4)y<sub>p</sub> = 10y<sub>p</sub> = sin x ⇒ A = 1/10，B = 0。故 y<sub>p</sub> = (1/10)sin x。",
+      "通解 <strong>y = c₁e<sup>x</sup> + c₂e<sup>−x</sup> + c₃e<sup>2x</sup> + c₄e<sup>−2x</sup> + (1/10)sin x</strong>。"
+    ],
+    "ans": "<p>(1) y = (c₁ + c₂x + c₃x²)e<sup>x</sup> + x³e<sup>x</sup> − x − 3；(2) y = c₁e<sup>x</sup> + c₂e<sup>−x</sup> + c₃e<sup>2x</sup> + c₄e<sup>−2x</sup> + (1/10)sin x。</p>",
+    "note": "三重根重复必须乘 x³；纯偶阶算子方程可把 D²、D⁴ 换成常数秒算。",
+    "exp": [
+      "考点：高阶非齐次待定系数法、三重根共振、算子法。",
+      "得分要点：(1) 齐次 2 分、设形 3 分、特解 3 分；(2) 齐次 1 分、特解 1 分。",
+      "认知层次说明：L3 应用，要求处理三重根共振与偶阶算子方程。"
+    ],
+    "lib": "ode",
+    "id": "ode-45",
+    "new": true,
+    "exp_html": "<li>考点：高阶非齐次待定系数法、三重根共振、算子法。</li><li>得分要点：(1) 齐次 2 分、设形 3 分、特解 3 分；(2) 齐次 1 分、特解 1 分。</li><li>认知层次说明：L3 应用，要求处理三重根共振与偶阶算子方程。</li>"
+  },
+  {
+    "no": "46",
+    "chapter": "第3章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "高阶参数变易法（新题）",
+    "q": "<p class=\"stem\">用参数变易法求 y‴ − y′ = e<sup>x</sup> 的一个特解（已知对应齐次方程的基础解系为 1、e<sup>x</sup>、e<sup>−x</sup>）。</p>",
+    "steps": [
+      "方程首项系数已为 1，u(x) = e<sup>x</sup>；y<sub>1</sub> = 1，y<sub>2</sub> = e<sup>x</sup>，y<sub>3</sub> = e<sup>−x</sup>。",
+      "计算朗斯基行列式：W = det[[1, e<sup>x</sup>, e<sup>−x</sup>], [0, e<sup>x</sup>, −e<sup>−x</sup>], [0, e<sup>x</sup>, e<sup>−x</sup>]] = 2。",
+      "计算 W<sub>1</sub>、W<sub>2</sub>、W<sub>3</sub>（第 k 列换为 (0, 0, 1)<sup>T</sup>）：W<sub>1</sub> = −2，W<sub>2</sub> = e<sup>−x</sup>，W<sub>3</sub> = e<sup>x</sup>。",
+      "v<sub>k</sub>′ = (W<sub>k</sub>/W)u：v<sub>1</sub>′ = −e<sup>x</sup> ⇒ v<sub>1</sub> = −e<sup>x</sup>；v<sub>2</sub>′ = (e<sup>−x</sup>/2)e<sup>x</sup> = 1/2 ⇒ v<sub>2</sub> = x/2；v<sub>3</sub>′ = (e<sup>x</sup>/2)e<sup>x</sup> = e<sup>2x</sup>/2 ⇒ v<sub>3</sub> = e<sup>2x</sup>/4。",
+      "合成特解：y<sub>p</sub> = v<sub>1</sub>·1 + v<sub>2</sub>·e<sup>x</sup> + v<sub>3</sub>·e<sup>−x</sup> = −e<sup>x</sup> + (x/2)e<sup>x</sup> + (1/4)e<sup>x</sup> = <strong>(x/2 − 3/4)e<sup>x</sup></strong>。"
+    ],
+    "ans": "<p>y<sub>p</sub> = (x/2 − 3/4)e<sup>x</sup>。</p>",
+    "note": "先确认首项系数为 1；W<sub>k</sub> 按含两个 0 的列展开最快。",
+    "exp": [
+      "考点：高阶参数变易法、朗斯基行列式。",
+      "得分要点：W 与 W<sub>k</sub> 4 分；积分 3 分；合成特解 3 分。",
+      "认知层次说明：L3 应用，要求用参数变易法求三阶非齐次特解。"
+    ],
+    "lib": "ode",
+    "id": "ode-46",
+    "new": true,
+    "exp_html": "<li>考点：高阶参数变易法、朗斯基行列式。</li><li>得分要点：W 与 W<sub>k</sub> 4 分；积分 3 分；合成特解 3 分。</li><li>认知层次说明：L3 应用，要求用参数变易法求三阶非齐次特解。</li>"
+  },
+  {
+    "no": "47",
+    "chapter": "第3章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "复指数函数法求三角特解（新题）",
+    "q": "<p class=\"stem\">用复指数函数法求 y″ + 2y′ + 5y = 4 cos 2x 的一个特解。</p>",
+    "steps": [
+      "右端 4 cos 2x = Re(4e<sup>i2x</sup>)，先求复方程 y~″ + 2y~′ + 5y~ = 4e<sup>i2x</sup> 的一个特解。",
+      "设 y~<sub>p</sub> = K e<sup>i2x</sup>；y~<sub>p</sub>′ = 2iK e<sup>i2x</sup>，y~<sub>p</sub>″ = −4K e<sup>i2x</sup>；代入得 (−4 + 4i + 5)K = 4 ⇒ (1 + 4i)K = 4。",
+      "复数有理化：K = 4/(1 + 4i) = 4(1 − 4i)/17 = (4 − 16i)/17。",
+      "取实部：y<sub>p</sub> = Re[K e<sup>i2x</sup>] = Re[(4/17 − (16/17)i)(cos 2x + i sin 2x)] = <strong>(4/17)cos 2x + (16/17)sin 2x</strong>。"
+    ],
+    "ans": "<p>y<sub>p</sub> = (4/17)cos 2x + (16/17)sin 2x。</p>",
+    "note": "右端是 cos 取实部（Re），是 sin 取虚部（Im）；取完实部后不再带 i。",
+    "exp": [
+      "考点：复指数函数法、复数有理化、取实部。",
+      "得分要点：改写复方程 2 分；求 K 4 分；取实部 4 分。",
+      "认知层次说明：L3 应用，要求用复指数法求三角函数右端的特解。"
+    ],
+    "lib": "ode",
+    "id": "ode-47",
+    "new": true,
+    "exp_html": "<li>考点：复指数函数法、复数有理化、取实部。</li><li>得分要点：改写复方程 2 分；求 K 4 分；取实部 4 分。</li><li>认知层次说明：L3 应用，要求用复指数法求三角函数右端的特解。</li>"
+  },
+  {
+    "no": "48",
+    "chapter": "第3章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "微分算子法解微分方程组（新题）",
+    "q": "<p class=\"stem\">用微分算子法求解微分方程组：{ x′ + y′ + 4y = 0，x′ − x + 3y = 0 }，其中 D = d/dt。</p>",
+    "steps": [
+      "写成算子形式：(1) Dx + (D + 4)y = 0；(2) (D − 1)x + 3y = 0。",
+      "消 x 求 y：第一式左乘 (D − 1)、第二式左乘 D 后相减，得 [(D − 1)(D + 4) − 3D]y = 0 ⇒ (D² − 4)y = 0 ⇒ y = c₁e<sup>2t</sup> + c₂e<sup>−2t</sup>。",
+      "消 y 求 x：第一式乘 3、第二式左乘 (D + 4) 后相减，得 [3D − (D + 4)(D − 1)]x = 0 ⇒ (−D² + 4)x = 0 ⇒ x = c₃e<sup>2t</sup> + c₄e<sup>−2t</sup>。",
+      "代回原方程定常数关系：将 x、y 代入第一式 x′ + y′ + 4y = 0，得 (2c₃ + 6c₁)e<sup>2t</sup> + (−2c₄ + 2c₂)e<sup>−2t</sup> = 0 ⇒ c₃ = −3c₁，c₄ = c₂。",
+      "故 <strong>x = −3c₁e<sup>2t</sup> + c₂e<sup>−2t</sup>，y = c₁e<sup>2t</sup> + c₂e<sup>−2t</sup></strong>。"
+    ],
+    "ans": "<p>x(t) = −3c₁e<sup>2t</sup> + c₂e<sup>−2t</sup>，y(t) = c₁e<sup>2t</sup> + c₂e<sup>−2t</sup>。</p>",
+    "note": "总阶数为 2 阶，独立常数只能有 2 个，最后必须代回消去多余常数。",
+    "exp": [
+      "考点：微分算子法解方程组、消元、代回定常数。",
+      "得分要点：算子化 2 分；消元求 y、x 4 分；代回定常数 2 分；通解 2 分。",
+      "认知层次说明：L3 应用，要求用算子消元法解一阶微分方程组。"
+    ],
+    "lib": "ode",
+    "id": "ode-48",
+    "new": true,
+    "exp_html": "<li>考点：微分算子法解方程组、消元、代回定常数。</li><li>得分要点：算子化 2 分；消元求 y、x 4 分；代回定常数 2 分；通解 2 分。</li><li>认知层次说明：L3 应用，要求用算子消元法解一阶微分方程组。</li>"
   },
   {
     "no": "01",
@@ -1835,6 +2500,7 @@ function questionCard(q){
       '<span class="qa-ch">' + q.chapter + '</span>' +
       '<span class="qa-bloom">' + q.bloom + '</span>' +
       '<span class="qa-type">' + q.type + '</span>' +
+      (q.new ? '<span class="qa-new">新题</span>' : '') +
       '<span class="qa-diff" title="难度">' + diff + '</span>' +
     '</div>' +
     '<div class="qa-title">' + q.title + '</div>' +
