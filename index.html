@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工程数学 · 常微分方程问答题（第 1–3 章）</title>
+<title>工程数学 ODE · 电路原理 · 问答题</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231558d6'/%3E%3Ccircle cx='20' cy='20' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M20 7v26M7 20h26' stroke='white' stroke-width='1' opacity='.45'/%3E%3Ccircle cx='20' cy='20' r='2' fill='white'/%3E%3C/svg%3E">
 <style>
 
@@ -308,7 +308,8 @@
   }
 
 
-  /* ---------- ODE Q&A additions ---------- */
+  /* ---------- Q&A additions ---------- */
+  .lib-hero[hidden]{display:none !important}
   .qa-item{background:var(--paper);border:1px solid rgba(15,35,56,.08);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,3.6vw,34px);margin-bottom:16px}
   .qa-item[hidden]{display:none !important}
   .qa-tags{display:flex;align-items:center;gap:7px;margin-bottom:12px;flex-wrap:wrap}
@@ -361,23 +362,44 @@
         </svg>
       </div>
       <div class="brand-text">
-        <strong>工程数学 · 常微分方程问答题</strong>
-        <span>Engineering Math · ODE Q&amp;A</span>
+        <strong>工程数学 ODE · 电路原理 问答题</strong>
+        <span>ODE &amp; Circuit Principles Q&amp;A</span>
       </div>
     </div>
-    <div class="top-meta" id="topMeta">题库 12 题 · 第 1–3 章 ODE</div>
+    <div class="top-meta" id="topMeta">工程数学 ODE 12 题 · 电路原理 14 题</div>
   </header>
 
   <section class="screen" id="screen-home">
-    <div class="hero">
-      <p class="eyebrow">工程数学 · 第 1–3 章 ODE 考前复习</p>
-      <h1>把 12 道 ODE 问答题，<br>练成 <em>解题手感</em></h1>
-      <p class="lead">依据《工程数学 1–3 章 ODE 考前精解》的 24 道母题命制，覆盖一阶微分方程、二阶线性微分方程、高阶线性方程与微分方程组。全部为问答题：先自己写出解答，再点「查看答案」核对参考答案与解析。</p>
-      <div class="stats">
-        <span class="stat"><b>12</b><span>道问答题</span></span>
-        <span class="stat"><b>3</b><span>个章节</span></span>
-        <span class="stat"><b>L1–L6</b><span>认知层次</span></span>
-        <span class="stat"><b>可选</b><span>查看 / 隐藏答案</span></span>
+    <nav class="lib-tabs" id="libTabs" aria-label="题库切换">
+      <button type="button" class="lib-tab is-active" data-lib="ode">工程数学 ODE <span class="tnum">12</span></button>
+      <button type="button" class="lib-tab" data-lib="ckt">电路原理 <span class="tnum">14</span></button>
+    </nav>
+
+    <div id="heroOde" class="lib-hero">
+      <div class="hero">
+        <p class="eyebrow">工程数学 · 第 1–3 章 ODE 考前复习</p>
+        <h1>把 12 道 ODE 问答题，<br>练成 <em>解题手感</em></h1>
+        <p class="lead">依据《工程数学 1–3 章 ODE 考前精解》的 24 道母题命制，覆盖一阶微分方程、二阶线性微分方程、高阶线性方程与微分方程组。全部为问答题：先自己写出解答，再点「查看答案」核对参考答案与解析。</p>
+        <div class="stats">
+          <span class="stat"><b>12</b><span>道问答题</span></span>
+          <span class="stat"><b>3</b><span>个章节</span></span>
+          <span class="stat"><b>L1–L6</b><span>认知层次</span></span>
+          <span class="stat"><b>可选</b><span>查看 / 隐藏答案</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="heroCkt" class="lib-hero" hidden>
+      <div class="hero">
+        <p class="eyebrow">电路原理 · 第 1–8 章 考前复习</p>
+        <h1>把 14 道电路题，<br>练成 <em>解题手感</em></h1>
+        <p class="lead">依据《电路原理 · 重点刷题集（16 题完整升级版）》与《第 7–8 章补全刷题集（6 题）》命制，覆盖等效电阻、节点/网孔、戴维南、暂态、相量、三相、谐振与滤波器。全部为问答题：先自己写出解答，再点「查看答案」核对参考答案与解析。</p>
+        <div class="stats">
+          <span class="stat"><b>14</b><span>道问答题</span></span>
+          <span class="stat"><b>8</b><span>个章节</span></span>
+          <span class="stat"><b>L1–L6</b><span>认知层次</span></span>
+          <span class="stat"><b>可选</b><span>查看 / 隐藏答案</span></span>
+        </div>
       </div>
     </div>
 
@@ -407,7 +429,7 @@
     </div>
 
     <p class="kbd-hint">提示：答案默认隐藏，可单题切换，也可用上方按钮一键全部显示 / 隐藏</p>
-    <p class="foot">依据《工程数学 1–3 章 ODE 考前精解》考点命制，仅供期末复习使用</p>
+    <p class="foot">依据《工程数学 1–3 章 ODE 考前精解》与《电路原理 重点刷题集 / 第 7–8 章补全刷题集》考点命制，仅供期末复习使用</p>
   </section>
 
 </div>
@@ -428,7 +450,9 @@ const QUESTIONS = [
       "干扰项分析：A 应为令 u = y/x（设 y = ux）；B 应为 ∂M/∂y = ∂N/∂x；D 积分因子应为 μ = e<sup>∫p(x)dx</sup>，不是 q(x)。",
       "认知层次说明：L1 记忆，考查标准型与解法的直接回忆。"
     ],
-    "exp_html": "<li>考点：一阶 ODE 六类标准型与核心换元 / 判定条件。</li><li>干扰项分析：A 应为令 u = y/x（设 y = ux）；B 应为 ∂M/∂y = ∂N/∂x；D 积分因子应为 μ = e<sup>∫p(x)dx</sup>，不是 q(x)。</li><li>认知层次说明：L1 记忆，考查标准型与解法的直接回忆。</li>"
+    "exp_html": "<li>考点：一阶 ODE 六类标准型与核心换元 / 判定条件。</li><li>干扰项分析：A 应为令 u = y/x（设 y = ux）；B 应为 ∂M/∂y = ∂N/∂x；D 积分因子应为 μ = e<sup>∫p(x)dx</sup>，不是 q(x)。</li><li>认知层次说明：L1 记忆，考查标准型与解法的直接回忆。</li>",
+    "lib": "ode",
+    "id": "ode-01"
   },
   {
     "no": "02",
@@ -444,7 +468,9 @@ const QUESTIONS = [
       "干扰项分析：A 二重根应乘 x，得 (c₁ + c₂x)e<sup>λx</sup>；C 实部虚部写反，应为 e<sup>px</sup>(c₁cos qx + c₂sin qx)；D 欧拉-柯西重根乘 ln x，应为 (c₁ + c₂ln x)x<sup>m</sup>。",
       "认知层次说明：L1 记忆，考查公式的准确再认。"
     ],
-    "exp_html": "<li>考点：常系数齐次线性方程与欧拉-柯西方程的特征根—通解对应。</li><li>干扰项分析：A 二重根应乘 x，得 (c₁ + c₂x)e<sup>λx</sup>；C 实部虚部写反，应为 e<sup>px</sup>(c₁cos qx + c₂sin qx)；D 欧拉-柯西重根乘 ln x，应为 (c₁ + c₂ln x)x<sup>m</sup>。</li><li>认知层次说明：L1 记忆，考查公式的准确再认。</li>"
+    "exp_html": "<li>考点：常系数齐次线性方程与欧拉-柯西方程的特征根—通解对应。</li><li>干扰项分析：A 二重根应乘 x，得 (c₁ + c₂x)e<sup>λx</sup>；C 实部虚部写反，应为 e<sup>px</sup>(c₁cos qx + c₂sin qx)；D 欧拉-柯西重根乘 ln x，应为 (c₁ + c₂ln x)x<sup>m</sup>。</li><li>认知层次说明：L1 记忆，考查公式的准确再认。</li>",
+    "lib": "ode",
+    "id": "ode-02"
   },
   {
     "no": "03",
@@ -460,7 +486,9 @@ const QUESTIONS = [
       "干扰项分析：A 是一阶线性非齐次方程；B 右端化为 (1 + y/x)/(1 − y/x)，是齐次方程；C 满足 ∂M/∂y = 2x = ∂N/∂x，是恰当方程。",
       "认知层次说明：L2 理解，要求将标准型与具体方程对应分类。"
     ],
-    "exp_html": "<li>考点：一阶方程类型判别。</li><li>干扰项分析：A 是一阶线性非齐次方程；B 右端化为 (1 + y/x)/(1 − y/x)，是齐次方程；C 满足 ∂M/∂y = 2x = ∂N/∂x，是恰当方程。</li><li>认知层次说明：L2 理解，要求将标准型与具体方程对应分类。</li>"
+    "exp_html": "<li>考点：一阶方程类型判别。</li><li>干扰项分析：A 是一阶线性非齐次方程；B 右端化为 (1 + y/x)/(1 − y/x)，是齐次方程；C 满足 ∂M/∂y = 2x = ∂N/∂x，是恰当方程。</li><li>认知层次说明：L2 理解，要求将标准型与具体方程对应分类。</li>",
+    "lib": "ode",
+    "id": "ode-03"
   },
   {
     "no": "04",
@@ -477,7 +505,9 @@ const QUESTIONS = [
       "常见失分点：忘记先求特征根；只对 e<sup>2x</sup> 乘 x 却把多项式项也乘 x；二重根只乘 x 而非 x²；三角项只设 sin 或 cos 一个。",
       "认知层次说明：L2 理解，要求把“特征根—右端类型—是否共振”规则应用到具体方程并解释。"
     ],
-    "exp_html": "<li>考点：待定系数法特解设法、共振时的乘法修正。</li><li>得分要点：正确求特征根（每问 2 分）；正确判断是否重复及乘 x 的次数（每问 3 分）；正确写出设法（每问 2 分）。</li><li>常见失分点：忘记先求特征根；只对 e<sup>2x</sup> 乘 x 却把多项式项也乘 x；二重根只乘 x 而非 x²；三角项只设 sin 或 cos 一个。</li><li>认知层次说明：L2 理解，要求把“特征根—右端类型—是否共振”规则应用到具体方程并解释。</li>"
+    "exp_html": "<li>考点：待定系数法特解设法、共振时的乘法修正。</li><li>得分要点：正确求特征根（每问 2 分）；正确判断是否重复及乘 x 的次数（每问 3 分）；正确写出设法（每问 2 分）。</li><li>常见失分点：忘记先求特征根；只对 e<sup>2x</sup> 乘 x 却把多项式项也乘 x；二重根只乘 x 而非 x²；三角项只设 sin 或 cos 一个。</li><li>认知层次说明：L2 理解，要求把“特征根—右端类型—是否共振”规则应用到具体方程并解释。</li>",
+    "lib": "ode",
+    "id": "ode-04"
   },
   {
     "no": "05",
@@ -494,7 +524,9 @@ const QUESTIONS = [
       "常见失分点：忘记先除以 x 把 y′ 系数化为 1；把 μ 算成 e<sup>∫q dx</sup>；漏写常数 C。",
       "认知层次说明：L3 应用，要求在具体方程中执行标准解法。"
     ],
-    "exp_html": "<li>考点：一阶线性方程、积分因子、初值问题。</li><li>得分要点：化标准型（2 分）；求 μ（3 分）；积分（3 分）；定常数（2 分）。</li><li>常见失分点：忘记先除以 x 把 y′ 系数化为 1；把 μ 算成 e<sup>∫q dx</sup>；漏写常数 C。</li><li>认知层次说明：L3 应用，要求在具体方程中执行标准解法。</li>"
+    "exp_html": "<li>考点：一阶线性方程、积分因子、初值问题。</li><li>得分要点：化标准型（2 分）；求 μ（3 分）；积分（3 分）；定常数（2 分）。</li><li>常见失分点：忘记先除以 x 把 y′ 系数化为 1；把 μ 算成 e<sup>∫q dx</sup>；漏写常数 C。</li><li>认知层次说明：L3 应用，要求在具体方程中执行标准解法。</li>",
+    "lib": "ode",
+    "id": "ode-05"
   },
   {
     "no": "06",
@@ -511,7 +543,9 @@ const QUESTIONS = [
       "常见失分点：先把初值代入 y<sub>h</sub> 定常数再加 y<sub>p</sub>（必须先合成完整通解再代初值）；设 y<sub>p</sub> 时漏掉常数项 B。",
       "认知层次说明：L3 应用，要求完整执行“齐次通解 + 特解 + 初值”流程。"
     ],
-    "exp_html": "<li>考点：二阶常系数非齐次方程、待定系数法、初值问题。</li><li>得分要点：特征根（2 分）；求 y<sub>p</sub>（4 分）；通解（1 分）；代初值（3 分）。</li><li>常见失分点：先把初值代入 y<sub>h</sub> 定常数再加 y<sub>p</sub>（必须先合成完整通解再代初值）；设 y<sub>p</sub> 时漏掉常数项 B。</li><li>认知层次说明：L3 应用，要求完整执行“齐次通解 + 特解 + 初值”流程。</li>"
+    "exp_html": "<li>考点：二阶常系数非齐次方程、待定系数法、初值问题。</li><li>得分要点：特征根（2 分）；求 y<sub>p</sub>（4 分）；通解（1 分）；代初值（3 分）。</li><li>常见失分点：先把初值代入 y<sub>h</sub> 定常数再加 y<sub>p</sub>（必须先合成完整通解再代初值）；设 y<sub>p</sub> 时漏掉常数项 B。</li><li>认知层次说明：L3 应用，要求完整执行“齐次通解 + 特解 + 初值”流程。</li>",
+    "lib": "ode",
+    "id": "ode-06"
   },
   {
     "no": "07",
@@ -528,7 +562,9 @@ const QUESTIONS = [
       "常见失分点：伯努利换元公式 u = y<sup>1−n</sup> 写反；恰当方程对 y 积分时把 x 当常数漏项；忘记回代 y。",
       "认知层次说明：L3 应用，要求根据类型选择并执行解法。"
     ],
-    "exp_html": "<li>考点：伯努利换元、恰当方程。</li><li>得分要点：(1) 定 n 与换元（2 分）；化线性（2 分）；积分（3 分）；回代（1 分）。(2) 验证恰当（2 分）；求 f（4 分）；定 C（2 分）。</li><li>常见失分点：伯努利换元公式 u = y<sup>1−n</sup> 写反；恰当方程对 y 积分时把 x 当常数漏项；忘记回代 y。</li><li>认知层次说明：L3 应用，要求根据类型选择并执行解法。</li>"
+    "exp_html": "<li>考点：伯努利换元、恰当方程。</li><li>得分要点：(1) 定 n 与换元（2 分）；化线性（2 分）；积分（3 分）；回代（1 分）。(2) 验证恰当（2 分）；求 f（4 分）；定 C（2 分）。</li><li>常见失分点：伯努利换元公式 u = y<sup>1−n</sup> 写反；恰当方程对 y 积分时把 x 当常数漏项；忘记回代 y。</li><li>认知层次说明：L3 应用，要求根据类型选择并执行解法。</li>",
+    "lib": "ode",
+    "id": "ode-07"
   },
   {
     "no": "08",
@@ -545,7 +581,9 @@ const QUESTIONS = [
       "常见失分点：把参数变易法当成“万能待定系数法”；W 算成 −1 导致符号全反；最后一项基解配错。",
       "认知层次说明：L4 分析，要求分解解题过程、定位错误并归因。"
     ],
-    "exp_html": "<li>考点：参数变易法公式与适用条件、待定系数法的局限。</li><li>得分要点：(1) 指出类型不匹配并说明理由（3 分）；(2) 定位错误并改正（3 分）；(3) 条件与易错点（4 分）。</li><li>常见失分点：把参数变易法当成“万能待定系数法”；W 算成 −1 导致符号全反；最后一项基解配错。</li><li>认知层次说明：L4 分析，要求分解解题过程、定位错误并归因。</li>"
+    "exp_html": "<li>考点：参数变易法公式与适用条件、待定系数法的局限。</li><li>得分要点：(1) 指出类型不匹配并说明理由（3 分）；(2) 定位错误并改正（3 分）；(3) 条件与易错点（4 分）。</li><li>常见失分点：把参数变易法当成“万能待定系数法”；W 算成 −1 导致符号全反；最后一项基解配错。</li><li>认知层次说明：L4 分析，要求分解解题过程、定位错误并归因。</li>",
+    "lib": "ode",
+    "id": "ode-08"
   },
   {
     "no": "09",
@@ -562,7 +600,9 @@ const QUESTIONS = [
       "常见失分点：看到 e<sup>−x</sup> 只乘 x 或 x²；把多项式项也乘 x³；计算 (D+1)³(x³e<sup>−x</sup>) 时忘记 e<sup>−x</sup> 移位后只剩 D³。",
       "认知层次说明：L4 分析，要求比较不同设法的依据、识别重复根次数并完成计算验证。"
     ],
-    "exp_html": "<li>考点：高阶常系数非齐次、三重特征根、乘法修正、多项式特解。</li><li>得分要点：(1) 特征方程与三重根（3 分）；x³ 与 x⁰ 的对比分析（3 分）；(2) 求 A（2 分）；求 B、C（2 分）。</li><li>常见失分点：看到 e<sup>−x</sup> 只乘 x 或 x²；把多项式项也乘 x³；计算 (D+1)³(x³e<sup>−x</sup>) 时忘记 e<sup>−x</sup> 移位后只剩 D³。</li><li>认知层次说明：L4 分析，要求比较不同设法的依据、识别重复根次数并完成计算验证。</li>"
+    "exp_html": "<li>考点：高阶常系数非齐次、三重特征根、乘法修正、多项式特解。</li><li>得分要点：(1) 特征方程与三重根（3 分）；x³ 与 x⁰ 的对比分析（3 分）；(2) 求 A（2 分）；求 B、C（2 分）。</li><li>常见失分点：看到 e<sup>−x</sup> 只乘 x 或 x²；把多项式项也乘 x³；计算 (D+1)³(x³e<sup>−x</sup>) 时忘记 e<sup>−x</sup> 移位后只剩 D³。</li><li>认知层次说明：L4 分析，要求比较不同设法的依据、识别重复根次数并完成计算验证。</li>",
+    "lib": "ode",
+    "id": "ode-09"
   },
   {
     "no": "10",
@@ -579,7 +619,9 @@ const QUESTIONS = [
       "常见失分点：只说“参数变易法更通用”而不提计算量；举不出反例；绝对化表述。",
       "认知层次说明：L5 评价，要求依据适用条件对观点做有据判断。"
     ],
-    "exp_html": "<li>考点：两种求特解方法的适用条件比较与评价。</li><li>得分要点：指出待定系数法适用条件（3 分）；给出反例（3 分）；说明参数变易法的通用性与代价（2 分）；结论辩证（2 分）。</li><li>常见失分点：只说“参数变易法更通用”而不提计算量；举不出反例；绝对化表述。</li><li>认知层次说明：L5 评价，要求依据适用条件对观点做有据判断。</li>"
+    "exp_html": "<li>考点：两种求特解方法的适用条件比较与评价。</li><li>得分要点：指出待定系数法适用条件（3 分）；给出反例（3 分）；说明参数变易法的通用性与代价（2 分）；结论辩证（2 分）。</li><li>常见失分点：只说“参数变易法更通用”而不提计算量；举不出反例；绝对化表述。</li><li>认知层次说明：L5 评价，要求依据适用条件对观点做有据判断。</li>",
+    "lib": "ode",
+    "id": "ode-10"
   },
   {
     "no": "11",
@@ -596,7 +638,9 @@ const QUESTIONS = [
       "常见失分点：把 x e<sup>x</sup> 当作齐次解的一部分；只由特解反推 p、q；自编题后不验算。",
       "认知层次说明：L6 创造，要求逆向构造并自编自洽的新题。"
     ],
-    "exp_html": "<li>考点：特征根与齐次通解的反推、非齐次特解与右端项的对应、共振（乘法修正）的逆用。</li><li>得分要点：(1) 求 p、q（3 分）；求 f（4 分）；(2) 解释两部分来源与 x 因子（4 分）；(3) 自编题自洽（4 分）。</li><li>常见失分点：把 x e<sup>x</sup> 当作齐次解的一部分；只由特解反推 p、q；自编题后不验算。</li><li>认知层次说明：L6 创造，要求逆向构造并自编自洽的新题。</li>"
+    "exp_html": "<li>考点：特征根与齐次通解的反推、非齐次特解与右端项的对应、共振（乘法修正）的逆用。</li><li>得分要点：(1) 求 p、q（3 分）；求 f（4 分）；(2) 解释两部分来源与 x 因子（4 分）；(3) 自编题自洽（4 分）。</li><li>常见失分点：把 x e<sup>x</sup> 当作齐次解的一部分；只由特解反推 p、q；自编题后不验算。</li><li>认知层次说明：L6 创造，要求逆向构造并自编自洽的新题。</li>",
+    "lib": "ode",
+    "id": "ode-11"
   },
   {
     "no": "12",
@@ -613,11 +657,275 @@ const QUESTIONS = [
       "常见失分点：消元后忘记代回求 y(t)；把 e<sup>2t</sup> 当非共振直接设 A e<sup>2t</sup>（与齐次解重复，代入会得 0 = 1 矛盾）；只求 x 不求 y；设计题总阶数超过 2 或非齐次项与特征根不共振。",
       "认知层次说明：L6 创造，要求综合运用消元、共振判定并自主设计新题。"
     ],
-    "exp_html": "<li>考点：微分方程组消元法、共振特解、总阶数与独立常数关系、逆向设计。</li><li>得分要点：(1) 消元（2 分）；齐次（2 分）；共振特解（3 分）；y(t)（2 分）；常数个数说明（1 分）。(2) 比较与解释（3 分）。(3) 设计自洽并给出要点（4 分）。</li><li>常见失分点：消元后忘记代回求 y(t)；把 e<sup>2t</sup> 当非共振直接设 A e<sup>2t</sup>（与齐次解重复，代入会得 0 = 1 矛盾）；只求 x 不求 y；设计题总阶数超过 2 或非齐次项与特征根不共振。</li><li>认知层次说明：L6 创造，要求综合运用消元、共振判定并自主设计新题。</li>"
+    "exp_html": "<li>考点：微分方程组消元法、共振特解、总阶数与独立常数关系、逆向设计。</li><li>得分要点：(1) 消元（2 分）；齐次（2 分）；共振特解（3 分）；y(t)（2 分）；常数个数说明（1 分）。(2) 比较与解释（3 分）。(3) 设计自洽并给出要点（4 分）。</li><li>常见失分点：消元后忘记代回求 y(t)；把 e<sup>2t</sup> 当非共振直接设 A e<sup>2t</sup>（与齐次解重复，代入会得 0 = 1 矛盾）；只求 x 不求 y；设计题总阶数超过 2 或非齐次项与特征根不共振。</li><li>认知层次说明：L6 创造，要求综合运用消元、共振判定并自主设计新题。</li>",
+    "lib": "ode",
+    "id": "ode-12"
+  },
+  {
+    "no": "01",
+    "chapter": "综合",
+    "bloom": "L1 记忆",
+    "type": "选择题",
+    "diff": 1,
+    "title": "直流稳态、最大功率与串联谐振基本结论",
+    "q": "<p class=\"stem\">关于直流稳态、最大功率传输与串联谐振的基本结论，下列<strong>正确</strong>的是：</p>\n<div class=\"opt-list\">\n<div class=\"opt-line\"><span class=\"opt-badge\">A</span><span>直流稳态下，电容相当于短路，电感相当于开路</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">B</span><span>直流稳态下，电容相当于开路，电感相当于短路</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">C</span><span>串联 RLC 谐振时，总阻抗最大，电流最小</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">D</span><span>最大功率传输条件为 R<sub>L</sub> = 2R<sub>Th</sub></span></div>\n</div>",
+    "ans": "<p><strong>正确答案：B</strong></p>\n<p>直流稳态下电容电流为 0（开路）、电感电压为 0（短路）；串联谐振时阻抗最小（纯电阻 R），电流最大；最大功率传输条件为 R<sub>L</sub> = R<sub>Th</sub>。</p>",
+    "exp": [
+      "考点：直流稳态等效、串联谐振特征、最大功率传输条件。",
+      "干扰项分析：A 把电容与电感的作用说反；C 是并联谐振的特征（串联谐振总阻抗最小、电流最大）；D 应为 R<sub>L</sub> = R<sub>Th</sub>，此时 P<sub>max</sub> = V<sub>Th</sub><sup>2</sup>/(4R<sub>Th</sub>)。",
+      "认知层次说明：L1 记忆，考查核心结论的直接再认。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-01",
+    "exp_html": "<li>考点：直流稳态等效、串联谐振特征、最大功率传输条件。</li><li>干扰项分析：A 把电容与电感的作用说反；C 是并联谐振的特征（串联谐振总阻抗最小、电流最大）；D 应为 R<sub>L</sub> = R<sub>Th</sub>，此时 P<sub>max</sub> = V<sub>Th</sub><sup>2</sup>/(4R<sub>Th</sub>)。</li><li>认知层次说明：L1 记忆，考查核心结论的直接再认。</li>"
+  },
+  {
+    "no": "02",
+    "chapter": "第7·8章",
+    "bloom": "L1 记忆",
+    "type": "选择题",
+    "diff": 1,
+    "title": "复功率、三相线相关系与分贝定义",
+    "q": "<p class=\"stem\">关于交流电路与三相系统的公式，下列<strong>正确</strong>的是：</p>\n<div class=\"opt-list\">\n<div class=\"opt-line\"><span class=\"opt-badge\">A</span><span>用有效值相量计算复功率：S = V<sub>rms</sub>I<sub>rms</sub>（不取共轭）</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">B</span><span>平衡 Y 接中，线电压有效值 V<sub>L</sub> = √3V<sub>p</sub>，线电流 I<sub>L</sub> = I<sub>p</sub></span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">C</span><span>平衡 Δ 接中，线电压 V<sub>L</sub> = √3V<sub>p</sub>，线电流 I<sub>L</sub> = I<sub>p</sub></span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">D</span><span>电压传递函数的分贝增益为 |H|<sub>dB</sub> = 10log<sub>10</sub>|H|</span></div>\n</div>",
+    "ans": "<p><strong>正确答案：B</strong></p>\n<p>平衡 Y 接：V<sub>L</sub> = √3V<sub>p</sub>，I<sub>L</sub> = I<sub>p</sub>；平衡 Δ 接：V<sub>L</sub> = V<sub>p</sub>，I<sub>L</sub> = √3I<sub>p</sub>。</p>",
+    "exp": [
+      "考点：复功率、三相 Y/Δ 线相关系、分贝定义。",
+      "干扰项分析：A 应为 S = V<sub>rms</sub>I<sub>rms</sub><sup>*</sup>（电流取共轭）；C 把 Y 接关系误套到 Δ 接；D 电压/电流比用 20log<sub>10</sub>，功率比才用 10log<sub>10</sub>。",
+      "认知层次说明：L1 记忆，考查公式的准确记忆。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-02",
+    "exp_html": "<li>考点：复功率、三相 Y/Δ 线相关系、分贝定义。</li><li>干扰项分析：A 应为 S = V<sub>rms</sub>I<sub>rms</sub><sup>*</sup>（电流取共轭）；C 把 Y 接关系误套到 Δ 接；D 电压/电流比用 20log<sub>10</sub>，功率比才用 10log<sub>10</sub>。</li><li>认知层次说明：L1 记忆，考查公式的准确记忆。</li>"
+  },
+  {
+    "no": "03",
+    "chapter": "第2章",
+    "bloom": "L2 理解",
+    "type": "选择题",
+    "diff": 2,
+    "title": "电路分析方法的适用条件",
+    "q": "<p class=\"stem\">下列关于电路分析方法的说法，<strong>正确</strong>的是：</p>\n<div class=\"opt-list\">\n<div class=\"opt-line\"><span class=\"opt-badge\">A</span><span>含受控源的二端网络求戴维南等效电阻时，将所有独立源和受控源一起置零后直接计算</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">B</span><span>与理想电流源串联的电阻，在节点电压法中应计入该节点的自电导</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">C</span><span>叠加定理适用于线性电路，可求各支路电压、电流，但不能直接用于求功率</span></div>\n<div class=\"opt-line\"><span class=\"opt-badge\">D</span><span>网孔电流法可直接用于含理想电流源的电路，无需增加变量或特殊处理</span></div>\n</div>",
+    "ans": "<p><strong>正确答案：C</strong></p>\n<p>叠加定理是线性电路的线性性质，电压、电流可叠加，功率与电流/电压为二次关系，不能直接叠加。</p>",
+    "exp": [
+      "考点：戴维南等效、节点电压法、叠加定理、网孔电流法的适用条件。",
+      "干扰项分析：A 受控源必须保留，只能用开路电压/短路电流法或外加测试源法；B 与理想电流源串联的电阻不影响该支路电流，不计入自电导；D 含理想电流源时需设电流源电压或引入超网孔。",
+      "认知层次说明：L2 理解，要求辨析各方法的适用条件与边界。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-03",
+    "exp_html": "<li>考点：戴维南等效、节点电压法、叠加定理、网孔电流法的适用条件。</li><li>干扰项分析：A 受控源必须保留，只能用开路电压/短路电流法或外加测试源法；B 与理想电流源串联的电阻不影响该支路电流，不计入自电导；D 含理想电流源时需设电流源电压或引入超网孔。</li><li>认知层次说明：L2 理解，要求辨析各方法的适用条件与边界。</li>"
+  },
+  {
+    "no": "04",
+    "chapter": "第8章",
+    "bloom": "L2 理解",
+    "type": "简答题",
+    "diff": 2,
+    "title": "一阶滤波器传递函数识别与波特图",
+    "q": "<p class=\"stem\">某电路的传递函数为 H(jω) = j(ω/ω<sub>c</sub>) / [1 + j(ω/ω<sub>c</sub>)]，其中 ω<sub>c</sub> = 1000 rad/s。</p>\n<p><strong>问题：</strong>(1) 判断该滤波器类型，并说明理由；(2) 求 ω = ω<sub>c</sub> 时的 |H|、分贝增益 |H|<sub>dB</sub> 与相位 ∠H；(3) 写出它与一阶 RC 低通传递函数 H<sub>LP</sub>(jω) = 1/[1 + j(ω/ω<sub>c</sub>)] 的关系。</p>",
+    "ans": "<p><strong>(1) 一阶高通滤波器（HPF）。</strong>ω → 0 时 |H| → 0（低频被阻），ω → ∞ 时 |H| → 1（高频通过）。</p>\n<p><strong>(2)</strong> ω = ω<sub>c</sub> 时 H(jω<sub>c</sub>) = j/(1+j) = (1+j)/2，故 |H| = 1/√2 ≈ 0.707，|H|<sub>dB</sub> = 20log<sub>10</sub>(1/√2) ≈ −3.01 dB，∠H = 90° − 45° = +45°。</p>\n<p><strong>(3)</strong> H(jω) = 1 − H<sub>LP</sub>(jω) = j(ω/ω<sub>c</sub>)/[1 + j(ω/ω<sub>c</sub>)]，即高通输出等于输入减去低通输出（同一 RC 电路分别取 R 两端与 C 两端电压）。</p>",
+    "exp": [
+      "考点：一阶滤波器传递函数、截止频率、分贝与相位、LPF/HPF 互补关系。",
+      "得分要点：(1) 类型与两端极限（3 分）；(2) 幅度 0.707、−3.01 dB、+45°（4 分）；(3) 互补关系（3 分）。",
+      "常见失分点：把 HPF 相位写成 −45°；dB 用 10log 而不是 20log；把 j/(1+j) 的模算成 1。",
+      "认知层次说明：L2 理解，要求由传递函数解释滤波特性并换算幅度/相位。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-04",
+    "exp_html": "<li>考点：一阶滤波器传递函数、截止频率、分贝与相位、LPF/HPF 互补关系。</li><li>得分要点：(1) 类型与两端极限（3 分）；(2) 幅度 0.707、−3.01 dB、+45°（4 分）；(3) 互补关系（3 分）。</li><li>常见失分点：把 HPF 相位写成 −45°；dB 用 10log 而不是 20log；把 j/(1+j) 的模算成 1。</li><li>认知层次说明：L2 理解，要求由传递函数解释滤波特性并换算幅度/相位。</li>"
+  },
+  {
+    "no": "05",
+    "chapter": "第1·2章",
+    "bloom": "L3 应用",
+    "type": "简答题",
+    "diff": 2,
+    "title": "等效电阻、分压与分流",
+    "q": "<p class=\"stem\">直流电路中，电源电压 V<sub>s</sub> = 33 V；R<sub>1</sub> = 120 Ω 与 R<sub>2</sub> = 180 Ω 并联后，再与 R<sub>3</sub> = 60 Ω 串联接在电源两端。求：(1) 总等效电阻 R<sub>eq</sub>；(2) 电源输出总电流 I；(3) 并联部分的电压 V<sub>p</sub> 及流过 R<sub>1</sub> 的电流 I<sub>1</sub>。</p>",
+    "ans": "<p><strong>(1)</strong> R<sub>12</sub> = R<sub>1</sub>∥R<sub>2</sub> = (120×180)/(120+180) = 21600/300 = 72 Ω；R<sub>eq</sub> = R<sub>12</sub> + R<sub>3</sub> = 72 + 60 = <strong>132 Ω</strong>。</p>\n<p><strong>(2)</strong> I = V<sub>s</sub>/R<sub>eq</sub> = 33/132 = <strong>0.25 A</strong>（250 mA）。</p>\n<p><strong>(3)</strong> V<sub>p</sub> = I·R<sub>12</sub> = 0.25 × 72 = <strong>18 V</strong>；I<sub>1</sub> = V<sub>p</sub>/R<sub>1</sub> = 18/120 = <strong>0.15 A</strong>（150 mA）。验算：I<sub>2</sub> = 18/180 = 0.1 A，I<sub>1</sub> + I<sub>2</sub> = 0.25 A = I。</p>",
+    "exp": [
+      "考点：电阻串并联等效、分压与分流。",
+      "得分要点：并联等效（2 分）；总电阻（2 分）；总电流（2 分）；分压与分流（4 分）。",
+      "常见失分点：并联误用直接相加；分流公式分子用错支路电阻（应取“对面”支路电阻）；忘记把并联部分电压用于求支路电流。",
+      "认知层次说明：L3 应用，要求在具体电阻网络中执行等效化简与分压分流。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-05",
+    "exp_html": "<li>考点：电阻串并联等效、分压与分流。</li><li>得分要点：并联等效（2 分）；总电阻（2 分）；总电流（2 分）；分压与分流（4 分）。</li><li>常见失分点：并联误用直接相加；分流公式分子用错支路电阻（应取“对面”支路电阻）；忘记把并联部分电压用于求支路电流。</li><li>认知层次说明：L3 应用，要求在具体电阻网络中执行等效化简与分压分流。</li>"
+  },
+  {
+    "no": "06",
+    "chapter": "第2章",
+    "bloom": "L3 应用",
+    "type": "简答题",
+    "diff": 2,
+    "title": "戴维南等效与最大功率传输",
+    "q": "<p class=\"stem\">含源二端网络：12 V 理想电压源正极接 R<sub>1</sub> = 6 Ω 到节点 a，节点 a 对参考地（b 端）并联 R<sub>2</sub> = 6 Ω 与 R<sub>3</sub> = 3 Ω；负载接在 a、b 之间。求：(1) a-b 左侧的戴维南等效电压 V<sub>Th</sub> 与等效电阻 R<sub>Th</sub>；(2) R<sub>L</sub> 取何值时获得最大功率？最大功率 P<sub>max</sub> 为多少？</p>",
+    "ans": "<p><strong>(1)</strong> a-b 开路时，R<sub>2</sub>∥R<sub>3</sub> = (6×3)/(6+3) = 2 Ω；V<sub>Th</sub> = V<sub>oc</sub> = 12 × 2/(6+2) = <strong>3 V</strong>。将 12 V 电压源短路，从 a-b 看进去 R<sub>Th</sub> = R<sub>1</sub>∥R<sub>2</sub>∥R<sub>3</sub> = 1/(1/6+1/6+1/3) = <strong>1.5 Ω</strong>。</p>\n<p><strong>(2)</strong> 最大功率传输条件 R<sub>L</sub> = R<sub>Th</sub> = <strong>1.5 Ω</strong>；P<sub>max</sub> = V<sub>Th</sub><sup>2</sup>/(4R<sub>Th</sub>) = 3<sup>2</sup>/(4×1.5) = <strong>1.5 W</strong>。</p>",
+    "exp": [
+      "考点：戴维南等效（开路电压 + 除源求等效电阻）、最大功率传输定理。",
+      "得分要点：开路电压（3 分）；等效电阻（3 分）；R<sub>L</sub> 条件（2 分）；P<sub>max</sub>（2 分）。",
+      "常见失分点：求 R<sub>Th</sub> 时漏掉某条并联支路；把 P<sub>max</sub> 公式分母写成 2R<sub>Th</sub> 或 R<sub>Th</sub>；忘记电压源置零后是短路。",
+      "认知层次说明：L3 应用，要求完整执行戴维南等效与最大功率计算。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-06",
+    "exp_html": "<li>考点：戴维南等效（开路电压 + 除源求等效电阻）、最大功率传输定理。</li><li>得分要点：开路电压（3 分）；等效电阻（3 分）；R<sub>L</sub> 条件（2 分）；P<sub>max</sub>（2 分）。</li><li>常见失分点：求 R<sub>Th</sub> 时漏掉某条并联支路；把 P<sub>max</sub> 公式分母写成 2R<sub>Th</sub> 或 R<sub>Th</sub>；忘记电压源置零后是短路。</li><li>认知层次说明：L3 应用，要求完整执行戴维南等效与最大功率计算。</li>"
+  },
+  {
+    "no": "07",
+    "chapter": "第5章",
+    "bloom": "L3 应用",
+    "type": "简答题",
+    "diff": 2,
+    "title": "一阶 RC 全响应（三要素法）",
+    "q": "<p class=\"stem\">一阶 RC 电路：V<sub>s</sub> = 24 V，R<sub>1</sub> = 6 Ω 与电源串联后接至节点 a，节点 a 对地接有 R<sub>2</sub> = 3 Ω 和电容 C = 0.5 F（R<sub>2</sub> 支路受开关 S 控制）。t &lt; 0 时 S 断开，电容经 R<sub>1</sub> 充电至稳态；t = 0 时 S 闭合，将 R<sub>2</sub> 并联到电容两端。求 t ≥ 0 的电容电压 v<sub>C</sub>(t)，并写出 v<sub>C</sub>(0<sup>+</sup>)、v<sub>C</sub>(∞) 与时间常数 τ。</p>",
+    "ans": "<p><strong>(1) 初始值：</strong>t = 0<sup>−</sup> 时 S 断开、电容开路且已达稳态，v<sub>C</sub>(0<sup>−</sup>) = 24 V；由电容电压不突变，v<sub>C</sub>(0<sup>+</sup>) = <strong>24 V</strong>。</p>\n<p><strong>(2) 稳态终值：</strong>t → ∞ 时 S 闭合、电容再次开路，R<sub>1</sub> 与 R<sub>2</sub> 串联分压：v<sub>C</sub>(∞) = 24 × R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>) = 24 × 3/(6+3) = <strong>8 V</strong>。</p>\n<p><strong>(3) 时间常数：</strong>换路后从电容两端看进去的戴维南电阻 R<sub>Th</sub> = R<sub>1</sub>∥R<sub>2</sub> = (6×3)/(6+3) = 2 Ω，τ = R<sub>Th</sub>C = 2 × 0.5 = <strong>1 s</strong>。</p>\n<p><strong>(4) 三要素公式：</strong>v<sub>C</sub>(t) = v<sub>C</sub>(∞) + [v<sub>C</sub>(0<sup>+</sup>) − v<sub>C</sub>(∞)]e<sup>−t/τ</sup> = 8 + (24 − 8)e<sup>−t</sup> = <strong>8 + 16e<sup>−t</sup> V</strong>（t ≥ 0）。</p>",
+    "exp": [
+      "考点：一阶电路三要素法（初始值、稳态终值、时间常数）。",
+      "得分要点：v<sub>C</sub>(0<sup>+</sup>)（2 分）；v<sub>C</sub>(∞)（2 分）；R<sub>Th</sub> 与 τ（3 分）；三要素公式（3 分）。",
+      "常见失分点：换路后仍用 R<sub>1</sub>C 算 τ（应为 R<sub>1</sub>∥R<sub>2</sub>）；把电容当短路；终值忘记电源仍在电路中的作用。",
+      "认知层次说明：L3 应用，要求用三要素法求一阶全响应。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-07",
+    "exp_html": "<li>考点：一阶电路三要素法（初始值、稳态终值、时间常数）。</li><li>得分要点：v<sub>C</sub>(0<sup>+</sup>)（2 分）；v<sub>C</sub>(∞)（2 分）；R<sub>Th</sub> 与 τ（3 分）；三要素公式（3 分）。</li><li>常见失分点：换路后仍用 R<sub>1</sub>C 算 τ（应为 R<sub>1</sub>∥R<sub>2</sub>）；把电容当短路；终值忘记电源仍在电路中的作用。</li><li>认知层次说明：L3 应用，要求用三要素法求一阶全响应。</li>"
+  },
+  {
+    "no": "08",
+    "chapter": "第6章",
+    "bloom": "L3 应用",
+    "type": "简答题",
+    "diff": 2,
+    "title": "正弦稳态相量法：复阻抗、电流与功率",
+    "q": "<p class=\"stem\">交流串联 RLC 电路：v<sub>s</sub>(t) = 20cos(100t + 30°) V，R = 4 Ω，L = 0.08 H，C = 2 mF。求：(1) 总复阻抗 Z<sub>eq</sub>（直角坐标与极坐标）；(2) 稳态电流 i(t)；(3) 电路吸收的有功功率 P 与无功功率 Q。</p>",
+    "ans": "<p><strong>(1)</strong> ω = 100 rad/s，X<sub>L</sub> = ωL = 100 × 0.08 = 8 Ω，X<sub>C</sub> = 1/(ωC) = 1/(100 × 0.002) = 5 Ω。Z<sub>eq</sub> = R + j(X<sub>L</sub> − X<sub>C</sub>) = 4 + j(8 − 5) = <strong>4 + j3 Ω = 5∠36.87° Ω</strong>。</p>\n<p><strong>(2)</strong> 电源相量 V̇<sub>s</sub> = 20∠30° V，İ = V̇<sub>s</sub>/Z<sub>eq</sub> = 20∠30°/(5∠36.87°) = 4∠−6.87° A，故 <strong>i(t) = 4cos(100t − 6.87°) A</strong>。</p>\n<p><strong>(3)</strong> P = ½V<sub>m</sub>I<sub>m</sub>cosθ = ½ × 20 × 4 × cos36.87° = <strong>32 W</strong>；Q = ½V<sub>m</sub>I<sub>m</sub>sinθ = ½ × 20 × 4 × sin36.87° = <strong>24 var</strong>（感性，Q &gt; 0）。（也可用有效值：P = V<sub>rms</sub>I<sub>rms</sub>cosθ = 32 W。）</p>",
+    "exp": [
+      "考点：复阻抗、相量欧姆定律、平均功率与无功功率。",
+      "得分要点：X<sub>L</sub>、X<sub>C</sub>（2 分）；Z<sub>eq</sub>（2 分）；İ 与 i(t)（3 分）；P、Q（3 分）。",
+      "常见失分点：X<sub>C</sub> 写成 jωC 而不是 1/(jωC) = −j/(ωC)；极坐标相除时相角相减写反；用幅值算 P 忘记乘 ½。",
+      "认知层次说明：L3 应用，要求在正弦稳态电路中完成相量计算与功率求解。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-08",
+    "exp_html": "<li>考点：复阻抗、相量欧姆定律、平均功率与无功功率。</li><li>得分要点：X<sub>L</sub>、X<sub>C</sub>（2 分）；Z<sub>eq</sub>（2 分）；İ 与 i(t)（3 分）；P、Q（3 分）。</li><li>常见失分点：X<sub>C</sub> 写成 jωC 而不是 1/(jωC) = −j/(ωC)；极坐标相除时相角相减写反；用幅值算 P 忘记乘 ½。</li><li>认知层次说明：L3 应用，要求在正弦稳态电路中完成相量计算与功率求解。</li>"
+  },
+  {
+    "no": "09",
+    "chapter": "第8章",
+    "bloom": "L3 应用",
+    "type": "简答题",
+    "diff": 2,
+    "title": "串联 RLC 谐振：频率、品质因数与带宽",
+    "q": "<p class=\"stem\">串联 RLC 谐振电路：电源有效值 V<sub>s</sub> = 10 V，R = 20 Ω，L = 10 mH，C = 1 μF。求：(1) 谐振角频率 ω<sub>0</sub> 与谐振频率 f<sub>0</sub>；(2) 品质因数 Q、带宽 BW 与半功率频率 ω<sub>1</sub>、ω<sub>2</sub>（近似值即可）；(3) 谐振时的电流 I<sub>0</sub> 与电容电压 V<sub>C</sub>。</p>",
+    "ans": "<p><strong>(1)</strong> ω<sub>0</sub> = 1/√(LC) = 1/√(10×10<sup>−3</sup> × 1×10<sup>−6</sup>) = 1/√(10<sup>−8</sup>) = <strong>10000 rad/s</strong>；f<sub>0</sub> = ω<sub>0</sub>/(2π) ≈ <strong>1591.5 Hz</strong>。</p>\n<p><strong>(2)</strong> Q = ω<sub>0</sub>L/R = (10000 × 0.01)/20 = <strong>5</strong>；BW = ω<sub>0</sub>/Q = R/L = 20/0.01 = <strong>2000 rad/s</strong>；ω<sub>1</sub> ≈ ω<sub>0</sub> − BW/2 = <strong>9000 rad/s</strong>，ω<sub>2</sub> ≈ ω<sub>0</sub> + BW/2 = <strong>11000 rad/s</strong>（精确值 9049.9 / 11049.9 rad/s）。</p>\n<p><strong>(3)</strong> 谐振时阻抗最小且为纯电阻 Z(ω<sub>0</sub>) = R = 20 Ω：I<sub>0</sub> = V<sub>s</sub>/R = 10/20 = <strong>0.5 A</strong>；V<sub>C</sub> = I<sub>0</sub>·(1/(ω<sub>0</sub>C)) = Q·V<sub>s</sub> = 5 × 10 = <strong>50 V</strong>。</p>",
+    "exp": [
+      "考点：串联 RLC 谐振频率、品质因数、带宽、谐振时的电压放大。",
+      "得分要点：ω<sub>0</sub>、f<sub>0</sub>（2 分）；Q 与 BW（3 分）；ω<sub>1</sub>、ω<sub>2</sub>（2 分）；I<sub>0</sub>、V<sub>C</sub>（3 分）。",
+      "常见失分点：串联 Q 与并联 Q 公式混用（并联为 Q = R/(ω<sub>0</sub>L)）；忘记串联谐振时电容电压可达到电源电压的 Q 倍；BW 单位误写为 Hz（BW = R/L 为 rad/s）。",
+      "认知层次说明：L3 应用，要求计算谐振电路的核心参数。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-09",
+    "exp_html": "<li>考点：串联 RLC 谐振频率、品质因数、带宽、谐振时的电压放大。</li><li>得分要点：ω<sub>0</sub>、f<sub>0</sub>（2 分）；Q 与 BW（3 分）；ω<sub>1</sub>、ω<sub>2</sub>（2 分）；I<sub>0</sub>、V<sub>C</sub>（3 分）。</li><li>常见失分点：串联 Q 与并联 Q 公式混用（并联为 Q = R/(ω<sub>0</sub>L)）；忘记串联谐振时电容电压可达到电源电压的 Q 倍；BW 单位误写为 Hz（BW = R/L 为 rad/s）。</li><li>认知层次说明：L3 应用，要求计算谐振电路的核心参数。</li>"
+  },
+  {
+    "no": "10",
+    "chapter": "第7章",
+    "bloom": "L3 应用",
+    "type": "简答题",
+    "diff": 2,
+    "title": "平衡三相 Y-Y 与 Δ 接换算",
+    "q": "<p class=\"stem\">平衡三相 Y-Y 电路：电源每相有效值电压 V<sub>p</sub> = 120 V（正序），Y 接平衡负载每相阻抗 Z<sub>Y</sub> = 8 + j6 Ω。求：(1) 线电压有效值 V<sub>L</sub>；(2) 线电流有效值 I<sub>L</sub>；(3) 三相总有功功率 P<sub>3φ</sub>、总无功功率 Q<sub>3φ</sub> 及总视在功率 S<sub>3φ</sub>；(4) 若将三只相同阻抗改接为 Δ 接法接在同一线电压上，新线电流 I<sub>L,Δ</sub> 为多大？</p>",
+    "ans": "<p><strong>(1)</strong> 平衡 Y 接：V<sub>L</sub> = √3V<sub>p</sub> = √3 × 120 ≈ <strong>207.85 V</strong>。</p>\n<p><strong>(2)</strong> |Z<sub>Y</sub>| = √(8² + 6²) = 10 Ω，cosθ = 0.8，sinθ = 0.6；Y 接中 I<sub>L</sub> = I<sub>p</sub> = V<sub>p</sub>/|Z<sub>Y</sub>| = 120/10 = <strong>12 A</strong>。</p>\n<p><strong>(3)</strong> P<sub>3φ</sub> = 3V<sub>p</sub>I<sub>p</sub>cosθ = 3 × 120 × 12 × 0.8 = <strong>3456 W</strong>；Q<sub>3φ</sub> = 3V<sub>p</sub>I<sub>p</sub>sinθ = 3 × 120 × 12 × 0.6 = <strong>2592 var</strong>；S<sub>3φ</sub> = 3V<sub>p</sub>I<sub>p</sub> = √3V<sub>L</sub>I<sub>L</sub> = <strong>4320 VA</strong>。</p>\n<p><strong>(4)</strong> Δ 接时每相直接承受线电压：I<sub>p,Δ</sub> = V<sub>L</sub>/|Z<sub>Δ</sub>| = 120√3/10 = 12√3 A；I<sub>L,Δ</sub> = √3I<sub>p,Δ</sub> = √3 × 12√3 = <strong>36 A</strong>（= 3I<sub>L,Y</sub>）。</p>",
+    "exp": [
+      "考点：平衡三相 Y/Δ 线相关系、三相功率公式。",
+      "得分要点：V<sub>L</sub>（2 分）；I<sub>L</sub>（2 分）；P、Q、S（4 分）；Δ 接线电流（2 分）。",
+      "常见失分点：把 Y 接和 Δ 接的线相关系记反；三相功率公式中的 θ 误用线电压与线电流的夹角（应为每相阻抗角）；改 Δ 接后仍用原 Y 接线电流。",
+      "认知层次说明：L3 应用，要求完成三相电路的线相换算与功率计算。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-10",
+    "exp_html": "<li>考点：平衡三相 Y/Δ 线相关系、三相功率公式。</li><li>得分要点：V<sub>L</sub>（2 分）；I<sub>L</sub>（2 分）；P、Q、S（4 分）；Δ 接线电流（2 分）。</li><li>常见失分点：把 Y 接和 Δ 接的线相关系记反；三相功率公式中的 θ 误用线电压与线电流的夹角（应为每相阻抗角）；改 Δ 接后仍用原 Y 接线电流。</li><li>认知层次说明：L3 应用，要求完成三相电路的线相换算与功率计算。</li>"
+  },
+  {
+    "no": "11",
+    "chapter": "综合",
+    "bloom": "L4 分析",
+    "type": "简答题",
+    "diff": 2,
+    "title": "错例诊断：受控源、时间常数、复功率与相量",
+    "q": "<p class=\"stem\">四位同学在解题时写下如下说法，请逐条判断正误、说明理由并给出正确做法：</p>\n<p><strong>甲：</strong>“求含受控源二端网络的戴维南等效电阻时，把独立源和受控源全部置零，直接计算等效电阻。”</p>\n<p><strong>乙：</strong>“一阶 RL 电路的时间常数 τ = L·R<sub>Th</sub>。”</p>\n<p><strong>丙：</strong>“用有效值相量求复功率：S = V<sub>rms</sub>I<sub>rms</sub>。”</p>\n<p><strong>丁：</strong>“v<sub>s</sub>(t) = 10sin(100t + 30°) V 对应的相量为 10∠30° V。”</p>",
+    "ans": "<p><strong>甲错误。</strong>受控源必须保留，不能像独立源那样置零。求 R<sub>Th</sub> 应用开路电压/短路电流法（R<sub>Th</sub> = V<sub>oc</sub>/I<sub>sc</sub>），或保留受控源、将独立源置零后在端口外加测试源求 V<sub>t</sub>/I<sub>t</sub>。</p>\n<p><strong>乙错误。</strong>一阶 RL 电路 τ = L/R<sub>Th</sub>（R<sub>Th</sub> 为换路后从电感两端看进去的戴维南等效电阻），不是 L·R<sub>Th</sub>；RC 电路才是 τ = R<sub>Th</sub>C。</p>\n<p><strong>丙错误。</strong>复功率应为 S = V<sub>rms</sub>I<sub>rms</sub><sup>*</sup>，电流相量取共轭；否则无功功率 Q 的符号会错（感性/容性判反）。</p>\n<p><strong>丁错误。</strong>相量法以余弦为基准：sin x = cos(x − 90°)，故 v<sub>s</sub>(t) = 10cos(100t + 30° − 90°) = 10cos(100t − 60°) V，对应相量应为 <strong>10∠−60° V</strong>。</p>",
+    "exp": [
+      "考点：戴维南等效（含受控源）、一阶电路时间常数、复功率定义、相量与正弦量转换。",
+      "得分要点：逐条判断（每条 1 分）；理由与正确公式（每条 1.5 分）。",
+      "常见失分点：把受控源当独立源置零；RL 与 RC 的 τ 公式混淆；复功率忘记取共轭；sin→cos 相角方向搞反（应减 90°）。",
+      "认知层次说明：L4 分析，要求定位错误、归因并纠正。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-11",
+    "exp_html": "<li>考点：戴维南等效（含受控源）、一阶电路时间常数、复功率定义、相量与正弦量转换。</li><li>得分要点：逐条判断（每条 1 分）；理由与正确公式（每条 1.5 分）。</li><li>常见失分点：把受控源当独立源置零；RL 与 RC 的 τ 公式混淆；复功率忘记取共轭；sin→cos 相角方向搞反（应减 90°）。</li><li>认知层次说明：L4 分析，要求定位错误、归因并纠正。</li>"
+  },
+  {
+    "no": "12",
+    "chapter": "第7章",
+    "bloom": "L5 评价",
+    "type": "简答题",
+    "diff": 3,
+    "title": "评价“功率因数补偿到 1”的观点",
+    "q": "<p class=\"stem\">有同学认为：“在交流电路中，只要把功率因数提高到 1，线路电流就一定最小、负载的有功功率就一定最大，所以任何负载都应并联电容把功率因数补偿到 1。”请评价这一观点。</p>",
+    "ans": "<p>该观点不完全正确，混淆了“功率因数补偿”的作用与边界。</p>\n<p><strong>1. 补偿确实能减小干路电流：</strong>在电源电压和负载有功功率 P 不变时，干路电流 I = P/(V·PF)。并联电容补偿感性无功后 PF 提高，总视在功率 S 和干路电流 I 减小，线路损耗也随之降低。</p>\n<p><strong>2. 但“负载有功功率最大”不成立：</strong>补偿电容不消耗有功功率，也不改变负载本身的阻抗和有功功率 P；它只改变总无功功率 Q 和干路电流。负载吸收的 P 由负载自身和电压决定。</p>\n<p><strong>3. 补偿到 1 不一定最优：</strong>若并联电容过大（过补偿），总负载变为容性，Q 变为负值，干路电流反而会重新增大；实际工程中通常按供电部门要求补偿到 0.9 左右（滞后），兼顾经济性、避免过补偿与谐波谐振等问题。</p>\n<p><strong>4. 适用场合：</strong>对于感性负载（如电动机），并联电容补偿有效；对于已经呈容性的负载，再并电容会使功率因数更低；有谐波时还需考虑串联电抗器等抑制谐振措施。</p>\n<p><strong>结论：</strong>补偿到 PF = 1 可使干路电流达到最小（纯阻性），但并非任何负载都适用，也不能增大负载有功功率；应按实际负载性质和经济技术指标合理补偿。</p>",
+    "exp": [
+      "考点：功率因数补偿原理、有功/无功/视在功率关系、过补偿与工程应用。",
+      "得分要点：指出 I = P/(V·PF) 与补偿效果（3 分）；指出不改变负载 P（2 分）；过补偿与工程实际（3 分）；结论辩证（2 分）。",
+      "常见失分点：认为电容能提供有功功率；认为 PF 越高越好、忽略过补偿；不区分负载性质。",
+      "认知层次说明：L5 评价，要求基于功率关系对观点进行多角度评价。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-12",
+    "exp_html": "<li>考点：功率因数补偿原理、有功/无功/视在功率关系、过补偿与工程应用。</li><li>得分要点：指出 I = P/(V·PF) 与补偿效果（3 分）；指出不改变负载 P（2 分）；过补偿与工程实际（3 分）；结论辩证（2 分）。</li><li>常见失分点：认为电容能提供有功功率；认为 PF 越高越好、忽略过补偿；不区分负载性质。</li><li>认知层次说明：L5 评价，要求基于功率关系对观点进行多角度评价。</li>"
+  },
+  {
+    "no": "13",
+    "chapter": "第2章",
+    "bloom": "L6 创造",
+    "type": "案例分析题",
+    "diff": 3,
+    "title": "戴维南等效逆向测量与实验设计",
+    "q": "<p class=\"stem\"><strong>案例背景：</strong>某同学用实验测量一个未知线性含源二端网络（a、b 端口）。测得 a-b 开路时电压 V<sub>oc</sub> = 12 V；在 a-b 间接入 R<sub>L</sub> = 6 Ω 的负载时，负载两端电压 V<sub>L</sub> = 9 V。</p>\n<p><strong>问题：</strong>(1) 求该网络的戴维南等效参数 V<sub>Th</sub>、R<sub>Th</sub>；(2) 求此时负载吸收的功率 P<sub>L</sub>、网络内阻消耗的功率 P<sub>RTh</sub> 及传输效率 η；(3) 设计一个实验方案：如何用两次测量确定 R<sub>Th</sub>，并说明如何选择负载使负载获得最大功率、最大功率为多少。</p>",
+    "ans": "<p><strong>(1)</strong> V<sub>Th</sub> = V<sub>oc</sub> = <strong>12 V</strong>。接 R<sub>L</sub> = 6 Ω 时 I = V<sub>L</sub>/R<sub>L</sub> = 9/6 = 1.5 A；R<sub>Th</sub> 上的压降为 12 − 9 = 3 V，故 R<sub>Th</sub> = 3/1.5 = <strong>2 Ω</strong>。</p>\n<p><strong>(2)</strong> P<sub>L</sub> = V<sub>L</sub><sup>2</sup>/R<sub>L</sub> = 9²/6 = <strong>13.5 W</strong>；P<sub>RTh</sub> = I²R<sub>Th</sub> = 1.5² × 2 = <strong>4.5 W</strong>；总功率 13.5 + 4.5 = 18 W，η = 13.5/18 = <strong>75%</strong>。</p>\n<p><strong>(3)</strong> 实验方案：① 断开负载测开路电压 V<sub>oc</sub>；② 接入已知负载 R<sub>L</sub> 测其两端电压 V<sub>L</sub>（或测短路电流 I<sub>sc</sub>），则 R<sub>Th</sub> = R<sub>L</sub>(V<sub>oc</sub>/V<sub>L</sub> − 1) = 6 × (12/9 − 1) = 2 Ω（或用 R<sub>Th</sub> = V<sub>oc</sub>/I<sub>sc</sub>）。最大功率条件：R<sub>L</sub> = R<sub>Th</sub> = <strong>2 Ω</strong>；P<sub>max</sub> = V<sub>Th</sub><sup>2</sup>/(4R<sub>Th</sub>) = 12²/(4×2) = <strong>18 W</strong>。</p>",
+    "exp": [
+      "考点：戴维南等效参数测量、功率与效率、最大功率传输条件及实验设计。",
+      "得分要点：(1) V<sub>Th</sub>、R<sub>Th</sub>（4 分）；(2) P<sub>L</sub>、P<sub>RTh</sub>、η（3 分）；(3) 测量方案与 R<sub>L</sub>、P<sub>max</sub>（5 分）。",
+      "常见失分点：把 V<sub>oc</sub> 当作负载电压；R<sub>Th</sub> 用 V<sub>L</sub>/I 计算；忘记最大功率时效率只有 50%。",
+      "认知层次说明：L6 创造，要求由测量数据反推等效电路并设计实验方案。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-13",
+    "exp_html": "<li>考点：戴维南等效参数测量、功率与效率、最大功率传输条件及实验设计。</li><li>得分要点：(1) V<sub>Th</sub>、R<sub>Th</sub>（4 分）；(2) P<sub>L</sub>、P<sub>RTh</sub>、η（3 分）；(3) 测量方案与 R<sub>L</sub>、P<sub>max</sub>（5 分）。</li><li>常见失分点：把 V<sub>oc</sub> 当作负载电压；R<sub>Th</sub> 用 V<sub>L</sub>/I 计算；忘记最大功率时效率只有 50%。</li><li>认知层次说明：L6 创造，要求由测量数据反推等效电路并设计实验方案。</li>"
+  },
+  {
+    "no": "14",
+    "chapter": "第8章",
+    "bloom": "L6 创造",
+    "type": "案例分析题",
+    "diff": 3,
+    "title": "一阶 RC 低通滤波器设计与级联改进",
+    "q": "<p class=\"stem\"><strong>案例背景：</strong>某音频系统需要设计一个一阶 RC 低通滤波器，要求截止频率 f<sub>c</sub> = 1 kHz，并希望 5 kHz 处的信号衰减不少于 20 dB（即 |H| ≤ 0.1）。</p>\n<p><strong>问题：</strong>(1) 写出 RC 低通传递函数，说明 ω<sub>c</sub> 与 R、C 的关系；(2) 若取 R = 1 kΩ，求 C（并给出标准值方案）；(3) 计算单节 RC 在 5 kHz 处的 |H| 与 dB 值，判断是否满足要求；(4) 若不满足，提出改进方案并计算两级相同 RC 级联（中间加缓冲隔离）在 5 kHz 处的总衰减。</p>",
+    "ans": "<p><strong>(1)</strong> H(jω) = 1/(1 + jωRC)，截止频率 ω<sub>c</sub> = 1/(RC)，f<sub>c</sub> = 1/(2πRC)。</p>\n<p><strong>(2)</strong> ω<sub>c</sub> = 2π × 1000 ≈ 6283 rad/s；R = 1 kΩ 时 C = 1/(ω<sub>c</sub>R) = 1/(6283 × 1000) ≈ 1.59 × 10<sup>−7</sup> F = <strong>0.159 μF</strong>。若取标准值 C = 0.1 μF，则 R = 1/(2πf<sub>c</sub>C) ≈ <strong>1.59 kΩ</strong>。</p>\n<p><strong>(3)</strong> 5 kHz = 5f<sub>c</sub>，ω/ω<sub>c</sub> = 5：|H| = 1/√(1 + 5²) = 1/√26 ≈ <strong>0.196</strong>；|H|<sub>dB</sub> = 20log<sub>10</sub>(0.196) ≈ <strong>−14.15 dB</strong>，衰减约 14.15 dB &lt; 20 dB，<strong>不满足要求</strong>。</p>\n<p><strong>(4)</strong> 改进方案：采用两节相同 RC 低通级联（级间加电压跟随器缓冲，避免相互加载），或采用二阶有源滤波器（如 Sallen-Key）。两节相同 RC 级联：|H<sub>total</sub>| = |H|<sup>2</sup> = 1/26 ≈ <strong>0.0385</strong>，|H<sub>total</sub>|<sub>dB</sub> = 40log<sub>10</sub>(0.196) ≈ <strong>−28.30 dB</strong>，满足 ≥ 20 dB 衰减要求。</p>",
+    "exp": [
+      "考点：一阶 RC 低通传递函数、截止频率设计、分贝计算、级联滤波与缓冲隔离。",
+      "得分要点：(1) 传递函数与 ω<sub>c</sub>（2 分）；(2) C 或 R 设计（2 分）；(3) 5 kHz 处 |H| 与 dB 并判断（3 分）；(4) 改进方案与两级衰减计算（3 分）。",
+      "常见失分点：ω<sub>c</sub> 用 f<sub>c</sub> 忘记乘 2π；dB 用 10log 而不是 20log；两级级联直接按单级公式套用，忽略级间缓冲（否则相互加载使截止频率偏移）。",
+      "认知层次说明：L6 创造，要求根据指标完成参数设计、校验并改进方案。"
+    ],
+    "lib": "ckt",
+    "id": "ckt-14",
+    "exp_html": "<li>考点：一阶 RC 低通传递函数、截止频率设计、分贝计算、级联滤波与缓冲隔离。</li><li>得分要点：(1) 传递函数与 ω<sub>c</sub>（2 分）；(2) C 或 R 设计（2 分）；(3) 5 kHz 处 |H| 与 dB 并判断（3 分）；(4) 改进方案与两级衰减计算（3 分）。</li><li>常见失分点：ω<sub>c</sub> 用 f<sub>c</sub> 忘记乘 2π；dB 用 10log 而不是 20log；两级级联直接按单级公式套用，忽略级间缓冲（否则相互加载使截止频率偏移）。</li><li>认知层次说明：L6 创造，要求根据指标完成参数设计、校验并改进方案。</li>"
   }
 ];
-const CHAPTERS = ["全部", "第1章", "第2章", "第3章", "第2·3章"];
-const STORE_KEY = "ode_qa_revealed_v1";
+const STORE_KEY = "qa_revealed_v2";
 
 function loadRevealed(){
   try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch(e) { return {}; }
@@ -626,14 +934,44 @@ function saveRevealed(obj){
   try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch(e) {}
 }
 let revealed = loadRevealed();
+let activeLib = "ode";
 let activeChapter = "全部";
 
+function libQuestions(){
+  return QUESTIONS.filter(q => q.lib === activeLib);
+}
+const CHAPTER_ORDER = {
+  ode: ["第1章", "第2章", "第3章", "第2·3章"],
+  ckt: ["第1·2章", "第2章", "第5章", "第6章", "第7章", "第7·8章", "第8章", "综合"]
+};
+function chaptersFor(lib){
+  const seen = [];
+  QUESTIONS.filter(q => q.lib === lib).forEach(q => {
+    if(!seen.includes(q.chapter)) seen.push(q.chapter);
+  });
+  const order = CHAPTER_ORDER[lib] || [];
+  seen.sort((a, b) => {
+    const ia = order.indexOf(a), ib = order.indexOf(b);
+    return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+  });
+  return ["全部"].concat(seen);
+}
+
+function renderLibTabs(){
+  document.querySelectorAll("#libTabs .lib-tab").forEach(btn => {
+    btn.classList.toggle("is-active", btn.dataset.lib === activeLib);
+  });
+  document.getElementById("heroOde").hidden = activeLib !== "ode";
+  document.getElementById("heroCkt").hidden = activeLib !== "ckt";
+}
+
 function renderChips(){
+  const qs = libQuestions();
   const counts = {};
-  QUESTIONS.forEach(q => { counts[q.chapter] = (counts[q.chapter] || 0) + 1; });
+  qs.forEach(q => { counts[q.chapter] = (counts[q.chapter] || 0) + 1; });
   const el = document.getElementById("chapterChips");
-  el.innerHTML = CHAPTERS.map(ch => {
-    const n = ch === "全部" ? QUESTIONS.length : (counts[ch] || 0);
+  el.innerHTML = chaptersFor(activeLib).map(ch => {
+    const n = ch === "全部" ? qs.length : (counts[ch] || 0);
     return '<button type="button" class="chip" data-ch="' + ch + '" aria-pressed="' + (ch === activeChapter) + '">' + ch + ' <span class="count">' + n + '</span></button>';
   }).join("");
   el.querySelectorAll(".chip").forEach(btn => {
@@ -646,9 +984,9 @@ function renderChips(){
 }
 
 function questionCard(q){
-  const open = !!revealed[q.no];
+  const open = !!revealed[q.id];
   const diff = "⭐".repeat(q.diff);
-  return '<article class="qa-item" data-no="' + q.no + '">' +
+  return '<article class="qa-item" data-id="' + q.id + '">' +
     '<div class="qa-tags">' +
       '<span class="qa-no">Q' + q.no + '</span>' +
       '<span class="qa-ch">' + q.chapter + '</span>' +
@@ -659,7 +997,7 @@ function questionCard(q){
     '<div class="qa-title">' + q.title + '</div>' +
     '<div class="qa-q">' + q.q + '</div>' +
     '<div class="qa-foot">' +
-      '<button type="button" class="btn ' + (open ? "btn-ghost" : "btn-primary") + ' answer-toggle" data-no="' + q.no + '" aria-expanded="' + open + '">' + (open ? "收起答案" : "查看答案") + '</button>' +
+      '<button type="button" class="btn ' + (open ? "btn-ghost" : "btn-primary") + ' answer-toggle" data-id="' + q.id + '" aria-expanded="' + open + '">' + (open ? "收起答案" : "查看答案") + '</button>' +
       '<span class="qa-hint">' + (open ? "答案已展开" : "答案已隐藏 · 先自己写一遍") + '</span>' +
     '</div>' +
     '<div class="qa-answer"' + (open ? "" : " hidden") + '>' +
@@ -690,16 +1028,17 @@ function setCardOpen(card, open){
 
 function renderList(){
   const list = document.getElementById("qlist");
-  const items = QUESTIONS.filter(q => activeChapter === "全部" || q.chapter === activeChapter);
-  document.getElementById("filterMeta").textContent = "显示 " + items.length + " / " + QUESTIONS.length + " 题";
+  const all = libQuestions();
+  const items = all.filter(q => activeChapter === "全部" || q.chapter === activeChapter);
+  document.getElementById("filterMeta").textContent = "显示 " + items.length + " / " + all.length + " 题";
   list.innerHTML = items.map(questionCard).join("");
   list.querySelectorAll(".answer-toggle").forEach(btn => {
     btn.addEventListener("click", () => {
-      const no = btn.dataset.no;
-      revealed[no] = !revealed[no];
+      const id = btn.dataset.id;
+      revealed[id] = !revealed[id];
       saveRevealed(revealed);
       const card = btn.closest(".qa-item");
-      setCardOpen(card, !!revealed[no]);
+      setCardOpen(card, !!revealed[id]);
       updateMeta();
     });
   });
@@ -707,8 +1046,9 @@ function renderList(){
 }
 
 function updateMeta(){
-  const total = QUESTIONS.length;
-  const shown = QUESTIONS.filter(q => revealed[q.no]).length;
+  const all = libQuestions();
+  const total = all.length;
+  const shown = all.filter(q => revealed[q.id]).length;
   document.getElementById("answerMeta").textContent = shown === 0
     ? "答案已隐藏 · 先自己作答"
     : "已显示 " + shown + " / " + total + " 题答案";
@@ -716,21 +1056,37 @@ function updateMeta(){
   document.getElementById("hideAllBtn").disabled = shown === 0;
 }
 
+function renderAll(){
+  renderLibTabs();
+  renderChips();
+  renderList();
+}
+
+document.querySelectorAll("#libTabs .lib-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if(activeLib === btn.dataset.lib) return;
+    activeLib = btn.dataset.lib;
+    activeChapter = "全部";
+    renderAll();
+  });
+});
+
 document.getElementById("showAllBtn").addEventListener("click", () => {
-  QUESTIONS.forEach(q => { revealed[q.no] = true; });
+  const items = libQuestions().filter(q => activeChapter === "全部" || q.chapter === activeChapter);
+  items.forEach(q => { revealed[q.id] = true; });
   saveRevealed(revealed);
   document.querySelectorAll(".qa-item").forEach(card => setCardOpen(card, true));
   updateMeta();
 });
 document.getElementById("hideAllBtn").addEventListener("click", () => {
-  revealed = {};
+  const items = libQuestions().filter(q => activeChapter === "全部" || q.chapter === activeChapter);
+  items.forEach(q => { delete revealed[q.id]; });
   saveRevealed(revealed);
   document.querySelectorAll(".qa-item").forEach(card => setCardOpen(card, false));
   updateMeta();
 });
 
-renderChips();
-renderList();
+renderAll();
 </script>
 </body>
 </html>
