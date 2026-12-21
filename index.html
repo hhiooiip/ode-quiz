@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工程数学 ODE · 电路原理 · 工程电磁场 · 大题刷题网站</title>
+<title>工程数学 · 电路原理 · 工程电磁场 · 刷题网站</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231558d6'/%3E%3Ccircle cx='20' cy='20' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M20 7v26M7 20h26' stroke='white' stroke-width='1' opacity='.45'/%3E%3Ccircle cx='20' cy='20' r='2' fill='white'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -63,10 +63,10 @@
   /* tabs & hero */
   .top-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
   .lib-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:#e6eef7;flex-wrap:wrap}
-  .lib-tab{border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:650;color:var(--ink-2);padding:8px 14px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s,box-shadow .15s}
+  .lib-tab{border:0;background:transparent;font-family:inherit;font-size:12.5px;font-weight:650;color:var(--ink-2);padding:8px 11px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s,box-shadow .15s}
   .lib-tab:hover{color:var(--blue)}
   .lib-tab.is-active{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(15,35,56,.12)}
-  .lib-tab .tnum{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:6px;background:#d7e4f2;color:var(--ink-2)}
+  .lib-tab .tnum{font-family:var(--mono);font-size:9.5px;padding:1px 5px;border-radius:6px;background:#d7e4f2;color:var(--ink-2)}
   .lib-tab.is-active .tnum{background:#e2ecff;color:var(--blue)}
 
   .lib-hero[hidden]{display:none !important}
@@ -209,10 +209,10 @@
   .mcq-opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fbfdff;color:var(--ink);font-family:inherit;font-size:14px;line-height:1.65;cursor:pointer;transition:border-color .14s,background .14s,transform .1s}
   .mcq-opt:hover{border-color:#93b7e8;background:#f3f8ff;transform:translateY(-1px)}
   .mcq-opt .opt-key{flex:none;width:24px;height:24px;border-radius:7px;background:#e6eef7;color:var(--ink-2);font-family:var(--mono);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
-  .mcq-opt.is-correct{border-color:#22a06b;background:#eafaf2;color:#0b5338}
-  .mcq-opt.is-correct .opt-key{background:#0f7a55;color:#fff}
-  .mcq-opt.is-wrong{border-color:#dc5448;background:#fef1f0;color:#8c241b}
-  .mcq-opt.is-wrong .opt-key{background:#bf3b2f;color:#fff}
+  .qa-item.show-result .mcq-opt.is-correct{border-color:#22a06b;background:#eafaf2;color:#0b5338}
+  .qa-item.show-result .mcq-opt.is-correct .opt-key{background:#0f7a55;color:#fff}
+  .qa-item.show-result .mcq-opt.is-wrong{border-color:#dc5448;background:#fef1f0;color:#8c241b}
+  .qa-item.show-result .mcq-opt.is-wrong .opt-key{background:#bf3b2f;color:#fff}
   .mcq-rule{background:#eef4ff;border:1px solid #c7dafc;border-radius:12px;padding:12px 16px;margin-bottom:10px;font-size:13.5px;color:#0d3f9e;line-height:1.75}
   .mcq-rule strong{color:#0b2f78}
   .mcq-dim-tag{font-size:10.5px;padding:4px 9px;border-radius:7px;background:#f3e8ff;color:#6b21a8;font-weight:650;white-space:nowrap}
@@ -265,10 +265,10 @@
       </div>
       <div class="brand-text">
         <strong>工程数学 · 电路原理 · 工程电磁场 刷题网站</strong>
-        <span>ODE (24+51) · Circuit 26 · EM 13+40</span>
+        <span>ODE (24+51) · Circuit (26+40) · EM (13+40)</span>
       </div>
     </div>
-    <div class="top-meta">ODE 24大题+51选择 · 电路 26 · 电磁场 13大题+40选择</div>
+    <div class="top-meta">ODE 24+51 · 电路 26+40 · 电磁场 13+40</div>
   </header>
 
   <section class="screen" id="screen-home">
@@ -277,6 +277,7 @@
         <button type="button" class="lib-tab is-active" data-lib="ode">工程数学 ODE <span class="tnum">24 大题</span></button>
         <button type="button" class="lib-tab" data-lib="ode_mcq">ODE 选择速刷 <span class="tnum">51 题</span></button>
         <button type="button" class="lib-tab" data-lib="ckt">电路原理 <span class="tnum">26 大题</span></button>
+        <button type="button" class="lib-tab" data-lib="ckt_mcq">电路选择攻坚 <span class="tnum">40 题</span></button>
         <button type="button" class="lib-tab" data-lib="em">工程电磁场 <span class="tnum">13 大题</span></button>
         <button type="button" class="lib-tab" data-lib="em_mcq">电磁场选择攻坚 <span class="tnum">40 题</span></button>
       </nav>
@@ -316,12 +317,12 @@
 
     <div id="heroCkt" class="lib-hero" hidden>
       <div class="hero">
-        <p class="eyebrow">电路原理 · 第 1–8 章 考前复习</p>
+        <p class="eyebrow">电路原理 · 第 1–7 章 考前复习</p>
         <h1>把 26 道电路大题，<br>练成 <em>解题手感</em></h1>
         <p class="lead">覆盖考纲第 1–7 章（第 8 章不考，已剔除）共 26 题，全新换数与参数：含桥式网络、第 4 章拉普拉斯反变换、二阶并联 RLC 自然响应、交流共轭匹配等，全部配备规范矢量电路图（题干图零剧透，解析区配曲线/功率图）。点击任意电路图可放大查看细节。</p>
         <div class="stats">
           <span class="stat"><b>26</b><span>道大题</span></span>
-          <span class="stat"><b>8</b><span>个章节</span></span>
+          <span class="stat"><b>7</b><span>个章节</span></span>
           <span class="stat"><b>矢量</b><span>无剧透电路图</span></span>
           <span class="stat"><b>解析</b><span>配曲线/功率图</span></span>
         </div>
@@ -387,6 +388,52 @@
       </div>
     </div>
 
+
+    <div id="heroCktMcq" class="lib-hero" hidden>
+      <div class="hero">
+        <p class="eyebrow">电路原理 · 第 1–7 章 · 步骤攻坚选择题</p>
+        <h1>40 道步骤攻坚选择题，<br>把 <em>最稳起手式与关键下一步</em> 练成条件反射</h1>
+        <p class="lead">严格按考纲第 1–7 章命制（第 8 章不考，已剔除）：第 1 章基础 4 题、第 2 章分析法 8 题、第 3 章电容与电感 4 题、第 4 章数学工具 5 题、第 5 章一/二阶电路 7 题、第 6 章交流稳态 6 题、第 7 章功率与三相 6 题。聚焦「公式辨析、关键下一步、符号与漏项、难点攻坚」四个维度，36 题标为核心重点；选完即判并给出「⚡ 一眼口诀」。</p>
+        <div class="stats">
+          <span class="stat"><b>40</b><span>道步骤攻坚</span></span>
+          <span class="stat"><b>7</b><span>个章节</span></span>
+          <span class="stat"><b>36</b><span>道核心重点</span></span>
+          <span class="stat"><b>即时</b><span>判分 + 口诀</span></span>
+        </div>
+        <details class="cheat-details">
+          <summary>⚡ 电路(1–7章)易混公式速查（点击展开）</summary>
+          <div class="cheat-sec">1. 直流分析与等效化简（第 1–3 章）</div>
+          <table class="cheat-table">
+            <thead><tr><th>高频情景</th><th>第一步黄金公式 / 动作</th><th>头号踩坑点</th></tr></thead>
+            <tbody>
+              <tr><td><strong>分压 vs 双支路分流</strong></td><td>串联分压：V<sub>1</sub> = V · R<sub>1</sub>/(R<sub>1</sub>+R<sub>2</sub>)（<strong>取自身</strong>）<br>并联分流：I<sub>1</sub> = I · R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>)（<strong>取对面</strong>）</td><td>两支路分流分子写成本支路电阻</td></tr>
+              <tr><td><strong>叠加 / 戴维南 / 诺顿</strong></td><td>独立源置零：<strong>电压源短路、电流源开路</strong>；<br>R<sub>Th</sub> = R<sub>N</sub>，V<sub>oc</sub> = I<sub>sc</sub> R<sub>Th</sub>；直流最大功率 R<sub>L</sub> = R<sub>Th</sub></td><td>直接把功率叠加（功率非线性，必须先算总电流/电压！）</td></tr>
+              <tr><td><strong>直流稳态与 C / L 串并联</strong></td><td>直流稳态：<strong>电容开路、电感短路</strong>；<br>电容串并联与电阻<strong>相反</strong>（并联相加），电感与电阻<strong>相同</strong></td><td>直流下把电感当开路、或把电容并联算倒数和</td></tr>
+            </tbody>
+          </table>
+          <div class="cheat-sec">2. 数学工具与一 / 二阶暂态（第 4–5 章）</div>
+          <table class="cheat-table">
+            <thead><tr><th>高频情景</th><th>关键公式 / 下一步</th><th>头号踩坑点</th></tr></thead>
+            <tbody>
+              <tr><td><strong>复数极坐标 &amp; 拉氏求导</strong></td><td>实部 x &lt; 0 时 θ = arctan(y/x) <strong>± 180°</strong>；<br>L[f″] = s²F − sf(0) − f′(0)；重极点 (s+a)² 求导取极限</td><td>第二/三象限漏加 ±180°；重极点直接代 s = −a</td></tr>
+              <tr><td><strong>一阶 RC / RL 换路</strong></td><td>t = 0⁻ 直流稳态 → 0⁺ 连续性 (v<sub>C</sub>, i<sub>L</sub> 不突变)；<br>τ<sub>RC</sub> = R<sub>eq</sub>C，<strong>τ<sub>RL</sub> = L / R<sub>eq</sub></strong>（必须用 <strong>t &gt; 0</strong> 的 R<sub>eq</sub>！）</td><td>用开关动作前的电阻算 τ，或把 τ<sub>RL</sub> 错写成 R<sub>eq</sub>L</td></tr>
+              <tr><td><strong>二阶串联 vs 并联 RLC</strong></td><td>串联：<strong>α = R/(2L)</strong>；并联：<strong>α = 1/(2RC)</strong>；ω<sub>0</sub> = 1/√(LC)<br>导数初值：di<sub>L</sub>(0⁺)/dt = v<sub>L</sub>(0⁺)/L，dv<sub>C</sub>(0⁺)/dt = i<sub>C</sub>(0⁺)/C</td><td>串联并联 α 记反；用 v<sub>L</sub>(0⁻) 代替 v<sub>L</sub>(0⁺) 求斜率</td></tr>
+            </tbody>
+          </table>
+          <div class="cheat-sec">3. 正弦稳态、交流功率与三相电路（第 6–7 章）</div>
+          <table class="cheat-table">
+            <thead><tr><th>高频情景</th><th>关键公式 / 下一步</th><th>头号踩坑点</th></tr></thead>
+            <tbody>
+              <tr><td><strong>相量、阻抗与导纳</strong></td><td>统一余弦基准：sin α = cos(α − 90°)；<br>Z<sub>L</sub> = jωL, Z<sub>C</sub> = −j/(ωC)；<strong>Y<sub>C</sub> = jωC, Y<sub>L</sub> = −j/(ωL)</strong></td><td>正弦波直接当余弦相量；导纳符号写反</td></tr>
+              <tr><td><strong>复功率 &amp; 交流最大功率</strong></td><td>峰值相量：<strong>S = (1/2) V I*</strong>；有效值相量：<strong>S = V<sub>rms</sub> I<sub>rms</sub>*</strong>；<br>共轭匹配：<strong>Z<sub>L</sub> = Z<sub>Th</sub>*</strong>，P<sub>max</sub> = |V<sub>Th</sub>|²/(8R<sub>Th</sub>) (峰值)</td><td>漏取电流共轭 I*，或峰值/有效值差 2 倍</td></tr>
+              <tr><td><strong>多频有效值 &amp; 功率因数校正</strong></td><td>I<sub>rms</sub> = √(I<sub>DC</sub>² + I<sub>1</sub>²/2 + I<sub>2</sub>²/2)；<br>并联电容：C = P<sub>1</sub>(tan θ<sub>1</sub> − tan θ<sub>2</sub>) / (ω V<sub>rms</sub>²)</td><td>把直流分量 I<sub>DC</sub>² 也错除以 2；电容串联而非并联</td></tr>
+              <tr><td><strong>平衡三相 Y–Y 与 Y–Δ</strong></td><td>Y–Y：V<sub>ab</sub> = √3 V<sub>an</sub>∠+30°，中线 I<sub>n</sub> = 0；<br>Y–Δ：先 <strong>Z<sub>Y</sub> = Z<sub>Δ</sub>/3</strong> 化单相等效求线电流再还原</td><td>把 Z<sub>Y</sub> 算成 3Z<sub>Δ</sub>，或忘记线电压超前相电压 30°</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+    </div>
+
     <div class="panel control-panel">
       <div class="panel-head">
         <h2>自测控制</h2>
@@ -404,7 +451,7 @@
         <span class="progress-track"><i class="progress-fill" id="progressFill" style="width:0%"></i></span>
       </div>
       <div class="search-row">
-        <input type="search" id="searchInput" class="search-input" placeholder="关键词快搜当前题库（如：戴维南、波特、高斯、拉普拉斯、泊松…）" aria-label="关键词搜索题目">
+        <input type="search" id="searchInput" class="search-input" placeholder="关键词快搜当前题库（如：戴维南、拉普拉斯、高斯、伯努利…）" aria-label="关键词搜索题目">
         <button type="button" class="btn btn-ghost search-clear" id="searchClearBtn" hidden>清除</button>
       </div>
 
@@ -415,14 +462,14 @@
       <div class="chips" id="chapterChips"></div>
 
       <div class="panel-head" style="margin-top:16px">
-        <h2>按掌握度筛选（错题二刷）</h2>
-        <span class="meta">可与章节筛选组合使用</span>
+        <h2 id="masteryHeading">按掌握度筛选（错题二刷）</h2>
+        <span class="meta" id="masteryMeta">可与章节筛选组合使用</span>
       </div>
       <div class="chips" id="masteryChips"></div>
 
       <div class="panel-head" style="margin-top:18px">
         <h2>题号导航</h2>
-        <span class="meta">点击跳转 · 绿=会了 黄=模糊 红=不会 蓝=已看 灰=未看</span>
+        <span class="meta" id="qgridMeta">点击跳转 · 绿=会了 黄=模糊 红=不会 蓝=已看 灰=未看</span>
       </div>
       <div class="qgrid" id="qgrid"></div>
     </div>
@@ -430,7 +477,7 @@
     <div class="panel">
       <div class="panel-head">
         <h2 id="listHeading">题目列表</h2>
-        <span class="meta">先自己写解答，再点「查看解析」；看完可自评「不会 / 模糊 / 会了」</span>
+        <span class="meta" id="listMeta">先自己写解答，再点「查看解析」；看完可自评「不会 / 模糊 / 会了」</span>
       </div>
 
       <div class="single-nav" id="singleNav" hidden>
@@ -443,7 +490,7 @@
       <div id="qlist"></div>
     </div>
 
-    <p class="kbd-hint">提示：解析默认隐藏，点击电路图可放大；当前题库、视图模式、查看状态与自评结果自动保存在本机浏览器</p>
+    <p class="kbd-hint" id="kbdHint">提示：解析默认隐藏，点击配图可放大；当前题库、视图模式、查看状态与自评结果自动保存在本机浏览器</p>
     <p class="foot">依据《工程数学 1–3 章 ODE》《电路原理 重点/补全/讲义高频集》与《工程电磁场练习参考题》考点全新变式命制，仅供期末复习使用</p>
   </section>
 
@@ -3770,6 +3817,768 @@ const EM_MCQS = [
     "chapter": "时变场基础"
   }
 ];
+const CKT_MCQS = [
+  {
+    "id": "ckt-q01",
+    "no": "01",
+    "module": "第1章 基础",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "Ch.1 例 1-3",
+    "q": "【情景·判断元件供电还是耗电】电路中元件 E<sub>1</sub> 上端为 +220 V、下端为 −，电流 5 A 从 E<sub>1</sub> 的<strong>正极流出</strong>流向 E<sub>2</sub>。判断 E<sub>1</sub> 的功率与角色，正确的是（　）。",
+    "options": [
+      "功率大小 P = +1100 W，故 E<sub>1</sub> 消耗功率",
+      "电流从正极流出 ⇒ 关联参考方向相反 ⇒ P = −VI = −1100 W，E<sub>1</sub> <strong>供给</strong>功率，E<sub>2</sub> 吸收 1100 W",
+      "只要有电流流过，两个元件都在消耗功率",
+      "无法判断，必须知道 E<sub>1</sub> 内部电阻值"
+    ],
+    "answer": 1,
+    "rule": "电流从<strong>正极进</strong> ⇒ 吸收/耗电（P = +VI）；电流从<strong>正极出</strong> ⇒ 供给/发电（P = −VI）；全电路 ΣP = 0！",
+    "explain": "这是第 1 章必考的参考方向判据（教材例 1-3）：E<sub>1</sub> 电流由低电位流向高电位再从 + 端流出，故为电源供给 1100 W；E<sub>2</sub> 电流从 + 端流入，作为负载吸收 1100 W。",
+    "chapter": "第1章 基础"
+  },
+  {
+    "id": "ckt-q02",
+    "no": "02",
+    "module": "第1章 基础",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.1 例 1-13",
+    "q": "【情景·多级梯形电阻求等效电阻】电路左侧接 10 V 电压源，右侧依次挂了三级电阻（5 Ω, 10 Ω, 3 Ω, 6 Ω, 2 Ω, 1 Ω, 5 Ω），要求从电源看入的总电阻 R<sub>T</sub>。<strong>最稳的起手方向</strong>是（　）。",
+    "options": [
+      "从靠近电源的左侧开始，把 5 Ω 和 10 Ω 直接并联",
+      "先随机合并中间的 3 Ω 和 6 Ω，再看两端",
+      "把所有电阻直接相加再除以电阻个数",
+      "从<strong>远离电源的最右端</strong>往左逐级化简：先串联最右端水平/同流电阻，再与相邻垂直支路并联，依次推进到电源端"
+    ],
+    "answer": 3,
+    "rule": "梯形网络求 R<sub>eq</sub> 铁律：<strong>从离电源最远的一端往回剥洋葱</strong>，同电流=串联、同节点=并联！",
+    "explain": "靠近电源的电阻往往既不纯串联也不纯并联；从最远端（如 2 Ω 与 1 Ω 串联得 3 Ω，再与 6 Ω 并联得 2 Ω）往电源方向推进，每一步串并联关系都一目了然。",
+    "chapter": "第1章 基础"
+  },
+  {
+    "id": "ckt-q03",
+    "no": "03",
+    "module": "第1章 基础",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "Ch.1 例 1-14 vs 例 1-15",
+    "q": "【情景·桥式四电阻端口开路 vs 短路】菱形桥臂电阻为 100 Ω（上左）、200 Ω（上右）、400 Ω（下左）、300 Ω（下右），上下顶点接端口 1-2，左右顶点接端口 3-4。从 3-4 端看入求 R<sub>T</sub> 时，<strong>1-2 开路</strong>与<strong>1-2 短路</strong>的等效式分别是（　）。",
+    "options": [
+      "1-2 开路：(100+200)∥(400+300) = 210 Ω；1-2 短路：(100∥400) + (200∥300) = 200 Ω",
+      "1-2 开路：(100∥400) + (200∥300)；1-2 短路：(100+200)∥(400+300)",
+      "开路和短路结果相同，都是 (100+400)∥(200+300)",
+      "1-2 短路时 3-4 端等效电阻直接变为 0 Ω"
+    ],
+    "answer": 0,
+    "rule": "端口<strong>开路</strong>=无电流流过（上下两支路各自串联再并联）；端口<strong>短路</strong>=把上下两点绑成同一节点（左右各自并联再串联）！",
+    "explain": "这是第 1 章最经典的孪生例题（例 1-14 与 1-15）！重画电路时把短路线拉成同一个公共节点，就能一眼看出 100∥400 与 200∥300 串联。",
+    "chapter": "第1章 基础"
+  },
+  {
+    "id": "ckt-q04",
+    "no": "04",
+    "module": "第1章 基础",
+    "tag": "公式辨析",
+    "core": false,
+    "source": "Ch.1 测量与 KVL",
+    "q": "【情景·仪表接法与 KVL 符号】关于电路测量仪表接法及 KVL 绕行规则，<strong>完全正确</strong>的一组是（　）。",
+    "options": [
+      "电流表并联接入（内阻越大越好）；电压表串联接入（内阻越小越好）",
+      "KVL 绕行方向必须是顺时针，逆时针列式结果会变号",
+      "电流表串联接入（内阻越小越好）；电压表并联接入（内阻越大越好）；KVL 沿参考方向绕行，先遇 + 号写正、先遇 − 号写负（或统一相反）",
+      "节点电流法（KCL）基于能量守恒，回路电压法（KVL）基于电荷守恒"
+    ],
+    "answer": 2,
+    "rule": "电流表<strong>串</strong>（内阻→0）、电压表<strong>并</strong>（内阻→∞）；KCL=电荷守恒，KVL=能量守恒！",
+    "explain": "电流表串联在支路中内阻必须极小以免分压影响原电流；电压表并联在元件两端内阻必须极大以免分流。",
+    "chapter": "第1章 基础"
+  },
+  {
+    "id": "ckt-q05",
+    "no": "05",
+    "module": "第2章 分析法",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "Ch.2 例 2-1 / 例 2-2",
+    "q": "【情景·分压与分流防记反】两电阻 R<sub>1</sub>, R<sub>2</sub> 串联接电压 V 求 V<sub>1</sub>，以及两电阻 R<sub>1</sub>, R<sub>2</sub> 并联通总电流 I 求 I<sub>1</sub>。两个公式的分子分别是（　）。",
+    "options": [
+      "两个公式分子都乘自己电阻 R<sub>1</sub>",
+      "分压 V<sub>1</sub> 分子乘对方 R<sub>2</sub>；分流 I<sub>1</sub> 分子乘自己 R<sub>1</sub>",
+      "分压 V<sub>1</sub> 分子乘<strong>自己 R<sub>1</sub></strong>：R<sub>1</sub>/(R<sub>1</sub>+R<sub>2</sub>)·V；两支路分流 I<sub>1</sub> 分子乘<strong>对方 R<sub>2</sub></strong>：R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>)·I",
+      "超过 2 个电阻并联时，分流仍只需把“其余电阻相加”放分子"
+    ],
+    "answer": 2,
+    "rule": "串联分压<strong>乘自己</strong>（电阻大、分压大）；两支路并联分流<strong>乘对方</strong>（电阻小、电流大）！多支路分流用 I<sub>k</sub> = (R<sub>eq</sub>/R<sub>k</sub>)I！",
+    "explain": "教材第 2 章用“自己电阻 / 对方电阻”来区分分压与分流：串联分压取自己电阻，两支路并联分流取对方电阻；注意 3 条以上支路并联时千万别用两支路公式，直接算并联总电阻 R<sub>eq</sub> 再用 (R<sub>eq</sub>/R<sub>k</sub>)I。",
+    "chapter": "第2章 分析法"
+  },
+  {
+    "id": "ckt-q06",
+    "no": "06",
+    "module": "第2章 分析法",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.2 例 2-3",
+    "q": "【情景·节点电压法遇独立电流源】电路选好参考地后有两个未知节点 v<sub>a</sub>, v<sub>b</sub>，其中节点 b 接有一条<strong>向下流出 12 A</strong> 的独立电流源支路，另有电阻 2 Ω 连向 v<sub>a</sub>、4 Ω 接地。列节点 b 的 KCL 方程（流出为正），正确写法是（　）。",
+    "options": [
+      "(v<sub>b</sub> − v<sub>a</sub>)/2 + v<sub>b</sub>/4 + 12 = 0（独立电流源支路直接按流出写 +12，不要除以任何电阻）",
+      "(v<sub>b</sub> − v<sub>a</sub>)/2 + v<sub>b</sub>/4 + v<sub>b</sub>/12 = 0",
+      "(v<sub>a</sub> − v<sub>b</sub>)/2 + v<sub>b</sub>/4 − 12 = 0",
+      "含独立电流源时不能使用节点电压法"
+    ],
+    "answer": 0,
+    "rule": "节点法最爱电流源：电阻支路写 (v<sub>本</sub>−v<sub>邻</sub>)/R，电流源支路<strong>直接加/减电流值</strong>（流出写 +、流入写 −）！n 个节点只需列 n−1 个方程。",
+    "explain": "在节点 b 统一按“流出电流之和 = 0”列式：流向 a 是 (v<sub>b</sub>−v<sub>a</sub>)/2，流向地是 v<sub>b</sub>/4，电流源向下流出就是 +12，一步成型！",
+    "chapter": "第2章 分析法"
+  },
+  {
+    "id": "ckt-q07",
+    "no": "07",
+    "module": "第2章 分析法",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.2 例 2-4",
+    "q": "【情景·网孔电流法遇边沿电流源】三网孔电路（顺时针设 I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>），最右侧网孔 ③ 的外边沿有一个向下 12 A 的独立电流源 I<sub>s</sub>，且网孔 ② 与 ① 共用 3 Ω、与 ③ 共用 4 Ω。下一步<strong>最省力的列式策略</strong>是（　）。",
+    "options": [
+      "硬着头皮给网孔 ③ 列 KVL 方程，再引入未知电流源电压",
+      "令 I<sub>3</sub> = 0 A",
+      "把独立电流源直接当成短路导线处理",
+      "直接由边沿电流源定出 <strong>I<sub>3</sub> = 12 A</strong>，只需对网孔 ①、② 列 2 个 KVL 方程（共用电阻压降写 (I<sub>2</sub>−I<sub>1</sub>)·3 与 (I<sub>2</sub>−I<sub>3</sub>)·4）"
+    ],
+    "answer": 3,
+    "rule": "网孔法遇到外边沿电流源是“白送方程”：直接确定该网孔电流值（同向为正、反向为负），不用对该网孔列 KVL！",
+    "explain": "教材例 2-4 中 12 A 电流源在网孔 ③ 右边沿且向下（与顺时针 I<sub>3</sub> 同向），立刻得 I<sub>3</sub> = 12 A，三元方程瞬间降为二元方程！",
+    "chapter": "第2章 分析法"
+  },
+  {
+    "id": "ckt-q08",
+    "no": "08",
+    "module": "第2章 分析法",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "Ch.2 例 2-5",
+    "q": "【情景·叠加定理常见大坑】电路同时含独立电压源 V<sub>s</sub> 和独立电流源 I<sub>s</sub>，用叠加定理求某电阻上的电流 i 与消耗功率 P。下面操作中<strong>完全正确</strong>的是（　）。",
+    "options": [
+      "单独考虑 V<sub>s</sub> 时把 I<sub>s</sub> <strong>短路</strong>；单独考虑 I<sub>s</sub> 时把 V<sub>s</sub> <strong>开路</strong>",
+      "单独考虑 V<sub>s</sub> 时把 I<sub>s</sub> <strong>开路</strong>；单独考虑 I<sub>s</sub> 时把 V<sub>s</sub> <strong>短路</strong>；求出分量电流后 i = i′ + i″，再算总功率 P = i²R（绝不能直接 P = P′ + P″）",
+      "分别算出两个分电路的功率 P′ 和 P″，直接相加得总功率 P = P′ + P″",
+      "若电路中有受控源，每次也必须把受控源置零"
+    ],
+    "answer": 1,
+    "rule": "置零口诀：<strong>电压源短路（V=0）、电流源开路（I=0）</strong>；受控源<strong>绝不置零</strong>；功率是非线性（平方），<strong>绝不能叠加</strong>！",
+    "explain": "因为 (i′ + i″)²R ≠ (i′)²R + (i″)²R，叠加定理只适用于线性量（电压与电流）。另外注意各分电路中参考方向必须保持与原图一致，带正负号代数相加！",
+    "chapter": "第2章 分析法"
+  },
+  {
+    "id": "ckt-q09",
+    "no": "09",
+    "module": "第2章 分析法",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.2 例 2-6",
+    "q": "【情景·电源互换化简复杂电路】例 2-6 中左侧有一个向上 6 A 电流源与 3 Ω、6 Ω 并联，中间又串联一个 6 V 电压源，要求右侧 4 Ω 支路电流。想用电源互换法化简，<strong>第一步</strong>应该做什么？（　）",
+    "options": [
+      "把 6 A 电流源直接和 6 V 电压源相加得 12",
+      "先把 3 Ω ∥ 6 Ω 合并为 2 Ω，再把“6 A ∥ 2 Ω”等效转为“12 V 串联 2 Ω”电压源（上正下负），就能与串联的 6 V 电压源合并！",
+      "把 4 Ω 电阻先拆掉合并到左边去",
+      "把 6 A 电流源转为 6/(3+6) V 电压源"
+    ],
+    "answer": 1,
+    "rule": "电源互换口诀：<strong>并联电流源转串联电压源（V<sub>s</sub>=I<sub>s</sub>R），串联电压源转并联电流源（I<sub>s</sub>=V<sub>s</sub>/R）</strong>；切记绝不要把目标待求支路（4 Ω）吞并进去！",
+    "explain": "先合并并联电阻 3∥6 = 2 Ω，再把“6 A ∥ 2 Ω”等效转换为“12 V 串联 2 Ω”电压源（上正下负）；接着按图中 6 V 电压源的极性与之合并，反复互换化简，直到只剩一个电流源与 4 Ω 并联，最后分流求出 4 Ω 支路电流。",
+    "chapter": "第2章 分析法"
+  },
+  {
+    "id": "ckt-q10",
+    "no": "10",
+    "module": "第2章 分析法",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.2 例 2-7",
+    "q": "【情景·戴维南等效标准步骤】要求复杂电路中某负载电阻 R<sub>L</sub> = 2 Ω 上的电流 i<sub>3</sub>，决定用戴维南定理。下面<strong>三步顺序</strong>完全正确的是（　）。",
+    "options": [
+      "① 拆掉 R<sub>L</sub> 求 R<sub>Th</sub> 时把所有电流源短路、电压源开路",
+      "① 把 R<sub>L</sub> <strong>短路</strong>求 V<sub>Th</sub>；② 保留所有电源求 R<sub>Th</sub>；③ 算 i<sub>3</sub> = V<sub>Th</sub> / R<sub>L</sub>",
+      "① 保留 R<sub>L</sub> 算出其端电压作为 V<sub>Th</sub>；② 再除以 R<sub>L</sub>",
+      "① 拆掉 R<sub>L</sub> 使端口<strong>开路</strong>，求开路电压 V<sub>oc</sub> = V<sub>Th</sub>；② 独立电压源短路、独立电流源开路，从端口看入求 R<sub>Th</sub>；③ 接回 R<sub>L</sub>，算 i<sub>3</sub> = V<sub>Th</sub> / (R<sub>Th</sub> + R<sub>L</sub>)"
+    ],
+    "answer": 3,
+    "rule": "戴维南三步：<strong>拆负载开路求 V<sub>Th</sub> → 独立源置零看入求 R<sub>Th</sub> → 接回负载串联分压/欧姆定律</strong>！",
+    "explain": "特别注意求 V<sub>oc</sub> 时要看清端口 A、B 的极性（如例 2-7 中 V<sub>oc</sub> = V<sub>3Ω</sub> − V<sub>4Ω</sub> = 40 − (−48) = 88 V，负负得正极易算错！）。",
+    "chapter": "第2章 分析法"
+  },
+  {
+    "id": "ckt-q11",
+    "no": "11",
+    "module": "第2章 分析法",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "Ch.2 例 2-8",
+    "q": "【情景·戴维南 vs 诺顿等效】关于诺顿等效电路（I<sub>N</sub> 与 R<sub>N</sub> 并联）和戴维南等效电路（V<sub>Th</sub> 与 R<sub>Th</sub> 串联），下面说法<strong>完全正确</strong>的是（　）。",
+    "options": [
+      "诺顿电流 I<sub>N</sub> 是把负载端口<strong>短路</strong>时流过的短路电流 I<sub>sc</sub>，且 R<sub>N</sub> = R<sub>Th</sub>、V<sub>Th</sub> = I<sub>N</sub> R<sub>Th</sub>（两者可随时互换）",
+      "诺顿电流 I<sub>N</sub> 是把负载端口<strong>开路</strong>时的电流，且 R<sub>N</sub> = 1/R<sub>Th</sub>",
+      "求 I<sub>sc</sub> 时必须先将所有独立电源置零",
+      "诺顿等效只能用于只含电流源的电路"
+    ],
+    "answer": 0,
+    "rule": "戴维南=<strong>开路电压 V<sub>oc</sub> 串 R<sub>Th</sub></strong>；诺顿=<strong>短路电流 I<sub>sc</sub> 并 R<sub>N</sub></strong>；R<sub>N</sub> = R<sub>Th</sub> = V<sub>oc</sub>/I<sub>sc</sub>！",
+    "explain": "如果电路里已经算出了 V<sub>Th</sub> 和 R<sub>Th</sub>，直接除一下就得 I<sub>N</sub> = V<sub>Th</sub>/R<sub>Th</sub>，不用重算短路电流；反之亦然。",
+    "chapter": "第2章 分析法"
+  },
+  {
+    "id": "ckt-q12",
+    "no": "12",
+    "module": "第2章 分析法",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "Ch.2 例 2-9",
+    "q": "【情景·直流最大功率传输】已求出负载端口左侧的戴维南等效 V<sub>Th</sub> = 24 V、R<sub>Th</sub> = 6 Ω。要使可变负载 R<sub>L</sub> 吸收最大功率，R<sub>L</sub> 与最大功率 P<sub>L,max</sub> 分别是（　）。",
+    "options": [
+      "R<sub>L</sub> = 6 Ω，P<sub>L,max</sub> = V<sub>Th</sub>² / R<sub>Th</sub> = 96 W",
+      "R<sub>L</sub> = 3 Ω，P<sub>L,max</sub> = 48 W",
+      "R<sub>L</sub> = 6 Ω，P<sub>L,max</sub> = V<sub>Th</sub>² / (4R<sub>Th</sub>) = 24 W（此时负载分得一半电压 12 V）",
+      "R<sub>L</sub> = 0 Ω（短路时电流最大，故功率最大）"
+    ],
+    "answer": 2,
+    "rule": "直流最大功率匹配：<strong>R<sub>L</sub> = R<sub>Th</sub></strong> ⇒ 负载电压 = V<sub>Th</sub>/2 ⇒ <strong>P<sub>max</sub> = V<sub>Th</sub>² / (4R<sub>Th</sub>)</strong>（分母是 4 不是 1！）",
+    "explain": "因为总电阻是 R<sub>Th</sub> + R<sub>L</sub> = 2R<sub>Th</sub>，电流 I = V<sub>Th</sub>/(2R<sub>Th</sub>)，所以 P = I²R<sub>Th</sub> = V<sub>Th</sub>²/(4R<sub>Th</sub>)。考场常漏掉分母的 4！",
+    "chapter": "第2章 分析法"
+  },
+  {
+    "id": "ckt-q13",
+    "no": "13",
+    "module": "第3章 C与L",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "Ch.3 电容与电感直流特性",
+    "q": "【情景·直流稳态判断】电路接直流电源且已稳定运行很长时间，电路中同时含有电容 C 和电感 L。分析此时稳态电路的<strong>第一步等效替换</strong>是（　）。",
+    "options": [
+      "电容视作<strong>短路</strong>，电感视作<strong>开路</strong>",
+      "电容和电感都视作开路",
+      "电容视作<strong>开路</strong>（i<sub>C</sub> = C dv/dt = 0），电感视作<strong>短路</strong>（v<sub>L</sub> = L di/dt = 0）",
+      "电容和电感都视作短路"
+    ],
+    "answer": 2,
+    "rule": "直流稳态（ω = 0）：<strong>电容隔直=开路</strong>（留住端电压 v<sub>C</sub>），<strong>电感通直=短路</strong>（留住电流 i<sub>L</sub>）！",
+    "explain": "这一步不仅是第 3 章概念重点，更是第 5 章一阶/二阶开关电路求 t = 0<sup>−</sup> 初始条件的绝对前提！",
+    "chapter": "第3章 C与L"
+  },
+  {
+    "id": "ckt-q14",
+    "no": "14",
+    "module": "第3章 C与L",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "Ch.3 例 3-3 / 例 3-6",
+    "q": "【情景·电容与电感串并联化简】求复杂纯电容网络 C<sub>eq</sub>（例 3-3）或纯电感网络 L<sub>eq</sub>（例 3-6）时，最容易混用的串并联规则是（　）。",
+    "options": [
+      "<strong>电容与电阻相反</strong>：电容串联按倒数相加（C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>)）、电容并联直接相加（C<sub>1</sub>+C<sub>2</sub>）；<strong>电感与电阻完全相同</strong>（串联相加、并联倒数）",
+      "电容串联直接相加，并联取倒数相加（与电阻相同）",
+      "电感和电容都是并联直接相加",
+      "电容串联后总电容变大，电感并联后总电感变大"
+    ],
+    "answer": 0,
+    "rule": "记忆铁律：<strong>R 和 L 是一家（串加并倒），只有 C 反着来（并加串倒）</strong>！",
+    "explain": "如例 3-3 中 5 μF 与 20 μF 串联得 5×20/(5+20) = 4 μF，再与 6 μF 并联直接相加得 10 μF。考场一紧张极易把电容串联直接相加！",
+    "chapter": "第3章 C与L"
+  },
+  {
+    "id": "ckt-q15",
+    "no": "15",
+    "module": "第3章 C与L",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "Ch.3 例 3-1 / 例 3-4",
+    "q": "【情景·由波形求电容电流或电感电压】已知电容 C = 5 mF 两端电压 v<sub>C</sub>(t) = 20 cos(100t) V，求 i<sub>C</sub>(t) = C dv<sub>C</sub>/dt 时，最容易漏掉的两处是（　）。",
+    "options": [
+      "5 mF 换算为 5×10<sup>−6</sup> F",
+      "cos(100t) 求导直接变成 +sin(100t)，不乘 100",
+      "直接用 v<sub>C</sub>(t) 除以 C 即可，不需要求导",
+      "cos(100t) 求导变成 <strong>−100 sin(100t)</strong>（别漏负号和链式系数 100），且 5 mF = 5×10<sup>−3</sup> F ⇒ i<sub>C</sub>(t) = −10 sin(100t) A"
+    ],
+    "answer": 3,
+    "rule": "m = 10<sup>−3</sup>，μ = 10<sup>−6</sup>，p = 10<sup>−12</sup>；对 cos(ωt) 求导必出 <strong>−ω sin(ωt)</strong>！",
+    "explain": "教材例 3-1：5×10<sup>−3</sup> × (−20×100 sin 100t) = −10 sin(100t) A。对 cos(ωt) 求导必出 −ω sin(ωt)，别漏负号和链式系数 ω。",
+    "chapter": "第3章 C与L"
+  },
+  {
+    "id": "ckt-q16",
+    "no": "16",
+    "module": "第3章 C与L",
+    "tag": "公式辨析",
+    "core": false,
+    "source": "Ch.3 例 3-2 / 例 3-5",
+    "q": "【情景·储能公式与初始积分】关于电容和电感的储能公式及积分电压/电流关系，<strong>完全正确</strong>的是（　）。",
+    "options": [
+      "W<sub>C</sub> = (1/2)Ci<sub>C</sub>²，W<sub>L</sub> = (1/2)Lv<sub>L</sub>²",
+      "W<sub>C</sub> = (1/2)Cv<sub>C</sub>²，W<sub>L</sub> = (1/2)Li<sub>L</sub>²；且由电流积分求电容电压时必须加上初始电压：v<sub>C</sub>(t) = (1/C)∫<sub>t₀</sub><sup>t</sup> i<sub>C</sub> dt′ + V<sub>0</sub>",
+      "积分求 v<sub>C</sub>(t) 或 i<sub>L</sub>(t) 时只需从 t<sub>0</sub> 积到 t，无需加初值 V<sub>0</sub> / I<sub>0</sub>",
+      "电容和电感都是能产生能量的有源（能动）元件"
+    ],
+    "answer": 1,
+    "rule": "电容存电场能靠<strong>电压</strong> (1/2)Cv²，电感存磁场能靠<strong>电流</strong> (1/2)Li²；两者都是无源储能元件！",
+    "explain": "记住“电容看电压、电感看电流”就能同时锁死储能公式、不突变定律和直流稳态等效。",
+    "chapter": "第3章 C与L"
+  },
+  {
+    "id": "ckt-q17",
+    "no": "17",
+    "module": "第4章 数学",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.4 例 4-2",
+    "q": "【情景·克莱默法则解 3×3 电路方程】已将三网孔方程写成矩阵形式 A<strong>x</strong> = <strong>c</strong>（<strong>x</strong> = [I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>]<sup>T</sup>），且算出 |D| = det(A) = 72。下一步用克莱默法则求 <strong>I<sub>2</sub></strong> 时，分子行列式 |D<sub>2</sub>| 应如何构造？（　）",
+    "options": [
+      "把常数列向量 <strong>c</strong> 替换到矩阵 A 的第 2 行，算 |D<sub>2</sub>| / |D|",
+      "把常数列向量 <strong>c</strong> 替换到矩阵 A 的<strong>第 2 列</strong>，算 |D<sub>2</sub>| / |D|",
+      "把矩阵 A 转置后再除以 |D|",
+      "用 |D| 除以 |D<sub>2</sub>|"
+    ],
+    "answer": 1,
+    "rule": "克莱默法则：求第 k 个未知数 I<sub>k</sub> ⇒ 用右端常数列 <strong>c</strong> 替换系数矩阵的<strong>第 k 列</strong>，再除以总行列式 |D|！",
+    "explain": "教材例 4-2 演示了 3×3 网孔矩阵求解；注意当某行只有一个非零元素（如 I<sub>3</sub> = 12）时，直接代入消元往往比算 4 个 3×3 行列式更快，考试可灵活搭配。",
+    "chapter": "第4章 数学"
+  },
+  {
+    "id": "ckt-q18",
+    "no": "18",
+    "module": "第4章 数学",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "Ch.4 例 4-5 / 例 4-6",
+    "q": "【情景·复数直角式转极坐标（象限陷阱）】将复数 z<sub>2</sub> = −3 + j4（第 2 象限）和 z<sub>3</sub> = −3 − j4（第 3 象限）转为极坐标 r∠θ 时，若直接按计算器 tan<sup>−1</sup>(y/x)，<strong>必须做的修正</strong>是（　）。",
+    "options": [
+      "不需要任何修正，计算器给出的就是正确角度",
+      "把模长 r 改成 −5 即可",
+      "虚部 y &lt; 0 时才需要加 180°",
+      "实部 x &lt; 0 时必须在计算器结果上<strong>加 180°</strong>：z<sub>2</sub> 得 5∠126.87°（而非 −53.13°），z<sub>3</sub> 得 5∠233.13° 或 5∠−126.87°（而非 +53.13°）"
+    ],
+    "answer": 3,
+    "rule": "直角转极坐标先看实部 x 的正负：<strong>x > 0 直接用 tan<sup>−1</sup>(y/x)；x &lt; 0（二、三象限）必须 ±180° 修正</strong>！且计算器务必调成 DEG 模式！",
+    "explain": "tan<sup>−1</sup> 的值域只有 (−90°, +90°)，永远落在第 1、4 象限！实部为负时若不加 180°，相位直接错 180°（反相），后面交流电路全盘皆错！",
+    "chapter": "第4章 数学"
+  },
+  {
+    "id": "ckt-q19",
+    "no": "19",
+    "module": "第4章 数学",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.4 例 4-6",
+    "q": "【情景·复数四则运算提速】在交流电路计算中遇到复数加减（如 <strong>I</strong><sub>1</sub> + <strong>I</strong><sub>2</sub>）和复数乘除（如 <strong>V</strong>/<strong>Z</strong>），最省时间、最不易算错的形式选择是（　）。",
+    "options": [
+      "加减用<strong>直角形式</strong>（实部加实部、虚部加虚部）；乘除用<strong>极坐标形式</strong>（模长相乘/除，角度相加/减）",
+      "加减用极坐标形式直接把模长相加、角度相加",
+      "乘除也全部用直角形式硬算并反复有理化",
+      "极坐标除法时角度应相加而非相减"
+    ],
+    "answer": 0,
+    "rule": "复数运算黄金分工：<strong>加减用直角（a+jb），乘除用极坐标（r∠θ，乘加角、除减角）</strong>！",
+    "explain": "尤其注意极坐标除法 (r<sub>1</sub>∠θ<sub>1</sub>)/(r<sub>2</sub>∠θ<sub>2</sub>) = (r<sub>1</sub>/r<sub>2</sub>)∠(θ<sub>1</sub> − θ<sub>2</sub>)，分母是负角时减去负角变加角（如 30° − (−60°) = +90°）。",
+    "chapter": "第4章 数学"
+  },
+  {
+    "id": "ckt-q20",
+    "no": "20",
+    "module": "第4章 数学",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "Ch.4 表 4-1 & 式 4.79–4.80",
+    "q": "【情景·拉普拉斯变换解微分方程】对二阶电路微分方程 i″ + 2i′ + i = 0 取拉普拉斯变换（已知 i(0) = 10, i′(0) = 0），下面微分性质与基本变换对<strong>全部正确</strong>的是（　）。",
+    "options": [
+      "L[i′] = sI(s) + i(0)；L[i″] = s²I(s) + si(0) + i′(0)",
+      "L[sin ωt] = s/(s²+ω²)，L[cos ωt] = ω/(s²+ω²)",
+      "L[i′] = sI(s) − i(0)；L[i″] = s²I(s) − si(0) − i′(0)；且 L[sin ωt] = ω/(s²+ω²)，L[cos ωt] = s/(s²+ω²)",
+      "L[e<sup>−at</sup>] = 1/(s − a)"
+    ],
+    "answer": 2,
+    "rule": "微分变换初值项全是<strong>减号</strong>（s²F − sf(0) − f′(0)）；<strong>cos 分子是 s，sin 分子是 ω</strong>；e<sup>−at</sup> 分母是 s + a（反号）！",
+    "explain": "把初值直接带进 s 域代数方程是拉普拉斯法最大优势：代入得 (s²+2s+1)I(s) = 10(s+2) ⇒ I(s) = 10(s+2)/(s+1)²，一步求出完整响应！",
+    "chapter": "第4章 数学"
+  },
+  {
+    "id": "ckt-q21",
+    "no": "21",
+    "module": "第4章 数学",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "Ch.4 例 4-10 & 式 4.88",
+    "q": "【情景·拉普拉斯反变换部分分式展开】遇到下面两个 s 域函数：① F<sub>1</sub>(s) = (s+3)² / [(s−1)(s−2)(s+4)]；② F<sub>2</sub>(s) = 10(s+2) / (s+1)²。做部分分式展开的<strong>正确做法</strong>是（　）。",
+    "options": [
+      "① 求 A 时把 s = −1 代入而非 s = +1",
+      "② 只需写成 A/(s+1)² 一项即可",
+      "① 用 Heaviside 盖住法：A = [(s−1)F<sub>1</sub>(s)]|<sub>s=1</sub>；② 遇到重极点 (s+1)² 必须拆成 <strong>A/(s+1) + B/(s+1)²</strong>（如 10/(s+1) + 10/(s+1)² ⇒ (10 + 10t)e<sup>−t</sup>）",
+      "1/(s+1)² 的反变换是 e<sup>−t</sup> 而非 t e<sup>−t</sup>"
+    ],
+    "answer": 2,
+    "rule": "单极点直接<strong>盖住代根</strong>；二重极点 (s+a)² 必拆成 <strong>1/(s+a) 与 1/(s+a)² 两项</strong>，反变换对应 e<sup>−at</sup> 与 t e<sup>−at</sup>！",
+    "explain": "对于 10(s+2)/(s+1)²，巧妙凑项 10[(s+1)+1]/(s+1)² = 10/(s+1) + 10/(s+1)² 是最快的考场技巧，3 秒出答案 (10 + 10t)e<sup>−t</sup>！",
+    "chapter": "第4章 数学"
+  },
+  {
+    "id": "ckt-q22",
+    "no": "22",
+    "module": "第5章 一二阶",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.5 例 5-1 / 例 5-2",
+    "q": "【情景·一阶开关电路 t &lt; 0 求初值】开关在 t &lt; 0 闭合很久、t = 0 突然打开。如例 5-1（18 V 串 6 Ω 后接 C = 1/6 F ∥ 3 Ω）或例 5-2（15 V 串 5 Ω 后接 6 Ω ∥ L = 3 H），<strong>第一步求 t = 0<sup>+</sup> 初值</strong>的做法是（　）。",
+    "options": [
+      "画 t = 0<sup>−</sup> 直流稳态电路（<strong>C 开路、L 短路</strong>）：例 5-1 用分压得 v<sub>C</sub>(0<sup>−</sup>) = 6 V，例 5-2 中 6 Ω 被电感短路故 i<sub>L</sub>(0<sup>−</sup>) = 15/5 = 3 A；再由不突变律得 0<sup>+</sup> 值！",
+      "先在 t = 0<sup>+</sup> 开关打开后的电路里直接算初值",
+      "例 5-2 中 6 Ω 和 5 Ω 串联分压，得 i<sub>L</sub>(0<sup>−</sup>) = 15/11 A",
+      "电容电流和电感电压在 t = 0 瞬间也不可能突变"
+    ],
+    "answer": 0,
+    "rule": "换路三步第一招：画 <strong>t = 0<sup>−</sup> 稳态图（C 开 L 短）</strong>，算出 v<sub>C</sub>(0<sup>−</sup>) 或 i<sub>L</sub>(0<sup>−</sup>)，立刻令其等于 0<sup>+</sup> 值！注意例 5-2 电感短路会把并联电阻旁路掉！",
+    "explain": "极易踩坑点：例 5-2 中 6 Ω 与电感 L 并联，t &lt; 0 稳态时 L 相当于一根导线，直接把 6 Ω 短路掉了！因此电流全部走电感，i<sub>L</sub>(0<sup>−</sup>) = 15/5 = 3 A。",
+    "chapter": "第5章 一二阶"
+  },
+  {
+    "id": "ckt-q23",
+    "no": "23",
+    "module": "第5章 一二阶",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "Ch.5 例 5-1 / 例 5-2",
+    "q": "【情景·一阶电路时间常数 τ 最易错坑】一阶 RC / RL 电路在 t = 0 换路后电源被断开，进入无源衰减阶段（RC 为 v<sub>C</sub> = V<sub>0</sub>e<sup>−t/τ</sup>，RL 为 i<sub>L</sub> = I<sub>0</sub>e<sup>−t/τ</sup>）。计算时间常数 τ 时，<strong>最关键的防坑原则</strong>是（　）。",
+    "options": [
+      "RC 电路的时间常数是 τ = R/C",
+      "R<sub>eq</sub> 用 t &lt; 0 时的电源侧电阻（如例 5-1 用 6∥3 = 2 Ω、例 5-2 用 5 Ω）",
+      "RL 电路的时间常数是 τ = RL（和 RC 一样相乘）",
+      "RC 电路 τ = R<sub>eq</sub>C，RL 电路 τ = L/R<sub>eq</sub>，其中 R<sub>eq</sub> 必须是 <strong>t > 0（开关动作后）</strong> 从 C 或 L 两端看入的等效电阻（如例 5-1 用 3 Ω、例 5-2 用 6 Ω）"
+    ],
+    "answer": 3,
+    "rule": "<strong>τ<sub>RC</sub> = R<sub>eq</sub>C，τ<sub>RL</sub> = L/R<sub>eq</sub></strong>；且 <strong>R<sub>eq</sub> 永远看 t > 0 换路后的拓扑</strong>！开关断开后那边的电阻已经不在回路里了！",
+    "explain": "例 5-1 开关打开后 6 Ω 被断开，只剩 3 Ω 与 1/6 F 放电，τ = 3×(1/6) = 0.5 s ⇒ 6e<sup>−2t</sup>；例 5-2 开关打开后 5 Ω 被断开，只剩 6 Ω 与 3 H，τ = 3/6 = 0.5 s ⇒ 3e<sup>−2t</sup>。",
+    "chapter": "第5章 一二阶"
+  },
+  {
+    "id": "ckt-q24",
+    "no": "24",
+    "module": "第5章 一二阶",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "Ch.5 式 5.48–5.51 vs 式 5.74–5.77",
+    "q": "【情景·串联 RLC vs 并联 RLC 特征方程辨析】无源二阶 RLC 电路特征根 s<sub>1,2</sub> = −α ± √(α² − ω<sub>0</sub>²)，其中 ω<sub>0</sub> = 1/√(LC)。下面关于<strong>串联 RLC</strong>与<strong>并联 RLC</strong>阻尼常数 α 的对照，<strong>完全正确</strong>的是（　）。",
+    "options": [
+      "串联 RLC：α = 1/(2RC)；并联 RLC：α = R/(2L)",
+      "串联 RLC：特征方程 s² + (R/L)s + 1/(LC) = 0，<strong>α = R/(2L)</strong>；并联 RLC：特征方程 s² + [1/(RC)]s + 1/(LC) = 0，<strong>α = 1/(2RC)</strong>",
+      "串联与并联 RLC 的 α 都是 R/(2L)",
+      "串联与并联 RLC 的 α 都不含分母里的 2"
+    ],
+    "answer": 1,
+    "rule": "串联看 KVL（除以 L）⇒ <strong>α<sub>串</sub> = R/(2L)</strong>；并联看 KCL（除以 C）⇒ <strong>α<sub>并</sub> = 1/(2RC)</strong>！记反直接全题报废！",
+    "explain": "从物理量纲也能 1 秒验证：串联时 R 越大损耗越大，故 α ∝ R；并联时 R 越大分流越小、损耗越小，故 α ∝ 1/R！",
+    "chapter": "第5章 一二阶"
+  },
+  {
+    "id": "ckt-q25",
+    "no": "25",
+    "module": "第5章 一二阶",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "Ch.5 二阶阻尼分类",
+    "q": "【情景·二阶 RLC 判断阻尼类型与写通解】算出 α 和 ω<sub>0</sub> 后，根据判别式 α² − ω<sub>0</sub>² 的符号确定自然响应形式。下面<strong>全部对应正确</strong>的是（　）。",
+    "options": [
+      "α > ω<sub>0</sub> 欠阻尼；α = ω<sub>0</sub> 临界阻尼；α &lt; ω<sub>0</sub> 过阻尼",
+      "α > ω<sub>0</sub> 过阻尼（C<sub>1</sub>e<sup>s₁t</sup> + C<sub>2</sub>e<sup>s₂t</sup>）；α = ω<sub>0</sub> 临界阻尼（(C<sub>1</sub> + C<sub>2</sub>t)e<sup>−αt</sup>）；α &lt; ω<sub>0</sub> 欠阻尼（e<sup>−αt</sup>(A cos ω<sub>d</sub>t + B sin ω<sub>d</sub>t)，ω<sub>d</sub> = √(ω<sub>0</sub>² − α²)）",
+      "α = ω<sub>0</sub> 临界阻尼形式为 C<sub>1</sub>e<sup>−αt</sup> + C<sub>2</sub>e<sup>+αt</sup>",
+      "α &lt; ω<sub>0</sub> 欠阻尼不含衰减指数 e<sup>−αt</sup>"
+    ],
+    "answer": 1,
+    "rule": "α 大（阻尼大）=<strong>过阻尼</strong>（两实根）；α = ω<sub>0</sub> =<strong>临界阻尼</strong>（重根多乘 t）；α 小 =<strong>欠阻尼</strong>（复根衰减振荡）！",
+    "explain": "与工程数学二阶常系数 ODE 完全打通：重根必乘 t，复根 −α ± jω<sub>d</sub> 必出 e<sup>−αt</sup>(A cos ω<sub>d</sub>t + B sin ω<sub>d</sub>t)。",
+    "chapter": "第5章 一二阶"
+  },
+  {
+    "id": "ckt-q26",
+    "no": "26",
+    "module": "第5章 一二阶",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "Ch.5 式 5.47, 5.59, 5.73, 5.85",
+    "q": "【情景·二阶电路最难一步：求导数初值】解无源 RLC 自然响应时，已知 v<sub>C</sub>(0) = V<sub>0</sub> 和 i<sub>L</sub>(0) = I<sub>0</sub>，但通解有两个待定常数，还需要求<strong>一阶导数初值</strong> di<sub>L</sub>(0)/dt 或 dv<sub>C</sub>(0)/dt。正确的求法是（　）。",
+    "options": [
+      "直接默认所有导数初值 di<sub>L</sub>(0)/dt = 0",
+      "直接把 V<sub>0</sub> 对时间求导得 0",
+      "串联 RLC 中 di<sub>L</sub>(0)/dt = +(RI<sub>0</sub> + V<sub>0</sub>)/L（全取正号）",
+      "套元件微分关系并结合 t = 0<sup>+</sup> 的 KVL/KCL：<strong>并联 RLC</strong> 中 v<sub>L</sub>(0) = v<sub>C</sub>(0) = V<sub>0</sub> ⇒ di<sub>L</sub>(0)/dt = V<sub>0</sub>/L；<strong>串联 RLC</strong> 中 v<sub>L</sub>(0) = −(RI<sub>0</sub>+V<sub>0</sub>) ⇒ di<sub>L</sub>(0)/dt = −(RI<sub>0</sub>+V<sub>0</sub>)/L"
+    ],
+    "answer": 3,
+    "rule": "求导数初值两把钥匙：<strong>di<sub>L</sub>(0)/dt = v<sub>L</sub>(0<sup>+</sup>)/L</strong>，<strong>dv<sub>C</sub>(0)/dt = i<sub>C</sub>(0<sup>+</sup>)/C</strong>！在 t = 0<sup>+</sup> 电路里用 KVL/KCL 算出 v<sub>L</sub>(0<sup>+</sup>) 或 i<sub>C</sub>(0<sup>+</sup>) 即可！",
+    "explain": "这是第 5 章大题最容易卡住的地方！串联无源 RLC 中 v<sub>R</sub> + v<sub>L</sub> + v<sub>C</sub> = 0 ⇒ v<sub>L</sub>(0) = −RI<sub>0</sub> − V<sub>0</sub>（例 5-4）；并联无源 RLC 中三元件同压 ⇒ v<sub>L</sub>(0) = V<sub>0</sub>（例 5-3）。",
+    "chapter": "第5章 一二阶"
+  },
+  {
+    "id": "ckt-q27",
+    "no": "27",
+    "module": "第5章 一二阶",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "Ch.5 例 5-5",
+    "q": "【情景·RC-π 二阶电路的特征根】无源 RC-π 电路（电容 C<sub>1</sub>、C<sub>2</sub> 中间跨接电阻 R）消元得到 v<sub>C2</sub>″ + [1/R·(1/C<sub>1</sub> + 1/C<sub>2</sub>)]v<sub>C2</sub>′ = 0，特征根为 s<sub>1</sub> = 0 与 s<sub>2</sub> = −(1/R)(1/C<sub>1</sub> + 1/C<sub>2</sub>)。关于通解形式与物理意义，正确的是（　）。",
+    "options": [
+      "因为缺少常数项，所以 v<sub>C2</sub>(t) = <strong>A + B e<sup>s₂t</sup></strong>（A 代表 t → ∞ 时两电容电荷重新分配后的稳态平衡电压！）",
+      "因为 s<sub>1</sub> = 0，所以通解退化为只有一项 B e<sup>s₂t</sup>，最终电压必为 0",
+      "这是一个一阶电路，只需要 1 个初始条件",
+      "两个电容可以直接串联化简成单个电容"
+    ],
+    "answer": 0,
+    "rule": "RC-π 特征方程无常数项 ⇒ 必有一根 <strong>s<sub>1</sub> = 0</strong> ⇒ 通解 <strong>A + B e<sup>s₂t</sup></strong>，两电容最终达到同一平衡电压 A ≠ 0！",
+    "explain": "例 5-5 中 C<sub>1</sub>, C<sub>2</sub> 之间隔着电阻 R，不能直接串并联；最终电流停止后两电容电荷守恒、电压趋于相等的常数 A（如例 5-5 的 26/3 V）。",
+    "chapter": "第5章 一二阶"
+  },
+  {
+    "id": "ckt-q28",
+    "no": "28",
+    "module": "第5章 一二阶",
+    "tag": "关键下一步",
+    "core": false,
+    "source": "Ch.5 例 5-6",
+    "q": "【情景·RL-T 电路求完 i<sub>2</sub>(t) 后求 i<sub>1</sub>(t)】解无源 RL-T 电路（例 5-6）时，已由两个网孔方程消元求出电感 L<sub>2</sub> 的电流 i<sub>2</sub>(t) = (−8/3)e<sup>−t</sup> − (13/3)e<sup>−4t</sup>。<strong>下一步</strong>求电感 L<sub>1</sub> 的电流 i<sub>1</sub>(t) 最稳的方法是（　）。",
+    "options": [
+      "重新消去 i<sub>2</sub> 对 i<sub>1</sub> 列二阶方程，并设新的常数 C<sub>3</sub>, C<sub>4</sub>",
+      "直接令 i<sub>1</sub>(t) = −i<sub>2</sub>(t)",
+      "直接把已求出的 i<sub>2</sub>(t) 及其导数 di<sub>2</sub>/dt 代回原网孔关系式（如 i<sub>1</sub> = −3i<sub>2</sub> − di<sub>2</sub>/dt）直接算出 i<sub>1</sub>(t)",
+      "把 i<sub>2</sub>(t) 积分一次即可"
+    ],
+    "answer": 2,
+    "rule": "双储能元件耦合电路（RC-π / RL-T）：解出一个变量后，<strong>直接代回原 KCL/KVL 关系式反算另一个</strong>，绝不重解二阶方程！",
+    "explain": "这和工程数学微分方程组消元法完全一致：代回原关系式既省一半时间，又保证两个分量的常数完全自洽。",
+    "chapter": "第5章 一二阶"
+  },
+  {
+    "id": "ckt-q29",
+    "no": "29",
+    "module": "第6章 交流",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "Ch.6 式 6.5 & 6.28",
+    "q": "【情景·正弦波转相量的基准统一】教材规定以 <strong>cos(ωt + φ)</strong> 作为相量基准（对应 A∠φ）。若题目给出的电压源是 v(t) = 10 sin(50t + 30°)，转化为相量 <strong>V</strong> 应写为（　）。",
+    "options": [
+      "10∠30°（直接抄角度）",
+      "10∠120°（加 90°）",
+      "先用 sin α = cos(α − 90°) 化为 10 cos(50t − 60°)，再写相量 <strong>10∠−60°</strong>",
+      "10∠−30°"
+    ],
+    "answer": 2,
+    "rule": "相量法起手第一查：<strong>统一成 cos</strong>！sin 变 cos 要<strong>减 90°</strong>（cos 领先 sin 90°）！",
+    "explain": "如果电路里既有 sin 又有 cos，或者直接把 sin 的角度当 cos 写进相量，最终算出的相位差会错整整 90°！",
+    "chapter": "第6章 交流"
+  },
+  {
+    "id": "ckt-q30",
+    "no": "30",
+    "module": "第6章 交流",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "Ch.6 例 6-2",
+    "q": "【情景·分段周期波形求 RMS 有效值】已知周期为 T = 6 的波形：0 &lt; t &lt; 3 时 v(t) = 3t（峰值 9 V），3 &lt; t &lt; 6 时 v(t) = −9 V。求有效值 V<sub>rms</sub> 的<strong>正确做法</strong>是（　）。",
+    "options": [
+      "按定义分段平方积分：V<sub>rms</sub> = √{ (1/6)[ ∫<sub>0</sub><sup>3</sup> (3t)² dt + ∫<sub>3</sub><sup>6</sup> (−9)² dt ] } = √[(81+243)/6] ≈ 7.35 V",
+      "直接用峰值除以 √2：V<sub>rms</sub> = 9/√2 ≈ 6.36 V",
+      "先求平均值 (4.5 − 9)/2 再取绝对值",
+      "因为 3 &lt; t &lt; 6 为负值，平方前取负号抵消前一段"
+    ],
+    "answer": 0,
+    "rule": "V<sub>peak</sub>/√2 <strong>只适用于纯正弦波</strong>！任意分段周期波必须老老实实套定义：<strong>先平方 → 一个周期积分求平均 → 最后开根号</strong>！",
+    "explain": "注意负半周 (−9)² = +81 是正的（因为发热功率与电流方向无关），绝不会和正半周相消！",
+    "chapter": "第6章 交流"
+  },
+  {
+    "id": "ckt-q31",
+    "no": "31",
+    "module": "第6章 交流",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "Ch.6 式 6.46–6.47 & 6.56",
+    "q": "【情景·阻抗 Z 与导纳 Y 符号辨析】在角频率 ω 下，关于电感 L 和电容 C 的阻抗 Z(jω) 与导纳 Y(jω)，<strong>完全正确</strong>的一组是（　）。",
+    "options": [
+      "导纳 Y = 1/(R + jX) 的实部 G 直接等于 1/R，虚部 B 直接等于 1/X",
+      "Z<sub>L</sub> = −jωL，Z<sub>C</sub> = +j/(ωC)",
+      "Z<sub>C</sub> = 1/(jωC) = +j/(ωC)",
+      "Z<sub>L</sub> = jωL（∠+90°），Z<sub>C</sub> = 1/(jωC) = <strong>−j/(ωC)</strong>（∠−90°）；导纳 Y<sub>L</sub> = 1/(jωL) = −j/(ωL)，Y<sub>C</sub> = <strong>jωC</strong>"
+    ],
+    "answer": 3,
+    "rule": "记住 <strong>1/j = −j</strong>！阻抗里<strong>电感 +j、电容 −j</strong>；导纳里反过来（<strong>电容 +jωC、电感 −j/(ωL)</strong>）；且复导纳 G ≠ 1/R，必须分母有理化！",
+    "explain": "高频计算坑：Y = 1/(R + jX) = (R − jX)/(R² + X²)，所以 G = R/(R²+X²)、B = −X/(R²+X²)，绝不能直接把 R 和 X 分别取倒数！",
+    "chapter": "第6章 交流"
+  },
+  {
+    "id": "ckt-q32",
+    "no": "32",
+    "module": "第6章 交流",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.6 例 6-6 vs 例 6-7",
+    "q": "【情景·多条并联支路求交流等效阻抗】电路由三条支路并联组成：① 4 Ω 串 5 mF；② 3 Ω 串 10 mH；③ 单独 2 mF（ω = 100 rad/s）。求总等效阻抗 Z<sub>eq</sub>，<strong>最快且最不易算错的策略</strong>是（　）。",
+    "options": [
+      "两两反复套 Z<sub>1</sub>Z<sub>2</sub>/(Z<sub>1</sub>+Z<sub>2</sub>) 做复数乘法和有理化",
+      "先写出各支路导纳 Y<sub>1</sub>, Y<sub>2</sub>, Y<sub>3</sub> 并有理化，<strong>直接相加得 Y<sub>eq</sub> = Y<sub>1</sub> + Y<sub>2</sub> + Y<sub>3</sub></strong>，最后取一次倒数 Z<sub>eq</sub> = 1/Y<sub>eq</sub>",
+      "把三条支路的阻抗直接相加再除以 3",
+      "把电阻单独并联、电抗单独并联再相加"
+    ],
+    "answer": 1,
+    "rule": "并联支路 ≥ 3 条的交流网络：<strong>换导纳 Y 直接相加，最后取一次倒数回 Z</strong>，比连环并联阻抗少一半复数乘法！",
+    "explain": "教材特意把同一电路分别用阻抗（例 6-6）和导纳（例 6-7）演示对比：用导纳只需把 1/(3+j) 和 1/(4−j2) 有理化后与 j0.2 直接相加，清爽得多！",
+    "chapter": "第6章 交流"
+  },
+  {
+    "id": "ckt-q33",
+    "no": "33",
+    "module": "第6章 交流",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.6 例 6-8 / 例 6-9",
+    "q": "【情景·相量法完整求解交流电路】已知 v<sub>s</sub>(t) = 10 cos(100t) V，已用相量法（节点电压法）解出输出电压相量 <strong>V</strong><sub>o</sub>(jω) = 5(1 + j) = 7.07∠45° V。<strong>最后一步</strong>写出时域答案 v<sub>o</sub>(t) 时，正确结果是（　）。",
+    "options": [
+      "v<sub>o</sub>(t) = 7.07∠45° V（直接把相量当成时域函数）",
+      "v<sub>o</sub>(t) = 7.07 cos(100t + 45°) V（补回 ωt = 100t，且保持 cos 基准）",
+      "v<sub>o</sub>(t) = 7.07 sin(100t + 45°) V",
+      "v<sub>o</sub>(t) = 5 cos(100t) + 5 sin(100t) V（漏了虚部负号）"
+    ],
+    "answer": 1,
+    "rule": "相量法四步收尾：<strong>极坐标 A∠φ → 时域 A cos(ωt + φ)</strong>，千万别忘补回角频率 ωt！",
+    "explain": "如果题目要求的是时域表达式 v<sub>o</sub>(t) 或 i(t)，只写到复数相量 5(1+j) 会被扣步骤分；转为极坐标 A∠φ 后直接套 Re[A e<sup>jφ</sup> e<sup>jωt</sup>] = A cos(ωt + φ)。",
+    "chapter": "第6章 交流"
+  },
+  {
+    "id": "ckt-q34",
+    "no": "34",
+    "module": "第6章 交流",
+    "tag": "公式辨析",
+    "core": false,
+    "source": "Ch.6 傅里叶级数 例 6-3",
+    "q": "【情景·三角傅里叶级数系数公式】将周期为 T（ω<sub>0</sub> = 2π/T）的非正弦周期信号展开为 f(t) = a<sub>0</sub> + Σ(a<sub>n</sub> cos nω<sub>0</sub>t + b<sub>n</sub> sin nω<sub>0</sub>t)，关于三个系数公式前的因子，正确的是（　）。",
+    "options": [
+      "所有频率分量可以用同一个阻抗 Z(jω<sub>0</sub>) 统一计算",
+      "a<sub>0</sub>, a<sub>n</sub>, b<sub>n</sub> 前面全都是 2/T",
+      "a<sub>0</sub> 前面是 2/T，a<sub>n</sub>, b<sub>n</sub> 前面是 1/T",
+      "a<sub>0</sub> 前面是 <strong>1/T</strong>（直流平均值），而 a<sub>n</sub>, b<sub>n</sub> 前面都是 <strong>2/T</strong>"
+    ],
+    "answer": 3,
+    "rule": "直流项 a<sub>0</sub> 是<strong>1/T</strong>（1 个周期的平均），交流项 a<sub>n</sub>, b<sub>n</sub> 都是<strong>2/T</strong>；不同次谐波对应不同频率 nω<sub>0</sub>，阻抗各不相同！",
+    "explain": "如例 6-3 锯齿波 f(t) = 20 − 10t（0 &lt; t &lt; 2），a<sub>0</sub> = (1/2)∫<sub>0</sub><sup>2</sup>(20−10t)dt = 10；算 a<sub>n</sub>, b<sub>n</sub> 时乘 2/T = 1 再用分部积分。",
+    "chapter": "第6章 交流"
+  },
+  {
+    "id": "ckt-q35",
+    "no": "35",
+    "module": "第7章 功率与三相",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "Ch.7 例 7-2 / 例 7-8 / 式 7.45–7.46",
+    "q": "【情景·复功率与平均功率的 1/2 及共轭陷阱】题目给定的是<strong>峰值（幅值）相量</strong> <strong>V</strong> = V<sub>m</sub>∠θ<sub>v</sub> 与 <strong>I</strong> = I<sub>m</sub>∠θ<sub>i</sub>（而非 V<sub>rms</sub>）。计算复功率 <strong>S</strong> 和平均功率 P<sub>avg</sub> 时，<strong>唯一正确</strong>的公式是（　）。",
+    "options": [
+      "<strong>S</strong> = <strong>(1/2) V I<sup>*</sup></strong> = (1/2)V<sub>m</sub>I<sub>m</sub>∠(θ<sub>v</sub> − θ<sub>i</sub>)，P<sub>avg</sub> = (1/2)V<sub>m</sub>I<sub>m</sub> cos(θ<sub>v</sub> − θ<sub>i</sub>)（只有当相量已标明 rms 时才不乘 1/2！）",
+      "<strong>S</strong> = (1/2)<strong>V</strong><strong>I</strong>（乘了 1/2 但忘了给 <strong>I</strong> 取共轭！）",
+      "<strong>S</strong> = <strong>V</strong><strong>I</strong>（不乘 1/2，也不取共轭）",
+      "P<sub>avg</sub> = (1/2)V<sub>m</sub>I<sub>m</sub> sin(θ<sub>v</sub> − θ<sub>i</sub>)"
+    ],
+    "answer": 0,
+    "rule": "算交流功率必查两件事：① <strong>给的是峰值（×1/2）还是有效值 rms（不 ×1/2）</strong>？② <strong>I 必须取共轭 I<sup>*</sup></strong>（角度是 θ<sub>v</sub> − θ<sub>i</sub>）！",
+    "explain": "这是第 7 章头号丢分陷阱！不取共轭会把角度算成 θ<sub>v</sub> + θ<sub>i</sub>；分不清峰值还是有效值会正好差 2 倍！",
+    "chapter": "第7章 功率与三相"
+  },
+  {
+    "id": "ckt-q36",
+    "no": "36",
+    "module": "第7章 功率与三相",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "Ch.7 例 7-5",
+    "q": "【情景·直流与多频正弦混合求有效值】已知电路中混合电流 i(t) = 3 + 8 sin(2t) + 4 cos(t + 20°) A，求其总有效值 I<sub>rms</sub> 的<strong>正确列式</strong>是（　）。",
+    "options": [
+      "I<sub>rms</sub> = 3 + 8/√2 + 4/√2（直接把各有效值线性相加）",
+      "I<sub>rms</sub> = √[ (3² + 8² + 4²)/2 ]（把直流分量 3 也除以 √2 了！）",
+      "I<sub>rms</sub> = √[ 3² + 8²/2 + 4²/2 ] = √(9 + 32 + 8) = 7 A（直流项不除以 2，不同频率正弦项幅值平方各除以 2 再求和开根）",
+      "I<sub>rms</sub> = √(3² + 8² + 4²)（正弦项忘了除以 √2）"
+    ],
+    "answer": 2,
+    "rule": "多频正交信号总 RMS：<strong>I<sub>rms</sub> = √(I<sub>DC</sub>² + I<sub>1m</sub>²/2 + I<sub>2m</sub>²/2 + …)</strong>——直流不除 √2，交流全除 √2，平方和开根！",
+    "explain": "教材例 7-5 原题思路！不同频率正弦波（以及直流）在一个公周期内交叉项积分为 0，故能量（有效值平方）直接叠加。",
+    "chapter": "第7章 功率与三相"
+  },
+  {
+    "id": "ckt-q37",
+    "no": "37",
+    "module": "第7章 功率与三相",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "Ch.7 例 7-4 & 式 7.28–7.30",
+    "q": "【情景·交流最大平均功率传输（共轭匹配）】已算出负载左侧的戴维南等效：<strong>Z</strong><sub>Th</sub> = 4 − j4 Ω，峰值相量 <strong>V</strong><sub>Th</sub> = 8 − j16 V（|<strong>V</strong><sub>Th</sub>| = √320 V）。要使负载 <strong>Z</strong><sub>L</sub> 吸收最大平均功率，<strong>Z</strong><sub>L</sub> 与 P<sub>avg,max</sub> 应为（　）。",
+    "options": [
+      "<strong>Z</strong><sub>L</sub> = <strong>Z</strong><sub>Th</sub> = 4 − j4 Ω，P<sub>avg,max</sub> = |<strong>V</strong><sub>Th</sub>|² / (4R<sub>Th</sub>)",
+      "<strong>Z</strong><sub>L</sub> = 4 + j4 Ω，P<sub>avg,max</sub> = |<strong>V</strong><sub>Th</sub>|² / (4|<strong>Z</strong><sub>Th</sub>|)",
+      "<strong>Z</strong><sub>L</sub> = <strong>Z</strong><sub>Th</sub><sup>*</sup> = <strong>4 + j4 Ω</strong>（共轭匹配！），且峰值相量下 P<sub>avg,max</sub> = <strong>|V<sub>Th</sub>|² / (8R<sub>Th</sub>)</strong> = 320/(8×4) = 10 W",
+      "<strong>Z</strong><sub>L</sub> = −4 + j4 Ω"
+    ],
+    "answer": 2,
+    "rule": "交流最大功率传输 = <strong>共轭匹配 Z<sub>L</sub> = Z<sub>Th</sub><sup>*</sup></strong>（电抗反号抵消）；峰值相量分母是 <strong>8R<sub>Th</sub></strong>，有效值相量分母是 <strong>4R<sub>Th</sub></strong>！",
+    "explain": "因为 X<sub>L</sub> = −X<sub>Th</sub> 把回路总电抗抵消为 0，所以分母只有实部 R<sub>Th</sub>（不是 |Z<sub>Th</sub>|）；又因为峰值转有效值多出一个 1/2，所以 4R<sub>Th</sub> 变成 8R<sub>Th</sub>！",
+    "chapter": "第7章 功率与三相"
+  },
+  {
+    "id": "ckt-q38",
+    "no": "38",
+    "module": "第7章 功率与三相",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.7 例 7-10 & 式 7.65–7.67",
+    "q": "【情景·功率因数校正（并联电容）】感性负载在有效值电压 V<sub>rms</sub> = 20 V（60 Hz）下吸收有功 P<sub>1</sub> = 24 W、无功 Q<sub>1</sub> = +32 VAR（滞后功率因数 0.6）。现需并联电容 C 将功率因数提高到 1（θ<sub>2</sub> = 0），<strong>关键一步</strong>是（　）。",
+    "options": [
+      "电容只提供负无功不改变 P<sub>1</sub>，需补偿 Q<sub>C</sub> = Q<sub>1</sub> − Q<sub>2</sub> = P<sub>1</sub>(tan θ<sub>1</sub> − tan θ<sub>2</sub>) = 32 VAR，再用 <strong>C = Q<sub>C</sub> / (ω V<sub>rms</sub>²)</strong> 算出 C ≈ 212.2 μF",
+      "并联电容会改变有功功率 P<sub>1</sub>，需重算 P<sub>2</sub>",
+      "把电容串联在负载支路中，用 C = Q<sub>C</sub> / (ω I<sub>rms</sub>²)",
+      "直接取 ωC = 1/R"
+    ],
+    "answer": 0,
+    "rule": "功率因数校正三步：<strong>① P 不变 → ② Q<sub>C</sub> = P(tan θ<sub>1</sub> − tan θ<sub>2</sub>) → ③ C = Q<sub>C</sub> / (ω V<sub>rms</sub>²)</strong>（注意 ω = 2πf，且用有效值 V<sub>rms</sub>）！",
+    "explain": "感性负载（Q > 0，滞后 lagging）通过在负载两端<strong>并联</strong>电容提供 −Q<sub>C</sub> 来抵消正无功，从而在不影响负载端电压和有功功率的前提下减小线路电流！",
+    "chapter": "第7章 功率与三相"
+  },
+  {
+    "id": "ckt-q39",
+    "no": "39",
+    "module": "第7章 功率与三相",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "Ch.7 例 7-12 & 式 7.72–7.82",
+    "q": "【情景·平衡三相 Y-Y 系统线电压与中线电流】正相序（abc）平衡三相 Y-Y 系统中，已知 A 相电压 <strong>V</strong><sub>an</sub> = 200∠0° V。关于线电压 <strong>V</strong><sub>ab</sub> 和中线电流 <strong>I</strong><sub>n</sub>，<strong>完全正确</strong>的是（　）。",
+    "options": [
+      "<strong>V</strong><sub>ab</sub> = <strong>V</strong><sub>an</sub> + <strong>V</strong><sub>bn</sub>",
+      "<strong>V</strong><sub>ab</sub> = √3 · 200∠−30° V，中线电流 <strong>I</strong><sub>n</sub> = 3<strong>I</strong><sub>a</sub>",
+      "<strong>V</strong><sub>ab</sub> = (200/√3)∠30° V",
+      "<strong>V</strong><sub>ab</sub> = √3 · 200∠<strong>+30°</strong> ≈ 346∠30° V（线电压超前相电压 30°、幅值 √3 倍），且平衡时 <strong>I</strong><sub>n</sub> = <strong>0</strong>"
+    ],
+    "answer": 3,
+    "rule": "正相序 Y 接：<strong>V<sub>ab</sub> = V<sub>an</sub> − V<sub>bn</sub> = √3 V<sub>an</sub>∠+30°</strong>（幅值 ×√3、角度 +30°）；平衡三相中线电流 <strong>I<sub>n</sub> = 0</strong>！",
+    "explain": "注意 <strong>V</strong><sub>ab</sub> 是 <strong>V</strong><sub>an</sub> <strong>减去</strong> <strong>V</strong><sub>bn</sub>（不是相加）；b、c 其余两相只要把角度顺次减 120° 即可（−90°、+150°）。",
+    "chapter": "第7章 功率与三相"
+  },
+  {
+    "id": "ckt-q40",
+    "no": "40",
+    "module": "第7章 功率与三相",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "Ch.7 例 7-13 / 例 7-14",
+    "q": "【情景·平衡三相 Y-Δ 系统带线路阻抗】平衡三相 Y 接电源（<strong>V</strong><sub>an</sub> = 150∠0° V<sub>rms</sub>）经每相线路阻抗 (2 + j2) Ω 接到 Δ 接平衡负载 <strong>Z</strong><sub>Δ</sub> = 12 + j18 Ω，求线电流 <strong>I</strong><sub>a</sub> 与总功率。<strong>最省力的第一步</strong>是（　）。",
+    "options": [
+      "直接对整个三相电路列 6 个网孔方程联立求解",
+      "把 Δ 负载先等效转换为 Y 负载 <strong>Z<sub>Y</sub> = Z<sub>Δ</sub> / 3 = 4 + j6 Ω</strong>，画出<strong>单相等效电路</strong>一步算 <strong>I</strong><sub>a</sub> = 150∠0° / [(2+j2)+(4+j6)] = 15∠−53.13° A，再算总复功率 <strong>S</strong> = 3|<strong>I</strong><sub>a</sub>|²<strong>Z</strong><sub>Y</sub>",
+      "把 Δ 负载乘以 3 换成 <strong>Z</strong><sub>Y</sub> = 3<strong>Z</strong><sub>Δ</sub> = 36 + j54 Ω",
+      "忽略线路阻抗，直接用 150∠0° 除以 <strong>Z</strong><sub>Δ</sub>"
+    ],
+    "answer": 1,
+    "rule": "平衡三相遇到 Y-Δ 别硬算：<strong>第一步 Δ → Y（除以 3！）→ 画 A 相单相等效电路 → 总功率 = 3 × 单相功率</strong>！",
+    "explain": "教材例 7-13 和例 7-14 的核心大招！平衡 Δ 转 Y 一定是 <strong>Z<sub>Y</sub> = Z<sub>Δ</sub> / 3</strong>（反过来 Y 转 Δ 才是乘 3），转完后直接变成最简单的单相串联电路！",
+    "chapter": "第7章 功率与三相"
+  }
+];
 const STORE_KEY = "qa_revealed_v4";
 const MASTERY_KEY = "qa_mastery_v2";
 const MCQ_KEY = "qa_mcq_v2";
@@ -3777,22 +4586,11 @@ const PREF_KEY = "qa_prefs_v1";
 const CHAPTER_ORDER = {
   ode: ["第1章", "第2章", "第3章"],
   ode_mcq: ["第1章", "第2章"],
+  ckt_mcq: ["第1章 基础", "第2章 分析法", "第3章 C与L", "第4章 数学", "第5章 一二阶", "第6章 交流", "第7章 功率与三相"],
   em_mcq: ["静电场核心", "矢量分析", "恒定磁场与电流", "时变场基础"],
   ckt: ["第1·2章", "第2章", "第3章", "第4章", "第5章", "第6章", "第7章"],
   em: ["第1章 矢量分析", "第2章 静电场与边界", "第3章 恒定场"]
 };
-const MCQ_FILTERS = [
-  { key: "all", label: "全部" },
-  { key: "wrong", label: "❌ 做错的" },
-  { key: "unanswered", label: "未作答" },
-  { key: "correct", label: "✅ 做对的" },
-  { key: "dim:公式辨析", label: "公式辨析" },
-  { key: "dim:下一步骤", label: "下一步骤" },
-  { key: "dim:起手识别", label: "起手识别" },
-  { key: "dim:特解设法", label: "特解设法" },
-  { key: "dim:通解结构", label: "通解结构" },
-  { key: "dim:易错排雷", label: "易错排雷" }
-];
 function mcqFilters(){
   const bank = mcqBank() || [];
   const list = [
@@ -3829,7 +4627,7 @@ let mastery = loadJSON(MASTERY_KEY, {});
 let mcqAns = loadJSON(MCQ_KEY, {});
 let prefs = loadJSON(PREF_KEY, { lib: "ode", view: "list" });
 
-let activeLib = ["ode", "ode_mcq", "ckt", "em"].includes(prefs.lib) ? prefs.lib : "ode";
+let activeLib = ["ode", "ode_mcq", "ckt", "ckt_mcq", "em", "em_mcq"].includes(prefs.lib) ? prefs.lib : "ode";
 let viewMode = prefs.view === "single" ? "single" : "list";
 let activeChapter = "全部";
 let activeMastery = "all";
@@ -3840,7 +4638,8 @@ let resetConfirmTimer = null;
 function savePrefs(){
   saveJSON(PREF_KEY, { lib: activeLib, view: viewMode });
 }
-function mcqBank(){ return activeLib === "ode_mcq" ? ODE_MCQS : (activeLib === "em_mcq" ? EM_MCQS : null); }
+const MCQ_BANKS = { ode_mcq: ODE_MCQS, ckt_mcq: CKT_MCQS, em_mcq: EM_MCQS };
+function mcqBank(){ return MCQ_BANKS[activeLib] || null; }
 function isMcqMode(){ return mcqBank() !== null; }
 function libQuestions(){
   if(isMcqMode()) return mcqBank();
@@ -3883,7 +4682,7 @@ function filteredQuestions(){
 }
 function chaptersFor(lib){
   const seen = [];
-  const srcList = (lib === "ode_mcq" || lib === "em_mcq") ? (lib === "ode_mcq" ? ODE_MCQS : EM_MCQS) : QUESTIONS.filter(q => q.lib === lib);
+  const srcList = MCQ_BANKS[lib] || QUESTIONS.filter(q => q.lib === lib);
   srcList.forEach(q => {
     if(!seen.includes(q.chapter)) seen.push(q.chapter);
   });
@@ -3895,6 +4694,14 @@ function chaptersFor(lib){
   return ["全部"].concat(seen);
 }
 
+const MCQ_PLACEHOLDER = {
+  ode: "关键词快搜当前题库（如：伯努利、特征方程、待定系数、降阶…）",
+  ode_mcq: "关键词快搜当前题库（如：积分因子、通解结构、特解设法…）",
+  ckt: "关键词快搜当前题库（如：戴维南、叠加、拉普拉斯、二阶、三相…）",
+  ckt_mcq: "关键词快搜当前题库（如：戴维南、时间常数、相量、功率因数…）",
+  em: "关键词快搜当前题库（如：高斯、泊松、边界条件、安培…）",
+  em_mcq: "关键词快搜当前题库（如：换元、边界条件、分离变量、电位移…）"
+};
 function renderLibTabs(){
   document.querySelectorAll("#libTabs .lib-tab").forEach(btn => {
     btn.classList.toggle("is-active", btn.dataset.lib === activeLib);
@@ -3906,8 +4713,22 @@ function renderLibTabs(){
   document.getElementById("heroOdeMcq").hidden = activeLib !== "ode_mcq";
   document.getElementById("heroCkt").hidden = activeLib !== "ckt";
   document.getElementById("heroEm").hidden = activeLib !== "em";
+  document.getElementById("heroCktMcq").hidden = activeLib !== "ckt_mcq";
   document.getElementById("heroEmMcq").hidden = activeLib !== "em_mcq";
-  document.getElementById("listHeading").textContent = viewMode === "single" ? "单题专注模式" : "题目列表";
+  const mcq = isMcqMode();
+  document.getElementById("listHeading").textContent = viewMode === "single" ? "单题专注模式" : (mcq ? "选择题列表" : "题目列表");
+  document.getElementById("listMeta").textContent = mcq
+    ? "点选 A/B/C/D 即刻判分；点「查看解析」看口诀与解析"
+    : "先自己写解答，再点「查看解析」；看完可自评「不会 / 模糊 / 会了」";
+  document.getElementById("masteryHeading").textContent = mcq ? "按作答情况 / 考点筛选（错题二刷）" : "按掌握度筛选（错题二刷）";
+  document.getElementById("masteryMeta").textContent = mcq ? "可与章节筛选组合使用 · 即刻判分" : "可与章节筛选组合使用";
+  document.getElementById("qgridMeta").textContent = mcq
+    ? "点击跳转 · 绿=答对 红=答错 蓝=已看 灰=未答"
+    : "点击跳转 · 绿=会了 黄=模糊 红=不会 蓝=已看 灰=未看";
+  document.getElementById("searchInput").placeholder = MCQ_PLACEHOLDER[activeLib] || "关键词快搜当前题库";
+  document.getElementById("kbdHint").textContent = mcq
+    ? "提示：点击 A/B/C/D 即刻判分，答完自动显示口诀与解析；当前题库、视图模式、作答与查看记录自动保存在本机浏览器"
+    : "提示：解析默认隐藏，点击配图可放大；当前题库、视图模式、查看状态与自评结果自动保存在本机浏览器";
 }
 
 function renderChips(){
@@ -3972,7 +4793,7 @@ function mcqCard(q){
   const picked = mcqAns[q.id];
   const answered = typeof picked === "number";
   const isRight = answered && picked === q.answer;
-  const open = answered || !!revealed[q.id];
+  const open = !!revealed[q.id];
   const pill = answered
     ? (isRight ? '<span class="qa-state-pill s-mastered">✅ 答对</span>' : '<span class="qa-state-pill s-weak">❌ 答错</span>')
     : "";
@@ -3988,7 +4809,7 @@ function mcqCard(q){
   const ansBody =
     '<div class="mcq-rule"><strong>⚡ 一眼口诀：</strong>' + q.rule + '</div>' +
     '<div class="ans-box"><div class="ans-title">✅ 正确答案：' + OPT_LETTERS[q.answer] + '</div><p>' + q.explain + '</p></div>';
-  return '<article class="qa-item" data-id="' + q.id + '">' +
+  return '<article class="qa-item' + (open ? " show-result" : "") + '" data-id="' + q.id + '">' +
     '<div class="qa-tags">' +
       '<span class="qa-no">M' + q.no + '</span>' +
       '<span class="qa-ch">' + q.chapter + '</span>' +
@@ -4054,14 +4875,15 @@ function questionCard(q){
 function setCardOpen(card, open){
   const ans = card.querySelector(".qa-answer");
   const btn = card.querySelector(".answer-toggle");
-  const hint = card.querySelector(".qa-hint");
-  if(!ans || !btn || !hint) return;
+  if(!ans || !btn) return;
   ans.hidden = !open;
+  card.classList.toggle("show-result", open);
   btn.textContent = open ? "收起解析" : "查看解析";
   btn.classList.toggle("btn-ghost", open);
   btn.classList.toggle("btn-primary", !open);
   btn.setAttribute("aria-expanded", String(open));
-  hint.textContent = open ? "解析已展开 · 可自评掌握程度" : "解析已隐藏 · 先自己写一遍";
+  const hint = card.querySelector(".qa-hint");
+  if(hint) hint.textContent = open ? "解析已展开 · 可自评掌握程度" : "解析已隐藏 · 先自己写一遍";
 }
 
 function bindCardEvents(root){
@@ -4114,7 +4936,7 @@ function bindCardEvents(root){
           tmp.innerHTML = mcqCard(q);
           const fresh = tmp.firstElementChild;
           card.replaceWith(fresh);
-          bindCardEvents(fresh.parentElement || document.getElementById("qlist"));
+          bindCardEvents(fresh);
         }
       }
       renderMasteryChips();
