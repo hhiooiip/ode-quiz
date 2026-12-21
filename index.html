@@ -258,17 +258,17 @@
       </div>
       <div class="brand-text">
         <strong>工程数学 · 电路原理 · 工程电磁场 刷题网站</strong>
-        <span>ODE (24+45) · Circuit 32 · EM 13</span>
+        <span>ODE (24+51) · Circuit 32 · EM 13</span>
       </div>
     </div>
-    <div class="top-meta">ODE 24大题+45选择 · 电路 32 · 电磁场 13</div>
+    <div class="top-meta">ODE 24大题+51选择 · 电路 32 · 电磁场 13</div>
   </header>
 
   <section class="screen" id="screen-home">
     <div class="top-switch-row">
       <nav class="lib-tabs" id="libTabs" aria-label="题库切换">
         <button type="button" class="lib-tab is-active" data-lib="ode">工程数学 ODE <span class="tnum">24 大题</span></button>
-        <button type="button" class="lib-tab" data-lib="ode_mcq">ODE 选择速刷 <span class="tnum">45 题</span></button>
+        <button type="button" class="lib-tab" data-lib="ode_mcq">ODE 选择速刷 <span class="tnum">51 题</span></button>
         <button type="button" class="lib-tab" data-lib="ckt">电路原理 <span class="tnum">32 大题</span></button>
         <button type="button" class="lib-tab" data-lib="em">工程电磁场 <span class="tnum">13 大题</span></button>
       </nav>
@@ -295,10 +295,10 @@
     <div id="heroOdeMcq" class="lib-hero" hidden>
       <div class="hero">
         <p class="eyebrow">工程数学 ODE · 考前速刷选择题</p>
-        <h1>45 道核心选择题，<br>20 分钟打通 <em>公式与步骤反射</em></h1>
-        <p class="lead">专为考前冲刺设计，直击第 1–3 章最容易卡壳的 6 大决策点：<strong>公式辨析</strong>（专治长得像的孪生公式混用）、<strong>下一步骤</strong>（做到关键中途下一步该做什么）、<strong>起手识别</strong>、<strong>特解设法</strong>、<strong>通解结构</strong>与<strong>易错排雷</strong>。点选即刻判分并展示一眼口诀。</p>
+        <h1>51 道核心选择题，<br>20 分钟打通 <em>公式与步骤反射</em></h1>
+        <p class="lead">严格按考纲知识网络图范围命制（基本概念、变量可分离、一阶齐次/非齐次线性、齐次方程、伯努利方程、可降阶方程、解的结构、二阶常系数齐次/非齐次），已去除范围外题目。重点训练「下一步该做什么」：公式辨析、起手识别、下一步骤、特解设法、通解结构、易错排雷；点选即刻判分并展示一眼口诀。</p>
         <div class="stats">
-          <span class="stat"><b>45</b><span>道速刷选择</span></span>
+          <span class="stat"><b>51</b><span>道速刷选择</span></span>
           <span class="stat"><b>6</b><span>大提分维度</span></span>
           <span class="stat"><b>即时</b><span>判分 + 口诀</span></span>
           <span class="stat"><b>错题</b><span>一键专练</span></span>
@@ -2357,37 +2357,21 @@ const ODE_MCQS = [
     "id": "mcq-04",
     "no": "04",
     "chapter": "第1章",
-    "tag": "起手识别",
-    "q": "下列一阶微分方程中，属于<strong>齐次微分方程</strong>（可令 y = ux 化为可分离变量）的是（　）。",
+    "tag": "易错排雷",
+    "q": "分离变量求解 y′ = y cos x 时，先假设 y ≠ 0 积得 y = C e<sup>sin x</sup>（C ≠ 0）。关于 y ≡ 0，正确的结论是（　）。",
     "options": [
-      "y′ = (x² + xy) / (x² − y²)",
-      "y′ = (x² + y) / (x² − y²)",
-      "y′ = (x + y + 1) / (x − y)",
-      "y′ = x² + y²"
+      "y ≡ 0 不是原方程的解",
+      "y ≡ 0 是原方程的解，且允许 C = 0 即可包含在通解中",
+      "y ≡ 0 是奇解，无法包含在通解形式中",
+      "只有 x = 0 时 y = 0 才成立"
     ],
-    "answer": 0,
-    "rule": "齐次方程判据：右端可写成 f(y/x)，即分子分母各项关于 (x, y) 次数完全相同。",
-    "explain": "选项 A 分子分母每一项都是 2 次，上下同除以 x² 即得 y′ = [1 + (y/x)] / [1 − (y/x)²]；B 中 y 为 1 次、C 中常数 1 为 0 次、D 无法写成 y/x 的函数。"
+    "answer": 1,
+    "rule": "分离变量除以 g(y) 时，必须单独检查 g(y) = 0 是否为常数解并看能否并入通解。",
+    "explain": "把 y ≡ 0 代入原方程两边均为 0，故是解；在 y = C e<sup>sin x</sup> 中取 C = 0 恰好得到 y ≡ 0，因此声明 <strong>C 为任意实常数</strong>即可完整涵盖。"
   },
   {
     "id": "mcq-05",
     "no": "05",
-    "chapter": "第1章",
-    "tag": "起手识别",
-    "q": "若微分方程 (2xy + 3y²)dx + (x² + kxy)dy = 0 为<strong>恰当（全）微分方程</strong>，则常数 k 等于（　）。",
-    "options": [
-      "2",
-      "3",
-      "6",
-      "−6"
-    ],
-    "answer": 2,
-    "rule": "恰当方程充要条件：∂M/∂y = ∂N/∂x（M 对 y 求偏导，N 对 x 求偏导）。",
-    "explain": "M = 2xy + 3y² ⇒ ∂M/∂y = 2x + 6y；N = x² + kxy ⇒ ∂N/∂x = 2x + ky。令两者恒等得 <strong>k = 6</strong>。"
-  },
-  {
-    "id": "mcq-06",
-    "no": "06",
     "chapter": "第1章",
     "tag": "易错排雷",
     "q": "求一阶线性方程 x y′ + 2y = x³（x &gt; 0）的通解时，正确的积分因子 μ(x) 为（　）。",
@@ -2402,520 +2386,8 @@ const ODE_MCQS = [
     "explain": "先两边同除以 x 化为标准型 y′ + (2/x)y = x²，故 p(x) = 2/x，积分因子 μ(x) = e<sup>∫(2/x)dx</sup> = e<sup>2 ln x</sup> = <strong>x²</strong>。选 A 是忘记除以 x 的头号失分陷阱！"
   },
   {
-    "id": "mcq-07",
-    "no": "07",
-    "chapter": "第1章",
-    "tag": "起手识别",
-    "q": "遇到一阶方程 y′ = 1 / (e<sup>y</sup> − x) 时，最简洁的起手思路是（　）。",
-    "options": [
-      "直接按关于 y 的一阶线性方程求积分因子",
-      "取倒数写成 dx/dy + x = e<sup>y</sup>，视 x 为 y 的一阶线性方程",
-      "令 y = ux 按齐次方程求解",
-      "两边平方消去分母"
-    ],
-    "answer": 1,
-    "rule": "关于 y 非线性、但关于 x 是一次时，果断取倒数 dx/dy 互换自变量与因变量！",
-    "explain": "原方程关于 y 非线性（含 e<sup>y</sup>），但取倒数得 dx/dy = e<sup>y</sup> − x ⇒ <strong>dx/dy + x = e<sup>y</sup></strong>，立刻变成关于 x(y) 的标准一阶线性方程，积分因子 μ(y) = e<sup>y</sup>。"
-  },
-  {
-    "id": "mcq-08",
-    "no": "08",
-    "chapter": "第1章",
-    "tag": "起手识别",
-    "q": "求解伯努利（Bernoulli）方程 y′ + (1/x)y = x y⁴ 时，标准线性化换元应令（　）。",
-    "options": [
-      "u = y⁴",
-      "u = y<sup>−4</sup>",
-      "u = y³",
-      "u = y<sup>−3</sup>"
-    ],
-    "answer": 3,
-    "rule": "伯努利方程 y′ + p(x)y = q(x)yⁿ 的标准换元永远是 u = y^(1−n)。",
-    "explain": "本题 n = 4，故 1 − n = −3，应令 <strong>u = y<sup>−3</sup></strong>，此时 u′ = −3y<sup>−4</sup>y′，代入即可化为关于 u 的一阶线性方程（同时留意 y ≡ 0 也是特解）。"
-  },
-  {
-    "id": "mcq-09",
-    "no": "09",
-    "chapter": "第1章",
-    "tag": "起手识别",
-    "q": "求解方程 y′ = (2x − y + 1)² 时，令 u = 2x − y + 1，则 u′ 与 y′ 的正确代换关系为（　）。",
-    "options": [
-      "y′ = u′ − 2",
-      "y′ = u′ + 2",
-      "y′ = 2 − u′",
-      "y′ = 2u′ − 1"
-    ],
-    "answer": 2,
-    "rule": "令 u = ax + by + c 后两边对 x 求导：u′ = a + b·y′，看清 b 的正负号！",
-    "explain": "对 u = 2x − y + 1 求导得 u′ = 2 − y′，移项得 <strong>y′ = 2 − u′</strong>，代入原方程化为 2 − u′ = u²，即可分离变量。"
-  },
-  {
-    "id": "mcq-10",
-    "no": "10",
-    "chapter": "第1章",
-    "tag": "易错排雷",
-    "q": "分离变量求解 y′ = y cos x 时，先假设 y ≠ 0 积得 y = C e<sup>sin x</sup>（C ≠ 0）。关于 y ≡ 0，正确的结论是（　）。",
-    "options": [
-      "y ≡ 0 不是原方程的解",
-      "y ≡ 0 是原方程的解，且允许 C = 0 即可包含在通解中",
-      "y ≡ 0 是奇解，无法包含在通解形式中",
-      "只有 x = 0 时 y = 0 才成立"
-    ],
-    "answer": 1,
-    "rule": "分离变量除以 g(y) 时，必须单独检查 g(y) = 0 是否为常数解并看能否并入通解。",
-    "explain": "把 y ≡ 0 代入原方程两边均为 0，故是解；在 y = C e<sup>sin x</sup> 中取 C = 0 恰好得到 y ≡ 0，因此声明 <strong>C 为任意实常数</strong>即可完整涵盖。"
-  },
-  {
-    "id": "mcq-11",
-    "no": "11",
-    "chapter": "第1章",
-    "tag": "起手识别",
-    "q": "方程 (y + cos x)dx + (x − 2y)dy = 0 最快能一眼确定的解法是（　）。",
-    "options": [
-      "恰当微分方程法（M<sub>y</sub> = N<sub>x</sub> = 1）",
-      "齐次方程换元 y = ux",
-      "可分离变量法",
-      "伯努利方程换元"
-    ],
-    "answer": 0,
-    "rule": "见到 M dx + N dy = 0 形式，花 2 秒心算 M_y 与 N_x，相等就直接用恰当方程！",
-    "explain": "M = y + cos x ⇒ ∂M/∂y = 1；N = x − 2y ⇒ ∂N/∂x = 1，两者相等，直接凑全微分 d(xy + sin x − y²) = 0 秒出通解 xy + sin x − y² = C。"
-  },
-  {
-    "id": "mcq-12",
-    "no": "12",
-    "chapter": "第2章",
-    "tag": "起手识别",
-    "q": "已知 y₁(x) 是二阶齐次线性方程 y″ + p(x)y′ + q(x)y = 0 的一个非零解，用降阶法设 y₂ = u(x)y₁(x) 代入原方程化简后，必然出现的自检特征是（　）。",
-    "options": [
-      "u″ 的系数变为 0",
-      "方程变为关于 u 的代数方程",
-      "u′ 的系数恒为 0",
-      "u 的系数恒为 0，方程仅含 u″ 与 u′"
-    ],
-    "answer": 3,
-    "rule": "降阶法天然验算：代入后 u 的系数恰好是 y₁″ + py₁′ + qy₁ = 0，若没消掉必算错了！",
-    "explain": "因 y₁ 满足齐次方程，展开后 u 的系数正好是原方程左端对 y₁ 的作用结果，必恒为 0，从而令 w = u′ 降为一阶可分离变量方程。"
-  },
-  {
-    "id": "mcq-13",
-    "no": "13",
-    "chapter": "第2章",
-    "tag": "通解结构",
-    "q": "二阶常系数齐次方程 y″ − 6y′ + 13y = 0 的特征根为 λ = 3 ± 2i，其通解为（　）。",
-    "options": [
-      "y = e<sup>3x</sup>(C₁ cos 2x + C₂ sin 2x)",
-      "y = e<sup>2x</sup>(C₁ cos 3x + C₂ sin 3x)",
-      "y = e<sup>−3x</sup>(C₁ cos 2x + C₂ sin 2x)",
-      "y = C₁ e<sup>3x</sup> + C₂ sin 2x"
-    ],
-    "answer": 0,
-    "rule": "共轭复根 α ± iβ：实部 α 进指数 e^(αx)，虚部 β 进三角 cos(βx), sin(βx)。",
-    "explain": "α = 3、β = 2，故通解为 <strong>y = e<sup>3x</sup>(C₁ cos 2x + C₂ sin 2x)</strong>。切勿把实部虚部颠倒或把 3 写成 −3。"
-  },
-  {
-    "id": "mcq-14",
-    "no": "14",
-    "chapter": "第2章",
-    "tag": "易错排雷",
-    "q": "二阶欧拉–柯西（Euler–Cauchy）方程 x²y″ − 3xy′ + 4y = 0（x &gt; 0）的特征方程是（　）。",
-    "options": [
-      "m² − 3m + 4 = 0",
-      "m(m + 1) − 3m + 4 = 0",
-      "m(m − 1) − 3m + 4 = 0（即 m² − 4m + 4 = 0）",
-      "m² − 3m − 4 = 0"
-    ],
-    "answer": 2,
-    "rule": "欧拉–柯西方程设 y = xᵐ，x²y″ 对应的是 m(m − 1)，不是 m²！",
-    "explain": "将 y = x<sup>m</sup> 代入得 m(m−1) − 3m + 4 = 0 ⇒ <strong>m² − 4m + 4 = 0</strong>。直接写成 m² − 3m + 4 = 0 是全章最高频扣分点！"
-  },
-  {
-    "id": "mcq-15",
-    "no": "15",
-    "chapter": "第2章",
-    "tag": "通解结构",
-    "q": "承上题，欧拉–柯西方程 x²y″ − 3xy′ + 4y = 0（x &gt; 0）的特征根为二重实根 m₁ = m₂ = 2，其通解为（　）。",
-    "options": [
-      "y = (C₁ + C₂ x)x²",
-      "y = (C₁ + C₂ ln x)x²",
-      "y = (C₁ + C₂ x)e<sup>2x</sup>",
-      "y = C₁ x² + C₂ x<sup>−2</sup>"
-    ],
-    "answer": 1,
-    "rule": "欧拉–柯西方程口诀：把常系数通解里的 x 全部换成 ln x（重根乘 ln x，复根用 cos(β ln x)）！",
-    "explain": "重根 m = 2 在常系数方程中是 (C₁ + C₂ t)e<sup>2t</sup>，由 x = e<sup>t</sup>（t = ln x）直接换回得 <strong>y = (C₁ + C₂ ln x)x²</strong>。选 A 乘 x 是严重错误。"
-  },
-  {
-    "id": "mcq-16",
-    "no": "16",
-    "chapter": "第2章",
-    "tag": "特解设法",
-    "q": "用待定系数法求 y″ + 4y′ + 5y = 7 cos 2x 的特解 y<sub>p</sub> 时，正确的试探形式是（　）。",
-    "options": [
-      "y<sub>p</sub> = A cos 2x",
-      "y<sub>p</sub> = A cos 2x + B sin 2x",
-      "y<sub>p</sub> = A sin 2x",
-      "y<sub>p</sub> = x(A cos 2x + B sin 2x)"
-    ],
-    "answer": 1,
-    "rule": "右端只要出现 cos(ωx) 或 sin(ωx) 之一，特解必须同时设 A cos(ωx) + B sin(ωx)！",
-    "explain": "特征根为 −2 ± i，与 ±2i 不重合（无共振）；因方程含一阶导数项 4y′，cos 2x 求导会产生 sin 2x，故必须设 <strong>A cos 2x + B sin 2x</strong>。"
-  },
-  {
-    "id": "mcq-17",
-    "no": "17",
-    "chapter": "第2章",
-    "tag": "特解设法",
-    "q": "用待定系数法求 y″ − 5y′ + 6y = 4e<sup>2x</sup> 的特解 y<sub>p</sub>，其正确试探形式是（　）。",
-    "options": [
-      "y<sub>p</sub> = A e<sup>2x</sup>",
-      "y<sub>p</sub> = (Ax + B)e<sup>2x</sup>",
-      "y<sub>p</sub> = A x² e<sup>2x</sup>",
-      "y<sub>p</sub> = A x e<sup>2x</sup>"
-    ],
-    "answer": 3,
-    "rule": "先求特征根再设特解：指数系数 α 与特征根单重重合，特解整体乘 x。",
-    "explain": "特征方程 λ² − 5λ + 6 = (λ − 2)(λ − 3) = 0，λ = 2 是单重特征根，与 e<sup>2x</sup> 发生单重共振，故设 <strong>y<sub>p</sub> = A x e<sup>2x</sup></strong>（常数项 B e<sup>2x</sup> 已被齐次解吸收，无需多设）。"
-  },
-  {
-    "id": "mcq-18",
-    "no": "18",
-    "chapter": "第2章",
-    "tag": "特解设法",
-    "q": "用待定系数法求 y″ − 4y′ + 4y = (3x + 1)e<sup>2x</sup> 的特解 y<sub>p</sub>，其正确试探形式是（　）。",
-    "options": [
-      "y<sub>p</sub> = (Ax + B)e<sup>2x</sup>",
-      "y<sub>p</sub> = x(Ax + B)e<sup>2x</sup>",
-      "y<sub>p</sub> = x²(Ax + B)e<sup>2x</sup>",
-      "y<sub>p</sub> = A x² e<sup>2x</sup>"
-    ],
-    "answer": 2,
-    "rule": "k 重根共振乘 xᵏ；右端是 m 次多项式乘指数，括弧内必须保留完整 m 次多项式！",
-    "explain": "特征方程 (λ − 2)² = 0 有二重根 λ = 2，故共振因子为 <strong>x²</strong>；右端 3x + 1 是一次多项式，须设完整一次式 (Ax + B)，合起来即 <strong>x²(Ax + B)e<sup>2x</sup></strong>。"
-  },
-  {
-    "id": "mcq-19",
-    "no": "19",
-    "chapter": "第2章",
-    "tag": "特解设法",
-    "q": "用叠加原理与待定系数法求 y″ + 9y = 5 sin 3x + 2x 的特解 y<sub>p</sub>，其正确试探形式是（　）。",
-    "options": [
-      "A cos 3x + B sin 3x + Cx + D",
-      "x(A cos 3x + B sin 3x) + Cx + D",
-      "x(A cos 3x + B sin 3x) + Cx² + Dx",
-      "x²(A cos 3x + B sin 3x) + Cx + D"
-    ],
-    "answer": 1,
-    "rule": "叠加原理分项各自判共振：三角项与 ±3i 重合乘 x；多项式项对应 λ = 0 不是特征根，不乘 x。",
-    "explain": "特征根为 ±3i：sin 3x 对应 ±3i 单重共振，设 x(A cos 3x + B sin 3x)；2x 对应 α = 0（非特征根），设完整一次多项式 Cx + D。合并即得正确特解形式。"
-  },
-  {
-    "id": "mcq-20",
-    "no": "20",
-    "chapter": "第2章",
-    "tag": "易错排雷",
-    "q": "用参数变易法求标准型 y″ + p(x)y′ + q(x)y = r(x) 的特解 y<sub>p</sub> = v₁y₁ + v₂y₂ 时，v₁′ 与 v₂′ 的正确公式是（　）。",
-    "options": [
-      "v₁′ = −y₂r / W，v₂′ = y₁r / W",
-      "v₁′ = y₂r / W，v₂′ = −y₁r / W",
-      "v₁′ = −y₁r / W，v₂′ = y₂r / W",
-      "v₁′ = y₁r / W，v₂′ = −y₂r / W"
-    ],
-    "answer": 0,
-    "rule": "参数变易口诀：v₁′ 带负号配 y₂，v₂′ 带正号配 y₁（交叉配对、一负二正），且 y″ 系数必为 1！",
-    "explain": "由克拉默法则解 v₁′y₁ + v₂′y₂ = 0 与 v₁′y₁′ + v₂′y₂′ = r，立刻得 <strong>v₁′ = −y₂r/W，v₂′ = y₁r/W</strong>（W = y₁y₂′ − y₁′y₂）。"
-  },
-  {
-    "id": "mcq-21",
-    "no": "21",
-    "chapter": "第2章",
-    "tag": "易错排雷",
-    "q": "求解二阶非齐次初值问题 y″ + y = 2e<sup>x</sup>，y(0) = 1，y′(0) = 0 时，确定任意常数 C₁、C₂ 的正确步骤是（　）。",
-    "options": [
-      "先将 y(0)、y′(0) 代入齐次通解 y<sub>h</sub> 定 C₁、C₂，最后再加特解 y<sub>p</sub>",
-      "特解 y<sub>p</sub> 也带任意常数，直接用 y<sub>p</sub> 满足初值即可",
-      "只把 y(0) 代入 y<sub>h</sub>，把 y′(0) 代入 y<sub>p</sub>",
-      "先合成完整通解 y = y<sub>h</sub> + y<sub>p</sub>，再代入 y(0) 与 y′(0) 联立求 C₁、C₂"
-    ],
-    "answer": 3,
-    "rule": "非齐次初值铁律：先合通解 y = y_h + y_p，再代初值定常数！",
-    "explain": "特解 y<sub>p</sub> 在 x = 0 处的值与导数通常不为 0，若先用 y<sub>h</sub> 定常数再加 y<sub>p</sub>，总解 y(0) 就会偏离给定初值。必须先合成 <strong>y = y<sub>h</sub> + y<sub>p</sub></strong> 再代初值。"
-  },
-  {
-    "id": "mcq-22",
-    "no": "22",
-    "chapter": "第3章",
-    "tag": "易错排雷",
-    "q": "将三阶线性方程 y‴ − 4y′ + y = 0 用微分算子 D = d/dx 表示，正确的是（　）。",
-    "options": [
-      "(D³ − 4D + 1)y = 0",
-      "(D³ − 4D)y = 0",
-      "(D³ − 4D² + 1)y = 0",
-      "(D³ − 4 + 1)y = 0"
-    ],
-    "answer": 0,
-    "rule": "提取 y 写成算子多项式时，0 阶项 +ay 必须保留常数项 +a，不能凭空消失！",
-    "explain": "y‴ = D³y，−4y′ = −4Dy，+y = 1·y，合并得 <strong>(D³ − 4D + 1)y = 0</strong>。漏写 +1 是算子写法最常见低级失误。"
-  },
-  {
-    "id": "mcq-23",
-    "no": "23",
-    "chapter": "第3章",
-    "tag": "通解结构",
-    "q": "某 5 阶常系数齐次线性方程的特征根为 λ = 0, 0, −2, 1 ± 3i，其通解为（　）。",
-    "options": [
-      "C₁ + C₂ x + C₃ e<sup>−2x</sup> + e<sup>x</sup>(C₄ cos 3x + C₅ sin 3x)",
-      "C₁ e<sup>x</sup> + C₂ x e<sup>x</sup> + C₃ e<sup>−2x</sup> + C₄ cos 3x + C₅ sin 3x",
-      "C₁ + C₂ e<sup>−2x</sup> + e<sup>x</sup>(C₃ cos 3x + C₄ sin 3x)",
-      "C₁ + C₂ x + C₃ e<sup>2x</sup> + e<sup>3x</sup>(C₄ cos x + C₅ sin x)"
-    ],
-    "answer": 0,
-    "rule": "n 阶齐次方程必有 n 个独立常数；λ = 0 的二重根对应 (C₁ + C₂x)e⁰ = C₁ + C₂x。",
-    "explain": "二重根 0 → C₁ + C₂x；单实根 −2 → C₃e<sup>−2x</sup>；复根 1 ± 3i → e<sup>x</sup>(C₄ cos 3x + C₅ sin 3x)。共 5 个独立任意常数，对应选项 A。"
-  },
-  {
-    "id": "mcq-24",
-    "no": "24",
-    "chapter": "第3章",
-    "tag": "通解结构",
-    "q": "三阶欧拉–柯西方程 x³y‴ + 2x²y″ − xy′ + y = 0（x &gt; 0）的特征方程为（　）。",
-    "options": [
-      "m³ + 2m² − m + 1 = 0",
-      "m(m − 1)(m − 2) + 2m² − m + 1 = 0",
-      "m(m − 1)(m − 2) + 2m(m − 1) − m + 1 = 0",
-      "m(m + 1)(m + 2) + 2m(m + 1) − m + 1 = 0"
-    ],
-    "answer": 2,
-    "rule": "三阶欧拉–柯西现场展开：x³y‴ → m(m−1)(m−2)，x²y″ → m(m−1)，xy′ → m。",
-    "explain": "设 y = x<sup>m</sup>，逐项求导即得 <strong>m(m − 1)(m − 2) + 2m(m − 1) − m + 1 = 0</strong>（展开化简为 m³ − m² − m + 1 = (m − 1)²(m + 1) = 0），现场展开比死背系数公式稳得多。"
-  },
-  {
-    "id": "mcq-25",
-    "no": "25",
-    "chapter": "第3章",
-    "tag": "特解设法",
-    "q": "用待定系数法求三阶非齐次方程 (D − 1)³ y = 5e<sup>x</sup> 的特解 y<sub>p</sub> 时，正确形式为（　）。",
-    "options": [
-      "y<sub>p</sub> = A e<sup>x</sup>",
-      "y<sub>p</sub> = A x³ e<sup>x</sup>",
-      "y<sub>p</sub> = A x² e<sup>x</sup>",
-      "y<sub>p</sub> = A x e<sup>x</sup>"
-    ],
-    "answer": 1,
-    "rule": "三重根共振乘 x³！（k 重特征根与指数重合，直接乘 xᵏ）。",
-    "explain": "齐次通解已含 e<sup>x</sup>、xe<sup>x</sup>、x²e<sup>x</sup>，故 λ = 1 为三重根，特解必须乘 x³ 设为 <strong>y<sub>p</sub> = A x³ e<sup>x</sup></strong>（代入 (D − 1)³(Ax³e<sup>x</sup>) = 6Ae<sup>x</sup> = 5e<sup>x</sup> 可秒得 A = 5/6）。"
-  },
-  {
-    "id": "mcq-26",
-    "no": "26",
-    "chapter": "第3章",
-    "tag": "起手识别",
-    "q": "对于纯偶阶算子方程 (D⁴ + 2D² + 5)y = 13 cos(2x)，利用 D² → −ω² = −4 速算法，直接得到的特解 y<sub>p</sub> 为（　）。",
-    "options": [
-      "y<sub>p</sub> = −cos(2x)",
-      "y<sub>p</sub> = 13 cos(2x)",
-      "y<sub>p</sub> = (13/29) cos(2x)",
-      "y<sub>p</sub> = cos(2x)"
-    ],
-    "answer": 3,
-    "rule": "纯偶阶算子作用在 cos(ωx)/sin(ωx) 上：直接把 D² 换成 −ω²，只要分母不为 0 一秒出特解！",
-    "explain": "将 D² = −2² = −4、D⁴ = (−4)² = 16 代入算子：16 + 2(−4) + 5 = 13 ≠ 0，故 y<sub>p</sub> = [13 / 13] cos(2x) = <strong>cos(2x)</strong>！"
-  },
-  {
-    "id": "mcq-27",
-    "no": "27",
-    "chapter": "第3章",
-    "tag": "易错排雷",
-    "q": "用三阶参数变易法求 3y‴ − 3y′ = 6e<sup>2x</sup> 的特解时，构造行列式 W₁、W₂、W₃ 之前最关键的预处理是（　）。",
-    "options": [
-      "直接取右端 u(x) = 6e<sup>2x</sup> 代入 W<sub>k</sub>",
-      "两边先对 x 积分降阶",
-      "两边同除以 3 将 y‴ 系数化为 1，取 u(x) = 2e<sup>2x</sup>",
-      "令 y = e<sup>2x</sup> 直接求导"
-    ],
-    "answer": 2,
-    "rule": "凡是参数变易法（二阶或高阶），第一步永远是把最高阶导数系数化为 1！",
-    "explain": "参数变易法公式推导基于首一标准型 y<sup>(n)</sup> + … = u(x)。先除以 3 得 y‴ − y′ = 2e<sup>2x</sup>，故 <strong>u(x) = 2e<sup>2x</sup></strong>，不除 3 会使特解整整大 3 倍。"
-  },
-  {
-    "id": "mcq-28",
-    "no": "28",
-    "chapter": "第3章",
-    "tag": "易错排雷",
-    "q": "用复指数法求 y″ + 2y′ + 5y = 10 sin(2x) 的实特解时，先求 y<sub>c</sub>″ + 2y<sub>c</sub>′ + 5y<sub>c</sub> = 10e<sup>2ix</sup> 的复特解 y<sub>c</sub>，最后应取（　）。",
-    "options": [
-      "Re(y<sub>c</sub>)，保留虚数单位 i",
-      "Im(y<sub>c</sub>)，且结果中不再含虚数单位 i",
-      "Re(y<sub>c</sub>)，且结果中不再含虚数单位 i",
-      "i · Im(y<sub>c</sub>)"
-    ],
-    "answer": 1,
-    "rule": "欧拉公式 e^(iωx) = cos(ωx) + i sin(ωx)：右端是 cos 取实部 Re，是 sin 取虚部 Im（均不含 i）！",
-    "explain": "10 sin(2x) = Im(10e<sup>2ix</sup>)，故实特解 y<sub>p</sub> = <strong>Im(y<sub>c</sub>)</strong>。虚部是复数 a + bi 中的实数系数 b，切忌带出虚数单位 i。"
-  },
-  {
-    "id": "mcq-29",
-    "no": "29",
-    "chapter": "第3章",
-    "tag": "易错排雷",
-    "q": "用微分算子消元法求解一阶线性方程组 x′ = 2x − y，y′ = x + 4y 时，最终通解中独立任意常数的个数必须为（　）。",
-    "options": [
-      "1 个",
-      "4 个",
-      "3 个",
-      "2 个"
-    ],
-    "answer": 3,
-    "rule": "方程组独立任意常数个数 = 算子行列式阶数（总阶数），分别消元多出的常数必须代回原方程组消去！",
-    "explain": "算子矩阵行列式为 (D−2)(D−4) + 1 = D² − 6D + 9，是 <strong>2 阶</strong>系统，故独立任意常数只能有 <strong>2 个</strong>。若对 x、y 各自消元出现 4 个常数，必须代回原方程组定出关系。"
-  },
-  {
-    "id": "mcq-30",
-    "no": "30",
-    "chapter": "第3章",
-    "tag": "起手识别",
-    "q": "关于二阶齐次线性方程两个解 y₁(x)、y₂(x) 的朗斯基行列式 W(x) = y₁y₂′ − y₁′y₂，下列说法正确的是（　）。",
-    "options": [
-      "W(x) ≡ 0 说明 y₁、y₂ 线性无关",
-      "W(x) 与方程系数无关，恒等于常数 1",
-      "在区间上 W(x) ≠ 0 说明 y₁、y₂ 线性无关，C₁y₁ + C₂y₂ 构成通解",
-      "只有常系数方程才能计算朗斯基行列式"
-    ],
-    "answer": 2,
-    "rule": "朗斯基行列式 W ≠ 0 ⇔ 解组线性无关 ⇔ 构成基础解系（通解的基石）！",
-    "explain": "二阶齐次线性方程（无论常系数还是变系数）的两个解线性无关的充要条件是在区间上 <strong>W(x) ≠ 0</strong>；W(x) ≡ 0 则说明两者线性相关（成比例）。"
-  },
-  {
-    "id": "mcq-31",
-    "no": "31",
-    "chapter": "第1章",
-    "tag": "公式辨析",
-    "q": "【公式辨析】一阶线性方程标准型 y′ + p(x)y = q(x) 的积分因子为 μ(x) = e<sup>∫p(x)dx</sup>，下面哪个通解公式是<strong>唯一正确</strong>的？（　）",
-    "options": [
-      "y = (1/μ) · ∫μ(x)q(x) dx + C",
-      "y = (1/μ) · [ ∫μ(x)q(x) dx + C ]",
-      "y = μ(x) · [ ∫(q(x)/μ(x)) dx + C ]",
-      "y = (1/μ) · [ ∫q(x) dx + C ]"
-    ],
-    "answer": 1,
-    "rule": "常数 C 必须留在中括号里面一起除以 μ(x)，写成 C/μ(x) 才是齐次通解部分。",
-    "explain": "由 (μy)′ = μq 两边积分得 μy = ∫μq dx + C，再同除以 μ 必得 <strong>y = (1/μ)[∫μq dx + C]</strong>。把 +C 写在括号外会丢失齐次通解 C/μ(x)。"
-  },
-  {
-    "id": "mcq-32",
-    "no": "32",
-    "chapter": "第1章",
-    "tag": "公式辨析",
-    "q": "【公式辨析】一阶 ODE 有三个长得极像的代换：齐次方程、伯努利方程 y′ + p(x)y = q(x)y<sup>n</sup>、以及 y′ = f(ax + by + c)。下面哪组代换<strong>完全对应正确</strong>？（　）",
-    "options": [
-      "齐次：u = y/x；伯努利：u = y<sup>n−1</sup>；线性组合：u = ax + by + c",
-      "齐次：u = xy；伯努利：u = y<sup>1−n</sup>；线性组合：u = ax + by + c",
-      "齐次：u = y/x；伯努利：u = y<sup>1−n</sup>；线性组合：u = ax + by + c",
-      "齐次：u = y/x；伯努利：u = y<sup>n</sup>；线性组合：u = a/b"
-    ],
-    "answer": 2,
-    "rule": "齐次看比值 u = y/x；伯努利记住“1 减 n”（u = y<sup>1−n</sup>）；线性组合整体打包 u = ax + by + c。",
-    "explain": "伯努利方程两边同除以 y<sup>n</sup> 后出现 y<sup>1−n</sup>，因此必须令 <strong>u = y<sup>1−n</sup></strong>（不是 y<sup>n−1</sup> 也不是 y<sup>n</sup>）；齐次方程是 y/x 的函数，令 u = y/x。"
-  },
-  {
-    "id": "mcq-33",
-    "no": "33",
-    "chapter": "第2章",
-    "tag": "公式辨析",
-    "q": "【公式辨析】常系数方程与欧拉–柯西方程分别算出共轭复根 α ± iβ（β ≠ 0），下面哪组通解对照<strong>完全正确</strong>？（　）",
-    "options": [
-      "常系数：e<sup>αx</sup>(C₁cos βx + C₂sin βx)；欧拉–柯西：x<sup>α</sup>[C₁cos(β ln x) + C₂sin(β ln x)]",
-      "常系数：e<sup>αx</sup>(C₁cos βx + C₂sin βx)；欧拉–柯西：x<sup>α</sup>(C₁cos βx + C₂sin βx)",
-      "常系数：x<sup>α</sup>(C₁cos βx + C₂sin βx)；欧拉–柯西：e<sup>αx</sup>[C₁cos(β ln x) + C₂sin(β ln x)]",
-      "常系数：e<sup>αx</sup>(C₁cos βx + C₂sin βx)；欧拉–柯西：e<sup>α ln x</sup>(C₁cos βx + C₂sin βx)"
-    ],
-    "answer": 0,
-    "rule": "欧拉–柯西由 x = e<sup>t</sup> 换来，所以通解里<strong>每一个 t 都要换成 ln x</strong>：e<sup>αt</sup> → x<sup>α</sup>，cos(βt) → cos(β ln x)！",
-    "explain": "最常见的混用错是只把前面的 e<sup>αt</sup> 换成了 x<sup>α</sup>，却忘了把三角函数里的 βt 换成 <strong>β ln x</strong>。"
-  },
-  {
-    "id": "mcq-34",
-    "no": "34",
-    "chapter": "第2章",
-    "tag": "公式辨析",
-    "q": "【公式辨析】常系数方程与欧拉–柯西方程分别出现二重实根 m₁ = m₂ = r，下面哪组通解对照<strong>完全正确</strong>？（　）",
-    "options": [
-      "常系数：(C₁ + C₂x)e<sup>rx</sup>；欧拉–柯西：(C₁ + C₂x)x<sup>r</sup>",
-      "常系数：(C₁ + C₂ ln x)e<sup>rx</sup>；欧拉–柯西：(C₁ + C₂x)x<sup>r</sup>",
-      "常系数：(C₁ + C₂x)e<sup>rx</sup>；欧拉–柯西：(C₁ + C₂ ln x)e<sup>rx</sup>",
-      "常系数：(C₁ + C₂x)e<sup>rx</sup>；欧拉–柯西：(C₁ + C₂ ln x)x<sup>r</sup>"
-    ],
-    "answer": 3,
-    "rule": "常系数重根多乘 x，欧拉–柯西重根多乘 ln x（本质都是 t = ln x）。",
-    "explain": "常系数重根通解为 (C₁ + C₂t)e<sup>rt</sup>；欧拉–柯西在 t = ln x 换回后，t 变成 ln x、e<sup>rt</sup> 变成 x<sup>r</sup>，故为 <strong>(C₁ + C₂ ln x)x<sup>r</sup></strong>。"
-  },
-  {
-    "id": "mcq-35",
-    "no": "35",
-    "chapter": "第2章",
-    "tag": "公式辨析",
-    "q": "【公式辨析】二阶方程里“降阶法”与“参数变易法”都形如“函数 × 已知解”，下面哪组公式与用途对比<strong>完全正确</strong>？（　）",
-    "options": [
-      "降阶法：已知 y₁ 求 y₂ = u y₁；参数变易：已知 y₁, y₂ 求 y<sub>p</sub> = v₁y₁ + v₂y₂，且 v₁′ = +y₂r/W, v₂′ = −y₁r/W",
-      "降阶法：已知 y₁ 求 y₂ = u y₁；参数变易：已知 y₁, y₂ 求 y<sub>p</sub> = v₁y₁ + v₂y₂，且 v₁′ = −y₂r/W, v₂′ = +y₁r/W",
-      "降阶法：已知 y₁, y₂ 求 y<sub>p</sub> = u y₁；参数变易：已知 y₁ 求 y₂，分母为 y₁y₂",
-      "降阶法：已知 y₁ 求 y₂ = u y₁；参数变易：v₁′ = −y₁r/W, v₂′ = y₂r/W"
-    ],
-    "answer": 1,
-    "rule": "降阶法一变二（齐次）；参数变易齐次变特解，记住“1 配 −y₂、2 配 +y₁，分母除以 W”。",
-    "explain": "参数变易公式极易记反两处：① <strong>v₁′ 带负号且分子是 y₂</strong>，v₂′ 带正号且分子是 y₁；② 分母是朗斯基行列式 W = y₁y₂′ − y₁′y₂，且 r(x) 必须是首项系数化 1 后的右端项。"
-  },
-  {
-    "id": "mcq-36",
-    "no": "36",
-    "chapter": "第3章",
-    "tag": "公式辨析",
-    "q": "【公式辨析】微分算子法有三个长得极像的核心公式，下面<strong>全部正确</strong>的一组是（　）。",
-    "options": [
-      "L(D)e<sup>ax</sup> = L(a)e<sup>ax</sup>；L(D²)sin(ωx) = L(ω²)sin(ωx)；L(D)[e<sup>ax</sup>V] = e<sup>ax</sup>L(D+a)V",
-      "L(D)e<sup>ax</sup> = L(a)e<sup>ax</sup>；L(D²)sin(ωx) = L(−ω²)sin(ωx)；L(D)[e<sup>ax</sup>V] = e<sup>ax</sup>L(D−a)V",
-      "L(D)e<sup>ax</sup> = L(a)e<sup>ax</sup>；L(D²)sin(ωx) = L(−ω²)sin(ωx)；L(D)[e<sup>ax</sup>V] = e<sup>ax</sup>L(D+a)V",
-      "L(D)e<sup>ax</sup> = L(a)e<sup>ax</sup>；L(D²)sin(ωx) = L(−ω)sin(ωx)；L(D)[e<sup>ax</sup>V] = e<sup>ax</sup>L(D+a)V"
-    ],
-    "answer": 2,
-    "rule": "指数直接代 a；正余弦只把 D² 换 −ω²（带负号且有平方）；指数左移 D 换 D+a（加号不减）。",
-    "explain": "三个高频混用点一次排清：(sin ωx)″ = <strong>−ω²</strong> sin ωx，故 D² → −ω²；e<sup>ax</sup> 穿出算子左边时，由乘积求导 D(e<sup>ax</sup>V) = e<sup>ax</sup>(D+a)V，故 D 换成 <strong>D+a</strong>。"
-  },
-  {
-    "id": "mcq-37",
-    "no": "37",
-    "chapter": "第3章",
-    "tag": "公式辨析",
-    "q": "【公式辨析】三阶欧拉–柯西方程 x³y‴ + ax²y″ + bxy′ + cy = 0 令 y = x<sup>m</sup> 后，三项导数对应的多项式因子分别是（　）。",
-    "options": [
-      "m(m−1)(m−2)、m(m−1)、m",
-      "m³、m²、m",
-      "m(m−1)(m−3)、m(m−1)、m",
-      "m(m+1)(m+2)、m(m+1)、m"
-    ],
-    "answer": 0,
-    "rule": "欧拉–柯西是“下降阶乘”：每次求导指数减 1，绝不是常系数的 m³, m²！",
-    "explain": "对 y = x<sup>m</sup> 连续求导：y′ = m x<sup>m−1</sup>，y″ = m(m−1)x<sup>m−2</sup>，y‴ = <strong>m(m−1)(m−2)</strong>x<sup>m−3</sup>。展开时常漏掉 −3m² + 2m 的修正项。"
-  },
-  {
-    "id": "mcq-38",
-    "no": "38",
-    "chapter": "第1章",
-    "tag": "下一步骤",
-    "q": "【下一步怎么做】验证 M(x,y)dx + N(x,y)dy = 0 为全微分方程后，已对 x 积分算出 Φ(x,y) = x²y + sin x + g(y)，<strong>下一步</strong>应该怎么做？（　）",
-    "options": [
-      "再计算 ∫N(x,y) dy，直接把结果加到 Φ(x,y) 上",
-      "将 Φ 对 x 求偏导并令 ∂Φ/∂x = N(x,y)",
-      "直接令 g(y) = C，写出通解 x²y + sin x = C",
-      "将 Φ 对 y 求偏导并令 ∂Φ/∂y = N(x,y)，消去 x 后解出 g′(y) 再积分"
-    ],
-    "answer": 3,
-    "rule": "对 x 积分留 g(y) → 下一步立刻对 y 求偏导令其等于 N，反求 g′(y)！",
-    "explain": "这是全微分方程最标准的两步接力：先 ∫M dx + g(y)，<strong>下一步必然是 ∂Φ/∂y = N</strong>。若化简后 x 没有全部消掉，说明前面算错了，正好顺便自检！"
-  },
-  {
-    "id": "mcq-39",
-    "no": "39",
+    "id": "mcq-06",
+    "no": "06",
     "chapter": "第1章",
     "tag": "下一步骤",
     "q": "【下一步怎么做】解一阶线性方程 xy′ + 2y = x³ 时，已首项化 1 并乘上积分因子 μ = x²，把方程写成 (x²y)′ = x⁴。<strong>下一步</strong>最规范且不丢分的写法是（　）。",
@@ -2930,8 +2402,56 @@ const ODE_MCQS = [
     "explain": "一步写清 x²y = (1/5)x⁵ + C 再除 x²，就能 100% 避免把 C/x² 漏写成 +C 的惨案。"
   },
   {
-    "id": "mcq-40",
-    "no": "40",
+    "id": "mcq-07",
+    "no": "07",
+    "chapter": "第1章",
+    "tag": "公式辨析",
+    "q": "【公式辨析】一阶线性方程标准型 y′ + p(x)y = q(x) 的积分因子为 μ(x) = e<sup>∫p(x)dx</sup>，下面哪个通解公式是<strong>唯一正确</strong>的？（　）",
+    "options": [
+      "y = (1/μ) · ∫μ(x)q(x) dx + C",
+      "y = (1/μ) · [ ∫μ(x)q(x) dx + C ]",
+      "y = μ(x) · [ ∫(q(x)/μ(x)) dx + C ]",
+      "y = (1/μ) · [ ∫q(x) dx + C ]"
+    ],
+    "answer": 1,
+    "rule": "常数 C 必须留在中括号里面一起除以 μ(x)，写成 C/μ(x) 才是齐次通解部分。",
+    "explain": "由 (μy)′ = μq 两边积分得 μy = ∫μq dx + C，再同除以 μ 必得 <strong>y = (1/μ)[∫μq dx + C]</strong>。把 +C 写在括号外会丢失齐次通解 C/μ(x)。"
+  },
+  {
+    "id": "mcq-08",
+    "no": "08",
+    "chapter": "第1章",
+    "tag": "起手识别",
+    "q": "下列一阶微分方程中，属于<strong>齐次微分方程</strong>（可令 y = ux 化为可分离变量）的是（　）。",
+    "options": [
+      "y′ = (x² + xy) / (x² − y²)",
+      "y′ = (x² + y) / (x² − y²)",
+      "y′ = (x + y + 1) / (x − y)",
+      "y′ = x² + y²"
+    ],
+    "answer": 0,
+    "rule": "齐次方程判据：右端可写成 f(y/x)，即分子分母各项关于 (x, y) 次数完全相同。",
+    "explain": "选项 A 分子分母每一项都是 2 次，上下同除以 x² 即得 y′ = [1 + (y/x)] / [1 − (y/x)²]；B 中 y 为 1 次、C 中常数 1 为 0 次、D 无法写成 y/x 的函数。"
+  },
+  {
+    "id": "mcq-09",
+    "no": "09",
+    "chapter": "第1章",
+    "tag": "起手识别",
+    "q": "求解伯努利（Bernoulli）方程 y′ + (1/x)y = x y⁴ 时，标准线性化换元应令（　）。",
+    "options": [
+      "u = y⁴",
+      "u = y<sup>−4</sup>",
+      "u = y³",
+      "u = y<sup>−3</sup>"
+    ],
+    "answer": 3,
+    "rule": "伯努利方程 y′ + p(x)y = q(x)yⁿ 的标准换元永远是 u = y^(1−n)。",
+    "explain": "本题 n = 4，故 1 − n = −3，应令 <strong>u = y<sup>−3</sup></strong>，此时 u′ = −3y<sup>−4</sup>y′，代入即可化为关于 u 的一阶线性方程（同时留意 y ≡ 0 也是特解）。"
+  },
+  {
+    "id": "mcq-10",
+    "no": "10",
     "chapter": "第1章",
     "tag": "下一步骤",
     "q": "【下一步怎么做】解伯努利方程 y′ + (1/x)y = x y³，已确定代换 u = y<sup>−2</sup>。<strong>下一步</strong>把原方程化为一阶线性方程的正确操作是（　）。",
@@ -2946,94 +2466,669 @@ const ODE_MCQS = [
     "explain": "最容易错的是只除以 y³ 却忘了 u′ = <strong>−2</strong>y<sup>−3</sup>y′ 里的系数 −2。两边直接同乘 −2y<sup>−3</sup>，立刻变成标准一阶线性方程 u′ − (2/x)u = −2x。"
   },
   {
-    "id": "mcq-41",
-    "no": "41",
+    "id": "mcq-11",
+    "no": "11",
     "chapter": "第2章",
-    "tag": "下一步骤",
-    "q": "【下一步怎么做】用降阶法解二阶方程，已知 y₁ = e<sup>x</sup>，设 y = u e<sup>x</sup> 代入并消去 u 项后得到 x u″ + u′ = 0。<strong>下一步</strong>应该怎么做？（　）",
+    "tag": "起手识别",
+    "q": "关于二阶齐次线性方程两个解 y₁(x)、y₂(x) 的朗斯基行列式 W(x) = y₁y₂′ − y₁′y₂，下列说法正确的是（　）。",
     "options": [
-      "把 x u″ + u′ = 0 当常系数方程，解特征方程 m² + m = 0",
-      "令 w = u′ 化为一阶可分离方程 x w′ + w = 0，求出 w 后再积分得 u，最后 y₂ = u e<sup>x</sup>",
-      "令 w = u′ 求出 w = C/x 后，直接把 y₂ = (1/x)e<sup>x</sup> 当作第二个解",
-      "再令 u = v e<sup>x</sup> 重复代入消去 u′"
-    ],
-    "answer": 1,
-    "rule": "消掉 u 后 → 令 w = u′ 降为一阶 → 求出 w 后<strong>千万别忘积分成 u</strong> → 再乘 y₁！",
-    "explain": "降阶法后半程最常丢分的地方就是求出 w = u′ = 1/x 后忘了再积分一次（u = ln x），直接拿 w 去乘 y₁。"
-  },
-  {
-    "id": "mcq-42",
-    "no": "42",
-    "chapter": "第2章",
-    "tag": "下一步骤",
-    "q": "【下一步怎么做】用参数变易法解 y″ + y = sec x，已求得 y₁ = cos x, y₂ = sin x, W = 1，以及 v₁′ = −tan x, v₂′ = 1。<strong>下一步</strong>应该怎么做？（　）",
-    "options": [
-      "直接把 v₁′, v₂′ 代入 y<sub>p</sub> = (−tan x)cos x + 1·sin x",
-      "对 v₁′, v₂′ 分别再求一次导数，然后代入 y<sub>p</sub>",
-      "只把 v₁′ 积分，v₂′ 直接乘 sin x",
-      "分别积分取 v₁ = ln|cos x|, v₂ = x（不加常数），代入 y<sub>p</sub> = v₁y₁ + v₂y₂ 再加 y<sub>h</sub>"
-    ],
-    "answer": 3,
-    "rule": "算出的是 v₁′, v₂′（带撇号）！下一步必须先积分成 v₁, v₂，再组装 y<sub>p</sub> = v₁y₁ + v₂y₂。",
-    "explain": "公式给出的是导数 v₁′, v₂′，切忌直接代回 y<sub>p</sub>。积分时取常数项为 0 即可（常数部分已包含在 y<sub>h</sub> = C₁y₁ + C₂y₂ 中）。"
-  },
-  {
-    "id": "mcq-43",
-    "no": "43",
-    "chapter": "第2章",
-    "tag": "下一步骤",
-    "q": "【下一步怎么做】解非齐次欧拉–柯西方程 x²y″ − 3xy′ + 4y = x²，已求出齐次通解 y<sub>h</sub> = (C₁ + C₂ ln x)x²。<strong>下一步</strong>求特解 y<sub>p</sub> 最稳妥的做法是（　）。",
-    "options": [
-      "令 x = e<sup>t</sup> 化为常系数方程 y″(t) − 4y′(t) + 4y(t) = e<sup>2t</sup>，按二重共振设 y<sub>p</sub> = At²e<sup>2t</sup> = Ax²(ln x)²",
-      "直接在 x 下按多项式设 y<sub>p</sub> = Ax² + Bx + C 代入原方程",
-      "直接在 x 下把右端项乘以 x²，设 y<sub>p</sub> = Ax⁴",
-      "直接令 r(x) = x²（不除以首项 x²）代入参数变易公式"
-    ],
-    "answer": 0,
-    "rule": "非齐次欧拉–柯西求特解：要么先 x = e<sup>t</sup> 转常系数再待定系数，要么先除以 x² 首项化 1 再参数变易！",
-    "explain": "在 x 变量下直接套待定系数法极易设错共振形式；转成 t 变量后右端是 e<sup>2t</sup>，与二重根 m = 2 完美对应共振，设 At²e<sup>2t</sup> 换回即 Ax²(ln x)²。"
-  },
-  {
-    "id": "mcq-44",
-    "no": "44",
-    "chapter": "第3章",
-    "tag": "下一步骤",
-    "q": "【下一步怎么做】用算子法求 (D − 1)²y = 6x e<sup>x</sup> 的特解，已写成 y<sub>p</sub> = [1/(D − 1)²](e<sup>x</sup> · 6x)。<strong>下一步</strong>应用指数移位定理应化为（　）。",
-    "options": [
-      "直接把 D = 1 代入分母，得 1/0 判定无特解",
-      "把 e<sup>x</sup> 移到算子左边并将 D 换为 D − 1，得 e<sup>x</sup> · [1/(D − 2)²](6x)",
-      "把 e<sup>x</sup> 移到算子左边并将 D 换为 D + 1，得 e<sup>x</sup> · (1/D²)(6x)，再连积两次得 x³e<sup>x</sup>",
-      "把 e<sup>x</sup> 移到算子左边，分母保持 (D − 1)² 不变"
+      "W(x) ≡ 0 说明 y₁、y₂ 线性无关",
+      "W(x) 与方程系数无关，恒等于常数 1",
+      "在区间上 W(x) ≠ 0 说明 y₁、y₂ 线性无关，C₁y₁ + C₂y₂ 构成通解",
+      "只有常系数方程才能计算朗斯基行列式"
     ],
     "answer": 2,
-    "rule": "指数移位：e<sup>ax</sup> 穿出算子左边，算子里每个 D 变成 D + a；遇到 1/D<sup>k</sup> 就是连续积分 k 次！",
-    "explain": "这里 a = 1，将 D 换为 D + 1 后 (D + 1 − 1)² = D²，于是 1/D² 作用在 6x 上就是积分两次：∫6x dx = 3x²，∫3x² dx = x³，秒出 <strong>y<sub>p</sub> = x³e<sup>x</sup></strong>！"
+    "rule": "朗斯基行列式 W ≠ 0 ⇔ 解组线性无关 ⇔ 构成基础解系（通解的基石）！",
+    "explain": "二阶齐次线性方程（无论常系数还是变系数）的两个解线性无关的充要条件是在区间上 <strong>W(x) ≠ 0</strong>；W(x) ≡ 0 则说明两者线性相关（成比例）。"
   },
   {
-    "id": "mcq-45",
-    "no": "45",
-    "chapter": "第3章",
-    "tag": "下一步骤",
-    "q": "【下一步怎么做】解一阶线性微分方程组 x′ = 2x + y，y′ = −x + 4y，已消去 y 解出 x(t) = (C₁ + C₂t)e<sup>3t</sup>。<strong>下一步</strong>求 y(t) 应该怎么做？（　）",
+    "id": "mcq-12",
+    "no": "12",
+    "chapter": "第2章",
+    "tag": "通解结构",
+    "q": "二阶常系数齐次方程 y″ − 6y′ + 13y = 0 的特征根为 λ = 3 ± 2i，其通解为（　）。",
     "options": [
-      "再消去 x 单独解一遍 y 的二阶方程，直接写出含 C₃, C₄ 的 y(t) 作为通解",
-      "直接代入第一个方程 y = x′ − 2x，用已有的 C₁, C₂ 算出 y(t)，绝不引入新常数",
-      "直接令 y(t) = x′(t) 作为第二个分量",
-      "把 x(t) 直接代入第二个方程右边当作 y(t)"
+      "y = e<sup>3x</sup>(C₁ cos 2x + C₂ sin 2x)",
+      "y = e<sup>2x</sup>(C₁ cos 3x + C₂ sin 3x)",
+      "y = e<sup>−3x</sup>(C₁ cos 2x + C₂ sin 2x)",
+      "y = C₁ e<sup>3x</sup> + C₂ sin 2x"
+    ],
+    "answer": 0,
+    "rule": "共轭复根 α ± iβ：实部 α 进指数 e^(αx)，虚部 β 进三角 cos(βx), sin(βx)。",
+    "explain": "α = 3、β = 2，故通解为 <strong>y = e<sup>3x</sup>(C₁ cos 2x + C₂ sin 2x)</strong>。切勿把实部虚部颠倒或把 3 写成 −3。"
+  },
+  {
+    "id": "mcq-13",
+    "no": "13",
+    "chapter": "第2章",
+    "tag": "特解设法",
+    "q": "用待定系数法求 y″ + 4y′ + 5y = 7 cos 2x 的特解 y<sub>p</sub> 时，正确的试探形式是（　）。",
+    "options": [
+      "y<sub>p</sub> = A cos 2x",
+      "y<sub>p</sub> = A cos 2x + B sin 2x",
+      "y<sub>p</sub> = A sin 2x",
+      "y<sub>p</sub> = x(A cos 2x + B sin 2x)"
     ],
     "answer": 1,
-    "rule": "方程组消元法：求出一个分量后，直接代回含另一分量的原方程反解，绝不另起炉灶加新常数！",
-    "explain": "2 个一阶方程组成的系统总阶数为 2，只能有 <strong>2 个独立任意常数</strong>。从 x′ = 2x + y 直接解出 y = x′ − 2x = (C₁ + C₂ + C₂t)e<sup>3t</sup>，一步到位且零冗余常数。"
+    "rule": "右端只要出现 cos(ωx) 或 sin(ωx) 之一，特解必须同时设 A cos(ωx) + B sin(ωx)！",
+    "explain": "特征根为 −2 ± i，与 ±2i 不重合（无共振）；因方程含一阶导数项 4y′，cos 2x 求导会产生 sin 2x，故必须设 <strong>A cos 2x + B sin 2x</strong>。"
+  },
+  {
+    "id": "mcq-14",
+    "no": "14",
+    "chapter": "第2章",
+    "tag": "特解设法",
+    "q": "用待定系数法求 y″ − 5y′ + 6y = 4e<sup>2x</sup> 的特解 y<sub>p</sub>，其正确试探形式是（　）。",
+    "options": [
+      "y<sub>p</sub> = A e<sup>2x</sup>",
+      "y<sub>p</sub> = (Ax + B)e<sup>2x</sup>",
+      "y<sub>p</sub> = A x² e<sup>2x</sup>",
+      "y<sub>p</sub> = A x e<sup>2x</sup>"
+    ],
+    "answer": 3,
+    "rule": "先求特征根再设特解：指数系数 α 与特征根单重重合，特解整体乘 x。",
+    "explain": "特征方程 λ² − 5λ + 6 = (λ − 2)(λ − 3) = 0，λ = 2 是单重特征根，与 e<sup>2x</sup> 发生单重共振，故设 <strong>y<sub>p</sub> = A x e<sup>2x</sup></strong>（常数项 B e<sup>2x</sup> 已被齐次解吸收，无需多设）。"
+  },
+  {
+    "id": "mcq-15",
+    "no": "15",
+    "chapter": "第2章",
+    "tag": "特解设法",
+    "q": "用待定系数法求 y″ − 4y′ + 4y = (3x + 1)e<sup>2x</sup> 的特解 y<sub>p</sub>，其正确试探形式是（　）。",
+    "options": [
+      "y<sub>p</sub> = (Ax + B)e<sup>2x</sup>",
+      "y<sub>p</sub> = x(Ax + B)e<sup>2x</sup>",
+      "y<sub>p</sub> = x²(Ax + B)e<sup>2x</sup>",
+      "y<sub>p</sub> = A x² e<sup>2x</sup>"
+    ],
+    "answer": 2,
+    "rule": "k 重根共振乘 xᵏ；右端是 m 次多项式乘指数，括弧内必须保留完整 m 次多项式！",
+    "explain": "特征方程 (λ − 2)² = 0 有二重根 λ = 2，故共振因子为 <strong>x²</strong>；右端 3x + 1 是一次多项式，须设完整一次式 (Ax + B)，合起来即 <strong>x²(Ax + B)e<sup>2x</sup></strong>。"
+  },
+  {
+    "id": "mcq-16",
+    "no": "16",
+    "chapter": "第2章",
+    "tag": "特解设法",
+    "q": "用叠加原理与待定系数法求 y″ + 9y = 5 sin 3x + 2x 的特解 y<sub>p</sub>，其正确试探形式是（　）。",
+    "options": [
+      "A cos 3x + B sin 3x + Cx + D",
+      "x(A cos 3x + B sin 3x) + Cx + D",
+      "x(A cos 3x + B sin 3x) + Cx² + Dx",
+      "x²(A cos 3x + B sin 3x) + Cx + D"
+    ],
+    "answer": 1,
+    "rule": "叠加原理分项各自判共振：三角项与 ±3i 重合乘 x；多项式项对应 λ = 0 不是特征根，不乘 x。",
+    "explain": "特征根为 ±3i：sin 3x 对应 ±3i 单重共振，设 x(A cos 3x + B sin 3x)；2x 对应 α = 0（非特征根），设完整一次多项式 Cx + D。合并即得正确特解形式。"
+  },
+  {
+    "id": "mcq-17",
+    "no": "17",
+    "chapter": "第2章",
+    "tag": "易错排雷",
+    "q": "求解二阶非齐次初值问题 y″ + y = 2e<sup>x</sup>，y(0) = 1，y′(0) = 0 时，确定任意常数 C₁、C₂ 的正确步骤是（　）。",
+    "options": [
+      "先将 y(0)、y′(0) 代入齐次通解 y<sub>h</sub> 定 C₁、C₂，最后再加特解 y<sub>p</sub>",
+      "特解 y<sub>p</sub> 也带任意常数，直接用 y<sub>p</sub> 满足初值即可",
+      "只把 y(0) 代入 y<sub>h</sub>，把 y′(0) 代入 y<sub>p</sub>",
+      "先合成完整通解 y = y<sub>h</sub> + y<sub>p</sub>，再代入 y(0) 与 y′(0) 联立求 C₁、C₂"
+    ],
+    "answer": 3,
+    "rule": "非齐次初值铁律：先合通解 y = y_h + y_p，再代初值定常数！",
+    "explain": "特解 y<sub>p</sub> 在 x = 0 处的值与导数通常不为 0，若先用 y<sub>h</sub> 定常数再加 y<sub>p</sub>，总解 y(0) 就会偏离给定初值。必须先合成 <strong>y = y<sub>h</sub> + y<sub>p</sub></strong> 再代初值。"
+  },
+  {
+    "id": "mcq-18",
+    "no": "18",
+    "chapter": "第2章",
+    "tag": "易错排雷",
+    "q": "用复指数法求 y″ + 2y′ + 5y = 10 sin(2x) 的实特解时，先求 y<sub>c</sub>″ + 2y<sub>c</sub>′ + 5y<sub>c</sub> = 10e<sup>2ix</sup> 的复特解 y<sub>c</sub>，最后应取（　）。",
+    "options": [
+      "Re(y<sub>c</sub>)，保留虚数单位 i",
+      "Im(y<sub>c</sub>)，且结果中不再含虚数单位 i",
+      "Re(y<sub>c</sub>)，且结果中不再含虚数单位 i",
+      "i · Im(y<sub>c</sub>)"
+    ],
+    "answer": 1,
+    "rule": "欧拉公式 e^(iωx) = cos(ωx) + i sin(ωx)：右端是 cos 取实部 Re，是 sin 取虚部 Im（均不含 i）！",
+    "explain": "10 sin(2x) = Im(10e<sup>2ix</sup>)，故实特解 y<sub>p</sub> = <strong>Im(y<sub>c</sub>)</strong>。虚部是复数 a + bi 中的实数系数 b，切忌带出虚数单位 i。"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "起手识别",
+    "q": "微分方程 y′ + (sin x)y = x 属于（　）。",
+    "options": [
+      "一阶非齐次线性方程",
+      "伯努利方程",
+      "齐次方程（y′=f(y/x)）",
+      "一阶齐次线性方程"
+    ],
+    "answer": 0,
+    "rule": "先化成标准型 y′ + P(x)y = Q(x)：Q(x) ≠ 0 为非齐次，Q(x) = 0 才叫齐次线性。",
+    "explain": "方程已是一阶线性标准型 <strong>y′ + P(x)y = Q(x)</strong>，其中 P(x) = sin x、Q(x) = x ≠ 0，故为<strong>一阶非齐次线性方程</strong>。注意这里的“齐次”指右端 Q(x) ≡ 0，不要与“齐次方程 y′ = f(y/x)”混淆。",
+    "no": "19",
+    "id": "mcq-19"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "易错排雷",
+    "q": "微分方程的解中，不含任意常数（或任意常数已由初始条件确定）的解称为（　）。",
+    "options": [
+      "特解",
+      "通解",
+      "奇解",
+      "隐式解"
+    ],
+    "answer": 0,
+    "rule": "通解含独立任意常数；特解不含任意常数，可由通解代入初始条件确定。",
+    "explain": "含与阶数相同个独立任意常数的解为<strong>通解</strong>；<strong>特解</strong>是不含任意常数的解（可看作通解中常数取定值，或由初始条件确定）。奇解是不能包含在通解中的解（本课程基本不涉及）。",
+    "no": "20",
+    "id": "mcq-20"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "下一步骤",
+    "q": "用分离变量法解 y′ = x/y 时，分离变量后得到的正确式子是（　）。",
+    "options": [
+      "y dy = dx/x",
+      "dy/dx = xy",
+      "y dy = x dx",
+      "y² dy = x² dx"
+    ],
+    "answer": 2,
+    "rule": "y′ = x/y ⇒ dy/dx = x/y，交叉相乘得 y dy = x dx，再两边积分。",
+    "explain": "把 y′ 写成 dy/dx：dy/dx = x/y，交叉相乘得 <strong>y dy = x dx</strong>，下一步两边积分 y²/2 = x²/2 + C₁，即 y² = x² + C。",
+    "no": "21",
+    "id": "mcq-21"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "下一步骤",
+    "q": "解方程 y′ = e<sup>x−y</sup> 时，分离变量后正确的式子是（　）。",
+    "options": [
+      "e<sup>y</sup> dy = e<sup>−x</sup> dx",
+      "e<sup>−y</sup> dy = e<sup>x</sup> dx",
+      "dy = e<sup>x</sup>e<sup>y</sup> dx",
+      "e<sup>y</sup> dy = e<sup>x</sup> dx"
+    ],
+    "answer": 3,
+    "rule": "e^{x−y} = e^x · e^{−y}，把 e^{−y} 移到左边变成 e^y，把 dx 移到右边。",
+    "explain": "e^{x−y} = e^x·e^{−y}，原式写成 dy/dx = e^x e^{−y}，交叉相乘得 <strong>e^y dy = e^x dx</strong>，下一步两边积分 e^y = e^x + C。",
+    "no": "22",
+    "id": "mcq-22"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "下一步骤",
+    "q": "解方程 y′ = (1 + y²)/(1 + x²) 时，分离变量并积分后正确的下一步结果是（　）。",
+    "options": [
+      "arctan y = −arctan x + C",
+      "arctan y = arctan x + C",
+      "ln|1+y²| = ln|1+x²| + C",
+      "y = x + C"
+    ],
+    "answer": 1,
+    "rule": "dy/(1+y²) = dx/(1+x²)，两边分别积分都用 ∫du/(1+u²) = arctan u。",
+    "explain": "分离变量：dy/(1+y²) = dx/(1+x²)，两边积分得 <strong>arctan y = arctan x + C</strong>（两边都是 arctan，不要写成 ln）。",
+    "no": "23",
+    "id": "mcq-23"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "下一步骤",
+    "q": "求解一阶齐次线性方程 y′ + P(x)y = 0 时，下一步最直接的做法是（　）。",
+    "options": [
+      "分离变量 dy/y = P(x)dx",
+      "两边求导消去 P(x)",
+      "直接设 y = Ax + B",
+      "分离变量 dy/y = −P(x)dx"
+    ],
+    "answer": 3,
+    "rule": "y′ = −P(x)y ⇒ dy/y = −P(x)dx，积分得 ln|y| = −∫P(x)dx + C。",
+    "explain": "移项得 dy/dx = −P(x)y，分离变量 <strong>dy/y = −P(x)dx</strong>，积分得 ln|y| = −∫P dx + C₁，即 y = C e^{−∫P dx}。",
+    "no": "24",
+    "id": "mcq-24"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "通解结构",
+    "q": "一阶齐次线性方程 y′ + (2/x)y = 0（x &gt; 0）的通解为（　）。",
+    "options": [
+      "y = C e<sup>−2x</sup>",
+      "y = C/x²",
+      "y = C/x",
+      "y = Cx²"
+    ],
+    "answer": 1,
+    "rule": "y = C e^{−∫P dx}，P(x) = 2/x ⇒ e^{−∫2/x dx} = e^{−2 ln x} = x^{−2}。",
+    "explain": "P(x) = 2/x，∫P dx = 2 ln x，故 y = C e^{−2 ln x} = <strong>C/x²</strong>。也可分离变量：dy/y = −2dx/x ⇒ ln|y| = −2ln x + C₁。",
+    "no": "25",
+    "id": "mcq-25"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "下一步骤",
+    "q": "解方程 x y′ − 2y = x³（x &gt; 0）时，第一步化标准型后应得到（　）。",
+    "options": [
+      "y′ − 2y = x²",
+      "y′ + (2/x)y = x²",
+      "y′ − (2/x)y = x²",
+      "y′ − (2/x)y = x³"
+    ],
+    "answer": 2,
+    "rule": "先把 y′ 的系数化为 1：两边同除以 x，再套积分因子 μ = e^{∫P dx}。",
+    "explain": "两边同除以 x 得 <strong>y′ − (2/x)y = x²</strong>，此时 P(x) = −2/x，才可求积分因子 μ = e^{∫−2/x dx} = x^{−2}。不先除 x 是最高频失分点。",
+    "no": "26",
+    "id": "mcq-26"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "公式辨析",
+    "q": "一阶非齐次线性方程 y′ + (3/x)y = x 的积分因子 μ(x) 为（　）。",
+    "options": [
+      "μ = 1/x³",
+      "μ = x²",
+      "μ = e<sup>3x</sup>",
+      "μ = x³"
+    ],
+    "answer": 3,
+    "rule": "μ = e^{∫P(x)dx}，这里 P(x) = 3/x，∫3/x dx = 3 ln x。",
+    "explain": "P(x) = 3/x ⇒ μ = e^{∫3/x dx} = e^{3 ln x} = <strong>x³</strong>（x &gt; 0）。积分因子只由 y′ + P(x)y = Q(x) 中的 P(x) 决定，与 Q(x) 无关。",
+    "no": "27",
+    "id": "mcq-27"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "下一步骤",
+    "q": "解齐次方程 y′ = f(y/x) 时，令 y = ux，则 y′ 应化为（　）。",
+    "options": [
+      "y′ = u′ + u/x",
+      "y′ = u + x u′",
+      "y′ = ux + u′",
+      "y′ = x u′"
+    ],
+    "answer": 1,
+    "rule": "y = u(x)·x 用乘积求导：y′ = u′x + u·1 = u + x u′。",
+    "explain": "y = ux 时 u 也是 x 的函数，由乘积法则 <strong>y′ = u + x u′</strong>。代入 y′ = f(u) 得 u + x u′ = f(u)，下一步分离变量。",
+    "no": "28",
+    "id": "mcq-28"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "下一步骤",
+    "q": "方程 y′ = (x² + y²)/(xy) 令 y = ux 后，化简得到的方程是（　）。",
+    "options": [
+      "x u′ = 1/u − u",
+      "x u′ = u",
+      "x u′ = u²",
+      "x u′ = 1/u"
+    ],
+    "answer": 3,
+    "rule": "右端 (x²+y²)/(xy) = x/y + y/x = 1/u + u；左端 y′ = u + x u′，两边消去 u。",
+    "explain": "代入 y = ux：左端 u + x u′，右端 1/u + u；两边减去 u 得 <strong>x u′ = 1/u</strong>，然后分离变量 u du = dx/x。",
+    "no": "29",
+    "id": "mcq-29"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "下一步骤",
+    "q": "齐次方程 y′ = y/x + tan(y/x) 令 u = y/x 后已积分得 ln|sin u| = ln|x| + C₁，下一步回代 u = y/x 应得（　）。",
+    "options": [
+      "sin(x/y) = Cx",
+      "y/x = Cx",
+      "tan(y/x) = Cx",
+      "sin(y/x) = Cx"
+    ],
+    "answer": 3,
+    "rule": "ln|sin u| = ln|x| + C₁ ⇒ sin u = Cx，再把 u 换回 y/x。",
+    "explain": "由 ln|sin u| = ln|x| + C₁ 得 sin u = Cx（C = ±e^{C₁}），回代 u = y/x 得 <strong>sin(y/x) = Cx</strong>。",
+    "no": "30",
+    "id": "mcq-30"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "下一步骤",
+    "q": "伯努利方程 y′ + y = x y² 令 u = y<sup>−1</sup> 消去 y 后，化成的线性方程是（　）。",
+    "options": [
+      "u′ − u = −x",
+      "u′ + u = x",
+      "u′ + u = −x",
+      "u′ − u = x"
+    ],
+    "answer": 0,
+    "rule": "两边除以 y² 得 y^{−2}y′ + y^{−1} = x；令 u = y^{−1}，u′ = −y^{−2}y′，代入得 −u′ + u = x。",
+    "explain": "两边除以 y²：y^{−2}y′ + y^{−1} = x。令 u = y^{−1}，则 y^{−2}y′ = −u′，代入得 −u′ + u = x，即 <strong>u′ − u = −x</strong>。",
+    "no": "31",
+    "id": "mcq-31"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "下一步骤",
+    "q": "伯努利方程 y′ + (2/x)y = x² y⁴，令 u = y<sup>−3</sup> 后化成的线性方程是（　）。",
+    "options": [
+      "u′ + (6/x)u = −3x²",
+      "u′ − (6/x)u = x²",
+      "u′ − (2/x)u = x²",
+      "u′ − (6/x)u = −3x²"
+    ],
+    "answer": 3,
+    "rule": "两边除以 y⁴ 得 y^{−4}y′ + (2/x)y^{−3} = x²；u = y^{−3} ⇒ u′ = −3y^{−4}y′，再两边乘 −3。",
+    "explain": "除以 y⁴：y^{−4}y′ + (2/x)y^{−3} = x²。由 u = y^{−3} 得 y^{−4}y′ = −u′/3，代入得 −u′/3 + (2/x)u = x²，两边乘 −3：<strong>u′ − (6/x)u = −3x²</strong>。",
+    "no": "32",
+    "id": "mcq-32"
+  },
+  {
+    "chapter": "第1章",
+    "tag": "易错排雷",
+    "q": "伯努利方程 y′ + y = y²（n = 2）中，y ≡ 0 是否为原方程的解？（　）",
+    "options": [
+      "不是解",
+      "是，且 y ≡ 0 是常数解（特解）",
+      "仅在 x = 0 时是解",
+      "是通解"
+    ],
+    "answer": 1,
+    "rule": "伯努利方程除以 yⁿ 时要求 y ≠ 0；必须单独检查 y ≡ 0：代入左端 0、右端 0，恒成立。",
+    "explain": "把 y ≡ 0 代入方程：y′ = 0，y′ + y = 0，y² = 0，恒成立，故 <strong>y ≡ 0 是解</strong>（不含任意常数的常数解，属于特解）。所以除以 yⁿ 后不能漏掉这一解。",
+    "no": "33",
+    "id": "mcq-33"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "下一步骤",
+    "q": "求解 y″ = f(x) 型可降阶方程时，下一步正确的做法是（　）。",
+    "options": [
+      "连续积分两次：y = ∫[∫f(x)dx + C₁]dx + C₂",
+      "写出特征方程求特征根",
+      "令 p = y′，化为 p′ = f(x, p)",
+      "令 p = y′，用 y″ = p dp/dy"
+    ],
+    "answer": 0,
+    "rule": "缺 y 且缺 y′ 的 y″ = f(x)：两边直接对 x 积分一次得 y′，再积分一次得 y。",
+    "explain": "y″ = f(x) 右端只含 x，连续积分两次：y′ = ∫f(x)dx + C₁，<strong>y = ∫[∫f(x)dx + C₁]dx + C₂</strong>。",
+    "no": "34",
+    "id": "mcq-34"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "通解结构",
+    "q": "方程 y″ = x + 1 的通解为（　）。",
+    "options": [
+      "y = x³/6 + C₁ + C₂",
+      "y = x³/6 + C₁x² + C₂",
+      "y = x²/2 + C₁x + C₂",
+      "y = x³/6 + C₁x + C₂"
+    ],
+    "answer": 3,
+    "rule": "第一次积分 y′ = x²/2 + C₁，第二次积分 y = x³/6 + C₁x + C₂。",
+    "explain": "积分一次：y′ = x²/2 + C₁（常数项 x 积分得 x²/2，加 C₁）；再积分：<strong>y = x³/6 + C₁x + C₂</strong>。注意 C₁x 中的 x 不能漏。",
+    "no": "35",
+    "id": "mcq-35"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "下一步骤",
+    "q": "求解 y″ = f(x, y′) 型方程时，下一步正确的换元是（　）。",
+    "options": [
+      "令 p = y′，则 y″ = p dp/dy，化为 p dp/dy = f(y, p)",
+      "写出特征方程求特征根",
+      "令 p = y′，则 y″ = p′，化为一阶方程 p′ = f(x, p)",
+      "直接连续积分两次"
+    ],
+    "answer": 2,
+    "rule": "方程缺 y（只含 x 与 y′），令 p = y′，对 x 求导 y″ = p′，降为一阶方程 p′ = f(x, p)。",
+    "explain": "y″ = f(x, y′) 中不显含 y，把 y′ 记为 p(x)，则 y″ = p′，原方程化为 <strong>p′ = f(x, p)</strong>（关于 p 的一阶方程），解出 p 后再积分 y′ = p 得 y。",
+    "no": "36",
+    "id": "mcq-36"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "下一步骤",
+    "q": "求解 y″ = f(y, y′) 型方程时，下一步正确的换元是（　）。",
+    "options": [
+      "令 p = y″，化为 p′ = f(y, p)",
+      "令 p = y′，则 y″ = p dp/dy，化为 p dp/dy = f(y, p)",
+      "令 p = y′，则 y″ = p′，化为 p′ = f(y, p)",
+      "直接连续积分两次"
+    ],
+    "answer": 1,
+    "rule": "方程缺 x（只含 y 与 y′），令 p = y′ 看作 y 的函数：y″ = dp/dx = (dp/dy)(dy/dx) = p dp/dy。",
+    "explain": "y″ = f(y, y′) 中不显含 x，令 p = y′（视为 y 的函数），由链式法则 y″ = p·dp/dy，原方程化为 <strong>p dp/dy = f(y, p)</strong>，解出 p(y) 后再解 y′ = p(y)。",
+    "no": "37",
+    "id": "mcq-37"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "通解结构",
+    "q": "方程 y″ = y′ 的通解为（　）。",
+    "options": [
+      "y = C₁e<sup>x</sup> + C₂",
+      "y = C₁e<sup>x</sup> + C₂e<sup>−x</sup>",
+      "y = C₁x + C₂",
+      "y = (C₁ + C₂x)e<sup>x</sup>"
+    ],
+    "answer": 0,
+    "rule": "缺 y，令 p = y′：p′ = p ⇒ p = C₁e^x；再积分 y′ = C₁e^x 得 y = C₁e^x + C₂。",
+    "explain": "令 p = y′，则 p′ = p，分离变量得 p = C₁e^x；再由 y′ = C₁e^x 积分得 <strong>y = C₁e^x + C₂</strong>（两个独立常数，符合二阶方程）。",
+    "no": "38",
+    "id": "mcq-38"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "下一步骤",
+    "q": "解方程 y y″ + (y′)² = 0（不显含 x）时，令 p = y′ 后下一步正确的式子是（　）。",
+    "options": [
+      "p′ + p² = 0",
+      "y p p′ + p² = 0",
+      "y p″ + p² = 0",
+      "y p (dp/dy) + p² = 0，再分离变量 dp/p = −dy/y"
+    ],
+    "answer": 3,
+    "rule": "缺 x：y″ = p dp/dy，代入得 y·p·dp/dy + p² = 0，再分离变量。",
+    "explain": "不显含 x，令 p = y′，y″ = p dp/dy，代入得 <strong>y p dp/dy + p² = 0</strong>；约去 p（p ≠ 0）得 y dp/dy = −p，即 dp/p = −dy/y，积分得 p = C₁/y。",
+    "no": "39",
+    "id": "mcq-39"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "通解结构",
+    "q": "设 Y 是对应齐次线性方程的通解，y* 是非齐次线性方程的一个特解，则非齐次方程的通解为（　）。",
+    "options": [
+      "y = Y − y*",
+      "y = C·y*",
+      "y = Y + y*",
+      "y = Y·y*"
+    ],
+    "answer": 2,
+    "rule": "非齐次线性方程通解结构定理：非齐次通解 = 对应齐次通解 + 非齐次一个特解。",
+    "explain": "线性方程解的结构定理：<strong>非齐次通解 y = Y + y*</strong>，其中 Y 为对应齐次方程的通解，y* 为原非齐次方程的任一特解。",
+    "no": "40",
+    "id": "mcq-40"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "通解结构",
+    "q": "设 y₁*、y₂* 分别是线性方程 L[y] = f₁(x) 与 L[y] = f₂(x) 的特解，则 L[y] = f₁(x) + f₂(x) 的一个特解是（　）。",
+    "options": [
+      "y₁*·y₂*",
+      "y₁* − y₂*",
+      "y₁*/y₂*",
+      "y₁* + y₂*"
+    ],
+    "answer": 3,
+    "rule": "线性算子叠加原理：L[y₁* + y₂*] = L[y₁*] + L[y₂*] = f₁ + f₂。",
+    "explain": "由叠加原理 L[y₁* + y₂*] = L[y₁*] + L[y₂*] = f₁ + f₂，故 <strong>y₁* + y₂*</strong> 是右端为 f₁ + f₂ 的一个特解。",
+    "no": "41",
+    "id": "mcq-41"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "通解结构",
+    "q": "已知 y₁ = e<sup>x</sup>、y₂ = e<sup>2x</sup> 是方程 y″ − 3y′ + 2y = 0 的两个线性无关解，则该方程的通解为（　）。",
+    "options": [
+      "y = C₁e<sup>x</sup> + C₂e<sup>−2x</sup>",
+      "y = C₁x + C₂e<sup>2x</sup>",
+      "y = C₁e<sup>x</sup> + C₂e<sup>2x</sup>",
+      "y = C₁e<sup>x</sup> + C₂x e<sup>x</sup>"
+    ],
+    "answer": 2,
+    "rule": "二阶齐次方程两个线性无关解 y₁、y₂ 的线性组合就是通解：y = C₁y₁ + C₂y₂。",
+    "explain": "y₁ = e^x、y₂ = e^{2x} 线性无关，二阶齐次方程通解为 <strong>y = C₁e^x + C₂e^{2x}</strong>。指数前系数 1、2 正好分别对应两个线性无关解。",
+    "no": "42",
+    "id": "mcq-42"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "通解结构",
+    "q": "方程 y″ − 5y′ + 6y = 0 的通解为（　）。",
+    "options": [
+      "y = C₁e<sup>−2x</sup> + C₂e<sup>−3x</sup>",
+      "y = C₁e<sup>2x</sup> + C₂e<sup>3x</sup>",
+      "y = (C₁ + C₂x)e<sup>2x</sup>",
+      "y = e<sup>3x</sup>(C₁cos 2x + C₂sin 2x)"
+    ],
+    "answer": 1,
+    "rule": "特征方程 λ² − 5λ + 6 = 0 ⇒ (λ − 2)(λ − 3) = 0 ⇒ λ = 2, 3，相异实根。",
+    "explain": "特征方程 λ² − 5λ + 6 = (λ − 2)(λ − 3) = 0，两个相异实根 λ₁ = 2、λ₂ = 3，通解 <strong>y = C₁e^{2x} + C₂e^{3x}</strong>。",
+    "no": "43",
+    "id": "mcq-43"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "通解结构",
+    "q": "方程 y″ + 6y′ + 9y = 0 的通解为（　）。",
+    "options": [
+      "y = C₁e<sup>−3x</sup> + C₂e<sup>3x</sup>",
+      "y = (C₁ + C₂x)e<sup>3x</sup>",
+      "y = (C₁ + C₂x)e<sup>−3x</sup>",
+      "y = e<sup>−3x</sup>(C₁cos 3x + C₂sin 3x)"
+    ],
+    "answer": 2,
+    "rule": "特征方程 λ² + 6λ + 9 = (λ + 3)² = 0，二重实根 λ = −3，通解 (C₁ + C₂x)e^{−3x}。",
+    "explain": "特征方程 (λ + 3)² = 0，λ = −3 为二重实根，通解 <strong>y = (C₁ + C₂x)e^{−3x}</strong>（重根要乘 x，不是乘三角）。",
+    "no": "44",
+    "id": "mcq-44"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "通解结构",
+    "q": "方程 y″ + 4y = 0 的通解为（　）。",
+    "options": [
+      "y = C₁cos 4x + C₂sin 4x",
+      "y = (C₁ + C₂x)cos 2x",
+      "y = C₁e<sup>2x</sup> + C₂e<sup>−2x</sup>",
+      "y = C₁cos 2x + C₂sin 2x"
+    ],
+    "answer": 3,
+    "rule": "特征方程 λ² + 4 = 0 ⇒ λ = ±2i（p = 0, q = 2），通解 C₁cos 2x + C₂sin 2x。",
+    "explain": "特征根 λ = ±2i，即 p = 0、q = 2，通解 <strong>y = C₁cos 2x + C₂sin 2x</strong>（e^{0·x} = 1 省略，频率是 2 不是 4）。",
+    "no": "45",
+    "id": "mcq-45"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "通解结构",
+    "q": "方程 y″ − 2y′ + 5y = 0 的通解为（　）。",
+    "options": [
+      "y = e<sup>x</sup>(C₁cos x + C₂sin x)",
+      "y = C₁e<sup>x</sup> + C₂e<sup>5x</sup>",
+      "y = e<sup>x</sup>(C₁cos 2x + C₂sin 2x)",
+      "y = e<sup>−x</sup>(C₁cos 2x + C₂sin 2x)"
+    ],
+    "answer": 2,
+    "rule": "特征方程 λ² − 2λ + 5 = 0 ⇒ λ = 1 ± 2i（p = 1, q = 2），通解 e^{x}(C₁cos 2x + C₂sin 2x)。",
+    "explain": "特征根 λ = (2 ± √(4 − 20))/2 = 1 ± 2i，实部 p = 1 进指数 e^x，虚部 q = 2 进三角函数（频率是 2 不是 1），通解 <strong>y = e^x(C₁cos 2x + C₂sin 2x)</strong>。",
+    "no": "46",
+    "id": "mcq-46"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "特解设法",
+    "q": "用待定系数法求 y″ + y = x cos x 的特解时，y* 应设为（　）。",
+    "options": [
+      "(Ax + B)cos x + (Cx + D)sin x",
+      "x(A cos x + B sin x)",
+      "x²[(Ax + B)cos x + (Cx + D)sin x]",
+      "x[(Ax + B)cos x + (Cx + D)sin x]"
+    ],
+    "answer": 3,
+    "rule": "特征根为 ±i，与 α ± iω = ±i 重合（k = 1）；右端含一次多项式 x，需乘 x 并设完整一次式 cos/sin 组合。",
+    "explain": "特征根 λ = ±i，而右端 x cos x 对应 α ± iω = ±i，共振（k = 1），故整体乘 x；x 为一次多项式，需设 (Ax+B)cos x + (Cx+D)sin x，合起来 <strong>x[(Ax + B)cos x + (Cx + D)sin x]</strong>。",
+    "no": "47",
+    "id": "mcq-47"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "特解设法",
+    "q": "用待定系数法求 y″ − 2y′ + y = 3e<sup>x</sup> 的特解时，y* 应设为（　）。",
+    "options": [
+      "Axe<sup>x</sup>",
+      "(Ax + B)e<sup>x</sup>",
+      "Ae<sup>x</sup>",
+      "Ax²e<sup>x</sup>"
+    ],
+    "answer": 3,
+    "rule": "特征方程 (λ − 1)² = 0，λ = 1 为二重根；右端 e^x 的 λ = 1 与特征根重合二重，故乘 x²。",
+    "explain": "特征方程 (λ − 1)² = 0，λ = 1 是二重特征根，与 e^x 的指数 λ = 1 二重共振（k = 2），所以特解须设为 <strong>A x² e^x</strong>。设 Ae^x 或 Axe^x 代入都会得 0，无法匹配右端。",
+    "no": "48",
+    "id": "mcq-48"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "特解设法",
+    "q": "用待定系数法求 y″ + 2y′ + y = e<sup>−x</sup> cos x 的特解时，y* 应设为（　）。",
+    "options": [
+      "x e<sup>−x</sup>(A cos x + B sin x)",
+      "e<sup>−x</sup>(Ax + B)cos x",
+      "x²e<sup>−x</sup>(A cos x + B sin x)",
+      "e<sup>−x</sup>(A cos x + B sin x)"
+    ],
+    "answer": 3,
+    "rule": "特征方程 (λ + 1)² = 0，根为 −1（二重）；右端 α ± iω = −1 ± i 不是特征根，k = 0，不乘 x。",
+    "explain": "特征根 λ = −1（二重），右端 e^{−x}cos x 的 α ± iω = −1 ± i 与特征根不重合（特征根是实根 −1，不是 −1 ± i），故 k = 0，不乘 x；设 <strong>e^{−x}(A cos x + B sin x)</strong>。",
+    "no": "49",
+    "id": "mcq-49"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "特解设法",
+    "q": "用待定系数法求 y″ + 4y = 3 sin 2x 的特解时，y* 应设为（　）。",
+    "options": [
+      "A sin 2x",
+      "x²(A cos 2x + B sin 2x)",
+      "x(A cos 2x + B sin 2x)",
+      "A cos 2x + B sin 2x"
+    ],
+    "answer": 2,
+    "rule": "特征根为 ±2i，与右端 sin 2x 对应的 ±2i 重合（k = 1），故共振须乘 x。",
+    "explain": "特征根 λ = ±2i 与右端 3 sin 2x 对应的 ±iω = ±2i 重合（单重共振，k = 1），特解须乘 x 设为 <strong>x(A cos 2x + B sin 2x)</strong>。",
+    "no": "50",
+    "id": "mcq-50"
+  },
+  {
+    "chapter": "第2章",
+    "tag": "下一步骤",
+    "q": "用待定系数法解 y″ + 3y′ + 2y = x + 1，已设 y* = Ax + B 并求出 y*′ = A、y*″ = 0 代入左端得 2Ax + (3A + 2B)，下一步应（　）。",
+    "options": [
+      "令 A = 1、B = 1 后结束",
+      "对两边再求导一次",
+      "比较两边 x 的同次幂系数，列 2A = 1、3A + 2B = 1 解出 A、B",
+      "直接令 x = 0 得 B = 1"
+    ],
+    "answer": 2,
+    "rule": "待定系数法最后一步：比较等式两边同次幂系数列方程组，解出待定系数。",
+    "explain": "代入后左端为 2Ax + (3A + 2B)，右端为 x + 1 = 1·x + 1。比较同次幂系数：<strong>2A = 1、3A + 2B = 1</strong>，解得 A = 1/2、B = −1/4，从而 y* = x/2 − 1/4。",
+    "no": "51",
+    "id": "mcq-51"
   }
 ];
-
 const STORE_KEY = "qa_revealed_v4";
 const MASTERY_KEY = "qa_mastery_v2";
-const MCQ_KEY = "qa_mcq_v1";
+const MCQ_KEY = "qa_mcq_v2";
 const PREF_KEY = "qa_prefs_v1";
 const CHAPTER_ORDER = {
   ode: ["第1章", "第2章", "第3章"],
-  ode_mcq: ["第1章", "第2章", "第3章"],
+  ode_mcq: ["第1章", "第2章"],
   ckt: ["第1·2章", "第2章", "第3章", "第4章", "第5章", "第6章", "第7章", "第8章"],
   em: ["第1章 矢量分析", "第2章 静电场与边界", "第3章 恒定场"]
 };
