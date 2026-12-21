@@ -242,6 +242,13 @@
     .panel{box-shadow:none;border:0;padding:0}
     .qa-item{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid;page-break-inside:avoid;margin-bottom:14px}
   }
+
+  .cheat-details{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff}
+  .cheat-details summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#0f766e}
+  .cheat-sec{font-size:13px;font-weight:800;color:#0f766e;margin:12px 0 6px}
+  .cheat-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.65}
+  .cheat-table th,.cheat-table td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  .cheat-table th{background:#f8fafc}
 </style>
 </head>
 <body>
@@ -258,10 +265,10 @@
       </div>
       <div class="brand-text">
         <strong>工程数学 · 电路原理 · 工程电磁场 刷题网站</strong>
-        <span>ODE (24+51) · Circuit 26 · EM 13</span>
+        <span>ODE (24+51) · Circuit 26 · EM 13+40</span>
       </div>
     </div>
-    <div class="top-meta">ODE 24大题+51选择 · 电路 26 · 电磁场 13</div>
+    <div class="top-meta">ODE 24大题+51选择 · 电路 26 · 电磁场 13大题+40选择</div>
   </header>
 
   <section class="screen" id="screen-home">
@@ -271,6 +278,7 @@
         <button type="button" class="lib-tab" data-lib="ode_mcq">ODE 选择速刷 <span class="tnum">51 题</span></button>
         <button type="button" class="lib-tab" data-lib="ckt">电路原理 <span class="tnum">26 大题</span></button>
         <button type="button" class="lib-tab" data-lib="em">工程电磁场 <span class="tnum">13 大题</span></button>
+        <button type="button" class="lib-tab" data-lib="em_mcq">电磁场选择攻坚 <span class="tnum">40 题</span></button>
       </nav>
       <nav class="lib-tabs" id="viewTabs" aria-label="视图切换">
         <button type="button" class="lib-tab is-active" data-view="list">列表浏览</button>
@@ -331,6 +339,51 @@
           <span class="stat"><b>12</b><span>张矢量示意图</span></span>
           <span class="stat"><b>变式</b><span>零原题重合</span></span>
         </div>
+      </div>
+    </div>
+
+
+    <div id="heroEmMcq" class="lib-hero" hidden>
+      <div class="hero">
+        <p class="eyebrow">工程电磁场 · 步骤攻坚选择题</p>
+        <h1>40 道步骤攻坚选择题，<br>把 <em>静电场难点与易混公式</em> 一次打通</h1>
+        <p class="lead">以《工程电磁场练习参考题》为核心重点、结合《例题与练习精解》补充内容命制（静电场核心占 26 题，矢量分析 6 题、恒定磁场与电流 5 题、时变场基础 3 题，不含电磁波）。专门挑出大题里最容易卡壳的<strong>关键下一步、难点换元/分离变量、孪生公式辨析与符号漏项</strong>，选完即判并给出「⚡ 一眼口诀」。</p>
+        <div class="stats">
+          <span class="stat"><b>40</b><span>道步骤攻坚</span></span>
+          <span class="stat"><b>26</b><span>道静电场核心</span></span>
+          <span class="stat"><b>4</b><span>大攻坚维度</span></span>
+          <span class="stat"><b>即时</b><span>判分 + 口诀</span></span>
+        </div>
+        <details class="cheat-details">
+          <summary>⚡ 静电场高频易混公式速查（点击展开）</summary>
+          <div class="cheat-sec">1. 分界面边界条件 3 种高频场景对照</div>
+          <table class="cheat-table">
+            <thead><tr><th>场景</th><th>电场 E / 电位移 D</th><th>磁场 H / 磁通密度 B</th><th>高频陷阱</th></tr></thead>
+            <tbody>
+              <tr><td><strong>理想介质界面</strong><br>(ρ<sub>s</sub>=0, J<sub>s</sub>=0)</td><td>E<sub>1t</sub> = E<sub>2t</sub><br>D<sub>1n</sub> = D<sub>2n</sub> (ε<sub>1</sub>E<sub>1n</sub> = ε<sub>2</sub>E<sub>2n</sub>)</td><td>H<sub>1t</sub> = H<sub>2t</sub><br>B<sub>1n</sub> = B<sub>2n</sub></td><td>分界面是 z=0 时 z 为法向、x/y 为切向；ε 越大 E<sub>n</sub> 越小</td></tr>
+              <tr><td><strong>理想导体表面</strong></td><td>E<sub>1t</sub> = 0<br>D<sub>1n</sub> = ρ<sub>s</sub></td><td>H<sub>1t</sub> = J<sub>s</sub><br>B<sub>1n</sub> = 0</td><td>导体内场全为 0，表面电荷 ρ<sub>s</sub> = n·D</td></tr>
+              <tr><td><strong>有漏电双层介质</strong><br>(恒定电流 σ<sub>1</sub>, σ<sub>2</sub>)</td><td>J<sub>1n</sub> = J<sub>2n</sub> ⇒ σ<sub>1</sub>E<sub>1</sub> = σ<sub>2</sub>E<sub>2</sub><br>界面自由电荷 ρ<sub>s</sub> = D<sub>1n</sub> − D<sub>2n</sub> ≠ 0</td><td>—</td><td>连续的是 J<sub>n</sub> 不是 D<sub>n</sub>！切忌套 ε<sub>1</sub>E<sub>1</sub> = ε<sub>2</sub>E<sub>2</sub></td></tr>
+            </tbody>
+          </table>
+          <div class="cheat-sec">2. 双介质平行板电容器：并联 vs 串联</div>
+          <table class="cheat-table">
+            <thead><tr><th>摆法</th><th>分界面与 E 的关系</th><th>第一步方程</th><th>电容算法</th></tr></thead>
+            <tbody>
+              <tr><td><strong>左右并列</strong>（各占一半面积）</td><td>界面 ∥ E（切向）</td><td>E<sub>1</sub> = E<sub>2</sub> = U/d</td><td>并联相加：C = C<sub>1</sub> + C<sub>2</sub></td></tr>
+              <tr><td><strong>上下叠放</strong>（各占厚度 d<sub>1</sub>, d<sub>2</sub>）</td><td>界面 ⊥ E（法向）</td><td>ε<sub>1</sub>E<sub>1</sub> = ε<sub>2</sub>E<sub>2</sub> 且 E<sub>1</sub>d<sub>1</sub> + E<sub>2</sub>d<sub>2</sub> = U</td><td>串联倒数：1/C = 1/C<sub>1</sub> + 1/C<sub>2</sub></td></tr>
+            </tbody>
+          </table>
+          <div class="cheat-sec">3. 微分算子与常用微元（防漏因子必看）</div>
+          <table class="cheat-table">
+            <thead><tr><th>项目</th><th>正确公式</th><th>头号漏项</th></tr></thead>
+            <tbody>
+              <tr><td>球坐标梯度 / 球面面元</td><td>E<sub>θ</sub> = −(1/r)∂φ/∂θ；dS = e<sub>r</sub>R² sin θ dθ dφ</td><td>漏 1/r 或漏 sin θ</td></tr>
+              <tr><td>柱坐标散度 / 单位长体积元</td><td>∇·B = (1/r)∂(rB<sub>r</sub>)/∂r + (1/r)∂B<sub>φ</sub>/∂φ + ∂B<sub>z</sub>/∂z；dV = 2πr dr</td><td>漏乘 r 再求导，或漏 2πr dr 中的 r</td></tr>
+              <tr><td>分离变量（有限 vs 无限）</td><td>z=0 为零选 sinh(γz) 并除 sinh(γc)；y→∞ 有界只留 e<sup>−nπy/a</sup></td><td>忘除 sinh(γc) 或未舍去 e<sup>+nπy/a</sup></td></tr>
+              <tr><td>静电场 vs 恒定磁场</td><td>静电场：无旋有散（∇×E=0, ∇·E=ρ/ε）；磁场：无散有旋</td><td>把静电场错说成“无散场”</td></tr>
+            </tbody>
+          </table>
+        </details>
       </div>
     </div>
 
@@ -2955,6 +3008,768 @@ const ODE_MCQS = [
     "id": "mcq-51"
   }
 ];
+const EM_MCQS = [
+  {
+    "id": "em-q01",
+    "no": "01",
+    "module": "静电场核心",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "补充例题 2.1",
+    "q": "【难点攻坚·有限长线电荷换元】求沿 z 轴均匀带电线电荷（线密度 ρ<sub>l</sub>）在场点 P(r, 0, z) 处的电场，已写出元电场 dE = (ρ<sub>l</sub> dz′)/(4πε<sub>0</sub>R²)。为把 dz′ 顺利换成夹角 θ（R 与 +z 轴夹角），<strong>关键换元关系</strong>应取（　）。",
+    "options": [
+      "z′ = z − r cot θ，于是 dz′ = (r / sin²θ) dθ，且 R = r / sin θ",
+      "z′ = z + r tan θ，于是 dz′ = (r / cos²θ) dθ，且 R = r / cos θ",
+      "z′ = r sin θ，于是 dz′ = r cos θ dθ，且 R = r",
+      "直接对 z′ 积分无需换元，且因对称性 E<sub>z</sub> 恒为 0"
+    ],
+    "answer": 0,
+    "rule": "θ 从 +z 轴量起 ⇒ cot θ = (z − z′)/r ⇒ z′ = z − r cot θ，求导后 sin²θ 正好与 1/R² = sin²θ/r² 抵消！",
+    "explain": "换元的核心目的是消掉分母里的 R² = r² + (z − z′)²：取 z′ = z − r cot θ 后，dz′ = r dθ / sin²θ 与 1/R² = sin²θ/r² 相乘，sin²θ 完美消去，被积函数直接变成简单的 sin θ 和 cos θ。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q02",
+    "no": "02",
+    "module": "静电场核心",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "补充例题 2.2",
+    "q": "【符号排雷·带电环形薄圆盘】求内径 a、外径 b、均匀面密度 ρ<sub>s</sub> 的环形薄圆盘轴线上 P(0, 0, z) 处电场，积分得 E<sub>z</sub>(z) = [ρ<sub>s</sub> z / (2ε<sub>0</sub>)] [1/√(z²+a²) − 1/√(z²+b²)]。若场点移到圆盘下方（z < 0），关于公式中的 z，说法正确的是（　）。",
+    "options": [
+      "必须把分子中的 z 改成 |z|，保证场强为正值",
+      "积分时径向分量 dE<sub>r</sub> 不能消去，需额外保留",
+      "分子保持 z 不加绝对值：z > 0 时沿 +z，z < 0 时自动变负沿 −z",
+      "当 z = 0 时，公式中分母为 0 导致圆心场强趋于无穷大"
+    ],
+    "answer": 2,
+    "rule": "轴线上径向分量对称抵消；分子保留带符号的 z（别写 |z|），上下两侧方向自动正确！",
+    "explain": "因为 <strong>R</strong> = z<strong>e</strong><sub>z</sub> − r′<strong>e</strong><sub>r′</sub>，投影出 z 分量自带符号 z：当 z < 0 时（设 ρ<sub>s</sub> > 0），电场背离圆盘向下（−z 方向），公式中的 z 恰好自动给出负号；且 z = 0 时因 a > 0 分母不为 0，E<sub>z</sub>(0) = 0。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q03",
+    "no": "03",
+    "module": "静电场核心",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "补充例题 2.7",
+    "q": "【难点攻坚·电偶极子远场电位】电偶极子 +q 在 z = l/2、−q 在 z = −l/2，远场点 P(r, θ) 满足 r ≫ l。已知 φ = [q/(4πε<sub>0</sub>)](1/r<sub>1</sub> − 1/r<sub>2</sub>)，处理 1/r<sub>1</sub> − 1/r<sub>2</sub> 的<strong>关键一步</strong>是（　）。",
+    "options": [
+      "直接取近似 r<sub>1</sub> ≈ r<sub>2</sub> ≈ r，得出远场电位 φ ≈ 0",
+      "把 r<sub>1,2</sub> = √[r² + (l/2)² ∓ rl cos θ] 按 (1 ∓ (l/r)cos θ)<sup>−1/2</sup> 展开到 l/r 一阶项，得 1/r<sub>1</sub> − 1/r<sub>2</sub> ≈ (l cos θ)/r²",
+      "保留 (l/r)² 项而舍去 l/r 一阶项",
+      "把电偶极矩方向取为从正电荷 +q 指向负电荷 −q"
+    ],
+    "answer": 1,
+    "rule": "偶极子远场展开到一阶：(1 ∓ ε)<sup>−1/2</sup> ≈ 1 ± ε/2，两项相减得 (l cos θ)/r²；偶极矩 p 由 −q 指向 +q！",
+    "explain": "直接令 r<sub>1</sub> = r<sub>2</sub> = r 会把主项消成 0；必须用二项式展开 1/r<sub>1,2</sub> ≈ (1/r)[1 ± (l cos θ)/(2r)]，相减得到 φ = ql cos θ / (4πε<sub>0</sub>r²) = <strong>p</strong>·<strong>r</strong> / (4πε<sub>0</sub>r³)。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q04",
+    "no": "04",
+    "module": "静电场核心",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "补充例题 2.7 / 核心重点",
+    "q": "【符号与漏项·球坐标由电位求电场】已知电偶极子远场电位 φ(r, θ) = (ql cos θ)/(4πε<sub>0</sub>r²)，下一步用 <strong>E</strong> = −∇φ 求球坐标下的 E<sub>r</sub> 和 E<sub>θ</sub>，最容易漏掉的因子是（　）。",
+    "options": [
+      "E<sub>r</sub> = −∂φ/∂r；E<sub>θ</sub> = −∂φ/∂θ（两者均无需额外系数）",
+      "E<sub>r</sub> = +∂φ/∂r；E<sub>θ</sub> = +(1/r) ∂φ/∂θ（漏了负号）",
+      "E<sub>r</sub> = −(1/r²) ∂φ/∂r；E<sub>θ</sub> = −(1/r sin θ) ∂φ/∂θ",
+      "E<sub>r</sub> = −∂φ/∂r；E<sub>θ</sub> = −(1/r) ∂φ/∂θ（算 E<sub>θ</sub> 必须除以 r，否则量纲错误）"
+    ],
+    "answer": 3,
+    "rule": "球坐标梯度：∇φ = (∂φ/∂r)<strong>e</strong><sub>r</sub> + (1/r)(∂φ/∂θ)<strong>e</strong><sub>θ</sub> + [1/(r sin θ)](∂φ/∂φ)<strong>e</strong><sub>φ</sub>，求 <strong>E</strong> 别忘整体加负号！",
+    "explain": "θ 是弧度无量纲，弧长微元是 r dθ，所以 E<sub>θ</sub> = −(1/r)(∂φ/∂θ) = (ql sin θ)/(4πε<sub>0</sub>r³)。漏掉 1/r 会导致 E<sub>θ</sub> 变成 1/r² 而与 E<sub>r</sub> 的 1/r³ 量纲矛盾。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q05",
+    "no": "05",
+    "module": "静电场核心",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "核心重点 / 例 2.4",
+    "q": "【关键下一步·高斯定理求无限长线电荷】用高斯定理求无限长线电荷 ρ<sub>l</sub> 的电场时，选半径 r、高 l 的同轴圆柱面作高斯面。关于通量计算的<strong>关键一步</strong>是（　）。",
+    "options": [
+      "上下两底面 <strong>E</strong> ∥ d<strong>S</strong> 有通量，侧面 <strong>E</strong> ⊥ d<strong>S</strong> 通量为 0",
+      "侧面 <strong>E</strong> ∥ d<strong>S</strong> 通量为 E<sub>r</sub>·2πrl，上下底面 <strong>E</strong> ⊥ d<strong>S</strong> 通量为 0，故 2πrl E<sub>r</sub> = ρ<sub>l</sub>l / ε<sub>0</sub>",
+      "侧面面积取 πr²l，故 πr²l E<sub>r</sub> = ρ<sub>l</sub>l / ε<sub>0</sub>",
+      "上下底面与侧面通量相加得 (2πrl + 2πr²)E<sub>r</sub> = ρ<sub>l</sub>l / ε<sub>0</sub>"
+    ],
+    "answer": 1,
+    "rule": "圆柱高斯面：场只沿 <strong>e</strong><sub>r</sub> ⇒ 上下底面通量为 0，只有侧面面积 2πrl 贡献通量！",
+    "explain": "由无限长轴对称性，<strong>E</strong> = E<sub>r</sub>(r)<strong>e</strong><sub>r</sub>。上下底面法线沿 ±<strong>e</strong><sub>z</sub>，与 <strong>E</strong> 垂直，点积为 0；侧面法线沿 <strong>e</strong><sub>r</sub>，面积 2πrl，得 E<sub>r</sub> = ρ<sub>l</sub> / (2πε<sub>0</sub>r)。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q06",
+    "no": "06",
+    "module": "静电场核心",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "核心重点 / 例 2.5",
+    "q": "【难点攻坚·非均匀带电球体】半径为 a 的球内分布非均匀体电荷 ρ(r) = ρ<sub>0</sub>(1 − r²/a²)（r ≤ a）。用高斯定理求<strong>球内 r ≤ a</strong> 处场强时，计算包围电荷 Q<sub>enc</sub> 的正确积分是（　）。",
+    "options": [
+      "Q<sub>enc</sub> = ∫<sub>0</sub><sup>r</sup> ρ<sub>0</sub>(1 − r′²/a²) · 4πr′² dr′（上限取到 r，球壳体积元 4πr′² dr′）",
+      "Q<sub>enc</sub> = ρ(r) · (4/3)πr³（直接用密度乘体积）",
+      "Q<sub>enc</sub> = ∫<sub>0</sub><sup>a</sup> ρ<sub>0</sub>(1 − r′²/a²) · 4πr′² dr′（上限取到 a）",
+      "Q<sub>enc</sub> = ∫<sub>0</sub><sup>r</sup> ρ<sub>0</sub>(1 − r′²/a²) dr′（漏掉球壳面积 4πr′²）"
+    ],
+    "answer": 0,
+    "rule": "球内高斯面半径是 r ⇒ 积分上限必须是 r（球外才积到 a）；非均匀密度必须按球壳 4πr′² dr′ 积分！",
+    "explain": "分区域高斯定理头号错误：求球内场时错把总电荷 Q(a) 当成包围电荷，或者把非均匀 ρ(r) 直接乘 (4/3)πr³。只有半径 r 以内的电荷才对 r 处球面通量有贡献。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q07",
+    "no": "07",
+    "module": "静电场核心",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "核心重点 / 例 2.6",
+    "q": "【关键下一步·由分段电场求球内电位】已算出带电球体（半径 a）的球内电场 <strong>E</strong><sub>in</sub>(r) 和球外电场 <strong>E</strong><sub>out</sub>(r)，选无穷远处电位为零。求<strong>球内 r ≤ a 处电位 φ(r)</strong> 时，正确写法是（　）。",
+    "options": [
+      "φ(r) = ∫<sub>r</sub><sup>a</sup> <strong>E</strong><sub>in</sub> · d<strong>l</strong>（只积到球面 a 即可）",
+      "φ(r) = ∫<sub>r</sub><sup>∞</sup> <strong>E</strong><sub>in</sub> · d<strong>l</strong>（直接把 <strong>E</strong><sub>in</sub> 积到无穷远）",
+      "φ(r) = ∫<sub>0</sub><sup>r</sup> <strong>E</strong><sub>in</sub> · d<strong>l</strong>（从球心积到 r）",
+      "φ(r) = ∫<sub>r</sub><sup>a</sup> <strong>E</strong><sub>in</sub> · d<strong>l</strong> + ∫<sub>a</sub><sup>∞</sup> <strong>E</strong><sub>out</sub> · d<strong>l</strong> = ∫<sub>r</sub><sup>a</sup> <strong>E</strong><sub>in</sub> · d<strong>l</strong> + φ(a)"
+    ],
+    "answer": 3,
+    "rule": "以无穷远为零电位点时，球内电位必须分段积分：从 r 积到 a（用 E<sub>in</sub>），再加上球面电位 φ(a)（从 a 积到 ∞ 用 E<sub>out</sub>）！",
+    "explain": "漏加 φ(a) 会导致 r = a 处电位发生跳变（不连续）。考场上算完务必代入 r = a 检查 φ(a<sup>−</sup>) = φ(a<sup>+</sup>)，一步即可验出对错。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q08",
+    "no": "08",
+    "module": "静电场核心",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "核心重点 / 例 2.5–2.6",
+    "q": "【自检利器·分区域场的边界校验】对于球形分布的体电荷（半径 a，球面无面电荷），求完球内（r ≤ a）和球外（r ≥ a）的 E<sub>r</sub>(r) 与 φ(r) 后，在 r = a 处必须满足的自检条件是（　）。",
+    "options": [
+      "E<sub>r</sub>(a<sup>−</sup>) = 0，但 φ(a<sup>−</sup>) = φ(a<sup>+</sup>)",
+      "E<sub>r</sub>(a<sup>−</sup>) ≠ E<sub>r</sub>(a<sup>+</sup>)，但 φ(a<sup>−</sup>) = φ(a<sup>+</sup>)",
+      "E<sub>r</sub>(a<sup>−</sup>) = E<sub>r</sub>(a<sup>+</sup>) 且 φ(a<sup>−</sup>) = φ(a<sup>+</sup>)（两者均连续）",
+      "φ(a<sup>−</sup>) = 0，E<sub>r</sub>(a<sup>+</sup>) = 0"
+    ],
+    "answer": 2,
+    "rule": "无面电荷分布的边界：<strong>E</strong> 连续且 φ 连续；若有自由面电荷 ρ<sub>s</sub>，则 φ 仍连续、但 D<sub>n</sub> 跳变 ρ<sub>s</sub>！",
+    "explain": "体电荷在 r = a 处没有集中在无限薄球面上的面电荷（ρ<sub>s</sub> = 0），因此 D<sub>1n</sub> = D<sub>2n</sub> 且 ε<sub>1</sub> = ε<sub>2</sub> = ε<sub>0</sub>，故 E<sub>r</sub> 和 φ 在 r = a 处必然双双连续。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q09",
+    "no": "09",
+    "module": "静电场核心",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "核心重点 / 例 2.10",
+    "q": "【关键下一步·同轴线由电压求电场】同轴线内半径 a、外半径 b，中间填充介质 ε，外加电压 U。先假设内导体单位长度带电 +ρ<sub>l</sub>，用高斯定理算出 E<sub>r</sub> = ρ<sub>l</sub>/(2πεr)。<strong>下一步</strong>消去未知量 ρ<sub>l</sub> 的标准动作是（　）。",
+    "options": [
+      "算电压积分 U = ∫<sub>a</sub><sup>b</sup> E<sub>r</sub> dr = [ρ<sub>l</sub>/(2πε)] ln(b/a)，反解出 ρ<sub>l</sub> = 2πεU / ln(b/a) 再代回 E<sub>r</sub>",
+      "直接令 ρ<sub>l</sub> = εU / (b − a)",
+      "算 U = E<sub>r</sub>(b) · (b − a) 反解 ρ<sub>l</sub>",
+      "令 r = a 处 E<sub>r</sub> = U/a 反解 ρ<sub>l</sub>"
+    ],
+    "answer": 0,
+    "rule": "求电容/电场“四步法”：设 Q(或 ρ<sub>l</sub>) → 高斯求 E → 积分求 U = ∫<strong>E</strong>·d<strong>l</strong> → C = Q/U（或反代消 ρ<sub>l</sub>）！",
+    "explain": "同轴线板间不是均匀场，绝不能用 U = E(b − a)！必须积分 ∫<sub>a</sub><sup>b</sup> (1/r) dr = ln(b/a)，立刻得 E<sub>r</sub> = U / [r ln(b/a)] 以及单位长度电容 C = 2πε / ln(b/a)。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q10",
+    "no": "10",
+    "module": "静电场核心",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "补充例题 2.10",
+    "q": "【符号与漏项·同轴线电场能量积分】已知同轴线介质中 E(r) = U / [r ln(b/a)]，能量密度 w<sub>e</sub> = (1/2)εE²。求单位长度储存的总电能 W<sub>e</sub> = ∫ w<sub>e</sub> dV 时，柱坐标体积元 dV 应写为（　）。",
+    "options": [
+      "dV = dr（直接对 r 从 a 积到 b）",
+      "dV = 2π dr（乘圆周角 2π 但漏掉半径 r）",
+      "dV = 2πr dr（单位长度薄圆筒体积元，与 1/r² 相乘化为 dr/r）",
+      "dV = 4πr² dr（误用球壳体积元）"
+    ],
+    "answer": 2,
+    "rule": "柱坐标单位长度体积元是 <strong>2πr dr</strong>（周长 2πr × 厚度 dr × 长度 1）！漏掉 r 积分就会变成 1/r² 而不是 ln(b/a)！",
+    "explain": "代入 dV = 2πr dr 后，(1/r²)·2πr dr = 2π (dr/r)，积分得 W<sub>e</sub> = πεU² / ln(b/a)，恰好等于 (1/2)CU²，两种算法完美互验。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q11",
+    "no": "11",
+    "module": "静电场核心",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "核心重点 / 练习选择题 8",
+    "q": "【核心高频·介质分界面一步求 E<sub>2</sub>】空气（ε<sub>1</sub> = ε<sub>0</sub>）与理想电介质（ε<sub>2</sub> = 2ε<sub>0</sub>）的分界面为 z = 0 平面。已知空气中 <strong>E</strong><sub>1</sub> = 3<strong>e</strong><sub>x</sub> + 5<strong>e</strong><sub>z</sub>，求介质中 <strong>E</strong><sub>2</sub> 的正确做法是（　）。",
+    "options": [
+      "x 为法向分量减半 E<sub>2x</sub> = 1.5；z 为切向分量相等 E<sub>2z</sub> = 5",
+      "x 为切向分量相等 E<sub>2x</sub> = 3；z 为法向分量满足 ε<sub>1</sub>E<sub>1z</sub> = ε<sub>2</sub>E<sub>2z</sub> ⇒ E<sub>2z</sub> = 2.5，故 <strong>E</strong><sub>2</sub> = 3<strong>e</strong><sub>x</sub> + 2.5<strong>e</strong><sub>z</sub>",
+      "法向分量按 E<sub>2z</sub> = (ε<sub>2</sub>/ε<sub>1</sub>)E<sub>1z</sub> 翻倍得 10，故 <strong>E</strong><sub>2</sub> = 3<strong>e</strong><sub>x</sub> + 10<strong>e</strong><sub>z</sub>",
+      "理想介质内电场恒为零，<strong>E</strong><sub>2</sub> = <strong>0</strong>"
+    ],
+    "answer": 1,
+    "rule": "先认清分界面法线（z = 0 平面 ⇒ z 是法向、x/y 是切向）！切向 E 相等，法向 D = εE 相等（ε 越大，E 越小）！",
+    "explain": "这是考试绝对高频题！分界面是 z = 0，因此 <strong>e</strong><sub>z</sub> 是法向，<strong>e</strong><sub>x</sub> 是切向。由 E<sub>2t</sub> = E<sub>1t</sub> 得 E<sub>2x</sub> = 3；由 ε<sub>2</sub>E<sub>2n</sub> = ε<sub>1</sub>E<sub>1n</sub> 得 E<sub>2z</sub> = (ε<sub>0</sub>/2ε<sub>0</sub>)×5 = 2.5。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q12",
+    "no": "12",
+    "module": "静电场核心",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "核心重点 / 练习选择题 6",
+    "q": "【公式辨析·理想介质 vs 一般介质 vs 理想导体边界条件】以下关于分界面边界条件的对比中，<strong>完全正确</strong>的一组是（　）。",
+    "options": [
+      "理想介质界面（ρ<sub>s</sub>=0, J<sub>s</sub>=0）：D<sub>1n</sub> − D<sub>2n</sub> = ρ<sub>s</sub>，E<sub>1t</sub> = E<sub>2t</sub>",
+      "一般介质界面：E<sub>1t</sub> − E<sub>2t</sub> = ρ<sub>s</sub>，D<sub>1n</sub> = D<sub>2n</sub>",
+      "理想导体表面：E<sub>1t</sub> = 0，D<sub>1n</sub> = 0，H<sub>1t</sub> = 0",
+      "理想介质界面：E<sub>1t</sub> = E<sub>2t</sub>、D<sub>1n</sub> = D<sub>2n</sub>、H<sub>1t</sub> = H<sub>2t</sub>、B<sub>1n</sub> = B<sub>2n</sub>（四个分量全连续）"
+    ],
+    "answer": 3,
+    "rule": "理想介质无自由面电荷/面电流 ⇒ 切向 E、H 连续，法向 D、B 连续；理想导体表面 ⇒ E<sub>1t</sub> = 0, B<sub>1n</sub> = 0, D<sub>1n</sub> = ρ<sub>s</sub>, H<sub>1t</sub> = J<sub>s</sub>！",
+    "explain": "题目只要强调“两个都是理想介质”，就隐含 ρ<sub>s</sub> = 0 和 J<sub>s</sub> = 0，所以 D<sub>1n</sub> − D<sub>2n</sub> = 0（连续）；如果选项写 D<sub>1n</sub> − D<sub>2n</sub> = ρ<sub>s</sub> 反而是错的（那是含自由电荷的一般界面）。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q13",
+    "no": "13",
+    "module": "静电场核心",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "核心重点 / 例 2.9 vs 练习计算题 7",
+    "q": "【孪生题辨析·双介质平行板电容器】两道极易混淆的考题：① 介质“左右并列”各占一半面积；② 介质“上下叠放”各占一半厚度 d/2。它们的<strong>第一步边界条件</strong>分别是（　）。",
+    "options": [
+      "左右并列：D<sub>1</sub> = D<sub>2</sub>（串联）；上下叠放：E<sub>1</sub> = E<sub>2</sub>（并联）",
+      "左右并列：分界面平行于 E ⇒ 切向连续 E<sub>1</sub> = E<sub>2</sub> = U/d（并联）；上下叠放：分界面垂直于 E ⇒ 法向连续 D<sub>1</sub> = D<sub>2</sub>，即 ε<sub>1</sub>E<sub>1</sub> = ε<sub>2</sub>E<sub>2</sub>（串联）",
+      "两者都满足 E<sub>1</sub> = E<sub>2</sub> = U/d",
+      "两者都满足 ε<sub>1</sub>E<sub>1</sub> = ε<sub>2</sub>E<sub>2</sub>"
+    ],
+    "answer": 1,
+    "rule": "看分界面和电场 <strong>E</strong> 的关系：界面 ∥ <strong>E</strong>（左右并列）⇒ 切向 <strong>E</strong> 相等（并联）；界面 ⊥ <strong>E</strong>（上下叠放）⇒ 法向 <strong>D</strong> 相等（串联）！",
+    "explain": "这是静电场大题最常考的孪生对比！先判断界面与极板是垂直（并联，电压同、E 同、电荷相加）还是平行（串联，D 同、ε<sub>1</sub>E<sub>1</sub> = ε<sub>2</sub>E<sub>2</sub>、电压相加 U = E<sub>1</sub>d<sub>1</sub> + E<sub>2</sub>d<sub>2</sub>），后面全盘皆活。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q14",
+    "no": "14",
+    "module": "静电场核心",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "核心重点 / 练习计算题 7",
+    "q": "【关键下一步·上下双层介质电容器】平行板间距 d、加电压 U<sub>0</sub>，下半层玻璃（ε<sub>1</sub> = 7ε<sub>0</sub>，厚 d/2），上半层空气（ε<sub>2</sub> = ε<sub>0</sub>，厚 d/2）。由 D<sub>1n</sub> = D<sub>2n</sub> 得到 7E<sub>1</sub> = E<sub>2</sub> 后，<strong>下一步</strong>联立求解 E<sub>1</sub>, E<sub>2</sub> 的方程是（　）。",
+    "options": [
+      "E<sub>1</sub>·(d/2) + E<sub>2</sub>·(d/2) = U<sub>0</sub>，解得 E<sub>1</sub> = U<sub>0</sub>/(4d)，E<sub>2</sub> = 7U<sub>0</sub>/(4d)",
+      "E<sub>1</sub>·d + E<sub>2</sub>·d = U<sub>0</sub>，解得 E<sub>1</sub> = U<sub>0</sub>/(8d)，E<sub>2</sub> = 7U<sub>0</sub>/(8d)",
+      "E<sub>1</sub> = E<sub>2</sub> = U<sub>0</sub>/d",
+      "7E<sub>1</sub>·(d/2) + E<sub>2</sub>·(d/2) = U<sub>0</sub>"
+    ],
+    "answer": 0,
+    "rule": "串联双层介质两式联立：① 电压相加 E<sub>1</sub>d<sub>1</sub> + E<sub>2</sub>d<sub>2</sub> = U<sub>0</sub>；② 法向 D 相等 ε<sub>1</sub>E<sub>1</sub> = ε<sub>2</sub>E<sub>2</sub>！",
+    "explain": "每层厚度都是 d/2，所以 (E<sub>1</sub> + E<sub>2</sub>)(d/2) = U<sub>0</sub>，代入 E<sub>2</sub> = 7E<sub>1</sub> 得 8E<sub>1</sub>(d/2) = 4E<sub>1</sub>d = U<sub>0</sub> ⇒ E<sub>1</sub> = U<sub>0</sub>/(4d)、E<sub>2</sub> = 7U<sub>0</sub>/(4d)。注意玻璃 ε 大反而场强小！",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q15",
+    "no": "15",
+    "module": "静电场核心",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "核心重点 / 练习计算题 7",
+    "q": "【符号排雷·极板面电荷密度】承接上题（上极板接正极 +U<sub>0</sub>，下极板接地，z 轴向上），已求得玻璃层 E<sub>1</sub> = U<sub>0</sub>/(4d)、空气层 E<sub>2</sub> = 7U<sub>0</sub>/(4d)（均指向 −z）。关于上下极板面电荷密度 ρ<sub>s</sub>，正确的是（　）。",
+    "options": [
+      "玻璃与空气的分界面上有自由面电荷 ρ<sub>s</sub> = D<sub>2</sub> − D<sub>1</sub> ≠ 0",
+      "上极板 ρ<sub>s2</sub> = +ε<sub>0</sub>E<sub>2</sub>，下极板 ρ<sub>s1</sub> = −ε<sub>0</sub>E<sub>1</sub>（下极板漏乘相对介电常数 7）",
+      "上下极板面电荷密度均为正值",
+      "上极板 ρ<sub>s2</sub> = +D<sub>2</sub> = +7ε<sub>0</sub>U<sub>0</sub>/(4d)，下极板 ρ<sub>s1</sub> = −D<sub>1</sub> = −7ε<sub>0</sub>U<sub>0</sub>/(4d)（等值异号）"
+    ],
+    "answer": 3,
+    "rule": "导体表面 ρ<sub>s</sub> = <strong>n</strong>·<strong>D</strong>（法线由导体指向介质）！接正极的板为正电荷，下板与玻璃接触必须用 D<sub>1</sub> = ε<sub>1</sub>E<sub>1</sub> = 7ε<sub>0</sub>E<sub>1</sub>！",
+    "explain": "因为 D<sub>1</sub> = 7ε<sub>0</sub>·[U<sub>0</sub>/(4d)] = 7ε<sub>0</sub>U<sub>0</sub>/(4d) = D<sub>2</sub>，所以两极板带电量恰好等值异号；且理想介质分界面上无自由电荷（D<sub>1n</sub> = D<sub>2n</sub>）。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q16",
+    "no": "16",
+    "module": "静电场核心",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "补充例题 2.13",
+    "q": "【关键对比·漏电双层介质电容器】若两层介质<strong>有电导率 σ<sub>1</sub>, σ<sub>2</sub></strong>（恒定电流场），外加直流电压 U，此时两介质分界面上连续的量及自由面电荷密度分别是（　）。",
+    "options": [
+      "法向 D 连续（ε<sub>1</sub>E<sub>1</sub> = ε<sub>2</sub>E<sub>2</sub>），分界面无自由电荷",
+      "切向电流密度连续，且 ρ<sub>s</sub> = 0",
+      "法向电流密度 J 连续（σ<sub>1</sub>E<sub>1</sub> = σ<sub>2</sub>E<sub>2</sub>），且分界面存在自由电荷 ρ<sub>s</sub> = D<sub>1n</sub> − D<sub>2n</sub> = (ε<sub>1</sub>σ<sub>2</sub> − ε<sub>2</sub>σ<sub>1</sub>)U / (σ<sub>2</sub>d<sub>1</sub> + σ<sub>1</sub>d<sub>2</sub>)",
+      "电场强度 E<sub>1</sub> = E<sub>2</sub>，与电导率无关"
+    ],
+    "answer": 2,
+    "rule": "理想绝缘介质看 <strong>D<sub>n</sub> 连续</strong>（ε<sub>1</sub>E<sub>1</sub>=ε<sub>2</sub>E<sub>2</sub>）；有电导漏电看 <strong>J<sub>n</sub> 连续</strong>（σ<sub>1</sub>E<sub>1</sub>=σ<sub>2</sub>E<sub>2</sub>），导致 D<sub>1n</sub> ≠ D<sub>2n</sub> 从而界面积聚自由电荷！",
+    "explain": "这是静电场与恒定电场最经典的“孪生坑”！一旦题目给了 σ<sub>1</sub>, σ<sub>2</sub>，第一步方程立刻从 ε<sub>1</sub>E<sub>1</sub> = ε<sub>2</sub>E<sub>2</sub> 换成 σ<sub>1</sub>E<sub>1</sub> = σ<sub>2</sub>E<sub>2</sub>，再由 D<sub>1</sub> = ε<sub>1</sub>E<sub>1</sub>, D<sub>2</sub> = ε<sub>2</sub>E<sub>2</sub> 相减求界面自由电荷。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q17",
+    "no": "17",
+    "module": "静电场核心",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "核心重点 / 练习计算题 8",
+    "q": "【核心高频·一维泊松方程】两无限大平行板位于 x = 0（φ = 0）和 x = d（φ = V<sub>0</sub>），板间充满体电荷 ρ(x) = ρ<sub>0</sub>x/d。由泊松方程 ∇²φ = −ρ/ε<sub>0</sub> 写出的方程及通解是（　）。",
+    "options": [
+      "d²φ/dx² = −ρ<sub>0</sub>x/(dε<sub>0</sub>) ⇒ φ = −ρ<sub>0</sub>x³/(6dε<sub>0</sub>) + C<sub>1</sub>x + C<sub>2</sub>",
+      "d²φ/dx² = +ρ<sub>0</sub>x/(dε<sub>0</sub>) ⇒ φ = ρ<sub>0</sub>x³/(6dε<sub>0</sub>) + C<sub>1</sub>x + C<sub>2</sub>（漏了负号！）",
+      "d²φ/dx² = −ρ<sub>0</sub>x/(dε<sub>0</sub>) ⇒ φ = −ρ<sub>0</sub>x²/(2dε<sub>0</sub>) + C<sub>1</sub>（只积分了一次！）",
+      "d²φ/dx² = 0 ⇒ φ = (V<sub>0</sub>/d)x（错用成拉普拉斯方程！）"
+    ],
+    "answer": 0,
+    "rule": "板间有体电荷用泊松方程 ∇²φ = <strong>−ρ/ε<sub>0</sub></strong>（记住负号！）；积分两次必出两个常数 C<sub>1</sub>x + C<sub>2</sub>！",
+    "explain": "泊松方程两大易错点：① 忘记右端负号；② 第一次积分得 −ρ<sub>0</sub>x²/(2dε<sub>0</sub>) + C<sub>1</sub>，第二次积分得 −ρ<sub>0</sub>x³/(6dε<sub>0</sub>) + C<sub>1</sub>x + C<sub>2</sub>，必须带全 C<sub>1</sub>, C<sub>2</sub> 再代 x = 0 和 x = d 边界条件。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q18",
+    "no": "18",
+    "module": "静电场核心",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "核心重点 / 练习计算题 8",
+    "q": "【关键下一步·泊松方程求完 φ 后求 E】承接上题，代完边界条件已求得 φ(x) = −ρ<sub>0</sub>x³/(6dε<sub>0</sub>) + (V<sub>0</sub>/d + ρ<sub>0</sub>d/(6ε<sub>0</sub>))x。<strong>下一步</strong>求板间电场强度 <strong>E</strong>(x) 应为（　）。",
+    "options": [
+      "<strong>E</strong> = + (dφ/dx)<strong>e</strong><sub>x</sub> = [−ρ<sub>0</sub>x²/(2dε<sub>0</sub>) + V<sub>0</sub>/d + ρ<sub>0</sub>d/(6ε<sub>0</sub>)]<strong>e</strong><sub>x</sub>",
+      "<strong>E</strong> = − (V<sub>0</sub>/d)<strong>e</strong><sub>x</sub>（直接忽略体电荷项）",
+      "<strong>E</strong> = − (dφ/dx)<strong>e</strong><sub>x</sub> = [ρ<sub>0</sub>x²/(2dε<sub>0</sub>) − (V<sub>0</sub>/d + ρ<sub>0</sub>d/(6ε<sub>0</sub>))]<strong>e</strong><sub>x</sub>",
+      "<strong>E</strong> = − (d²φ/dx²)<strong>e</strong><sub>x</sub>"
+    ],
+    "answer": 2,
+    "rule": "<strong>E</strong> = <strong>−∇φ</strong>！求完导数后每一项都要变号，最后务必检查 V<sub>0</sub> > 0、ρ<sub>0</sub> = 0 时电场是否指向 −x（从高电位指向低电位）！",
+    "explain": "当 ρ<sub>0</sub> = 0 时，x = d 处电位高（V<sub>0</sub>）、x = 0 处电位低（0），电场必然指向 −x，即 −(V<sub>0</sub>/d)<strong>e</strong><sub>x</sub>。用这个退化特例 3 秒就能检查负号有没有写错！",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q19",
+    "no": "19",
+    "module": "静电场核心",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "补充例题 2.11",
+    "q": "【难点攻坚·直角坐标分离变量选本征函数】长方体 0 ≤ x ≤ a, 0 ≤ y ≤ b, 0 ≤ z ≤ c 内满足 ∇²φ = 0，除 z = c 面电位为 U 外，其余五个面电位均为 0。令 φ = X(x)Y(y)Z(z)，由 x = 0, a 与 y = 0, b 的零边界条件应选（　）。",
+    "options": [
+      "X(x) = cos(nπx/a)，Y(y) = cos(mπy/b)",
+      "X(x) = sin(nπx/a)，Y(y) = sin(mπy/b)（n, m = 1, 2, …）",
+      "X(x) = sinh(nπx/a)，Y(y) = sinh(mπy/b)",
+      "X(x) = e<sup>−nπx/a</sup>，Y(y) = e<sup>−mπy/b</sup>"
+    ],
+    "answer": 1,
+    "rule": "两端均为零的齐次边界（如 0 和 a 都为 0）⇒ 本征函数必为<strong>正弦 sin(nπx/a)</strong>！双曲函数在有限区间不可能两端同时为零。",
+    "explain": "由 X(0) = 0 消去 cos 项，再由 X(a) = 0 得 sin(k<sub>x</sub>a) = 0 ⇒ k<sub>x</sub> = nπ/a。同理 Y(y) = sin(mπy/b)，从而 Z″ = γ²Z，其中 γ = √[(nπ/a)² + (mπ/b)²]。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q20",
+    "no": "20",
+    "module": "静电场核心",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "补充例题 2.11",
+    "q": "【关键下一步·分离变量 Z(z) 的选择】承接上题，已得到 Z″ − γ²Z = 0（通解为 C<sub>1</sub>sinh γz + C<sub>2</sub>cosh γz），且已知底面 z = 0 处电位 φ = 0。<strong>下一步</strong>应如何化简 Z(z)？（　）",
+    "options": [
+      "令 γ = 0，使 Z(z) 为线性函数",
+      "因为 sinh(0) = 0，故舍去 sinh(γz)，只保留 Z(z) = cosh(γz)",
+      "把 Z(z) 写成 sin(γz) 以满足 z = 0 为零",
+      "因为 cosh(0) = 1 ≠ 0，故 C<sub>2</sub> = 0，只保留 Z(z) = sinh(γz)"
+    ],
+    "answer": 3,
+    "rule": "Z″ = +γ²Z（正号！）的解是双曲函数 sinh/cosh；z = 0 为零直接杀掉 cosh，只留 <strong>sinh(γz)</strong>！",
+    "explain": "记住两个特殊值：sinh(0) = 0，cosh(0) = 1。所以只要底面 z = 0 是零电位，立刻只剩 sinh(γz)，省去大量代数运算。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q21",
+    "no": "21",
+    "module": "静电场核心",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "补充例题 2.11",
+    "q": "【符号与漏项·定傅里叶系数】承接上题，叠加得 φ = ΣΣ A<sub>nm</sub> sin(nπx/a) sin(mπy/b) sinh(γz)。在顶面 z = c 处 φ = U，利用正交性求出系数 A<sub>nm</sub> 后，最容易漏掉的一步是（　）。",
+    "options": [
+      "只保留 n, m 为偶数的项",
+      "把顶面代入产生的 <strong>sinh(γc)</strong> 除到分母，使最终 z 因子写成 sinh(γz) / sinh(γc)",
+      "把顶面常数 U 也随 z 求导",
+      "把正交积分 ∫<sub>0</sub><sup>a</sup> sin²(nπx/a) dx 算成 a（实际应为 a/2）"
+    ],
+    "answer": 1,
+    "rule": "在 z = c 展开时，系数前面自带因子 <strong>sinh(γc)</strong>，解出 A<sub>nm</sub> 必须把它除到分母！且常数 U 展开后 (1 − cos nπ) 只留奇数项！",
+    "explain": "标准结果为 A<sub>nm</sub> = 16U / [nmπ² sinh(γc)]（n, m 均为奇数）。把 z = c 代入最终解，sinh(γc)/sinh(γc) = 1 恰好还原为常数 U 的二维傅里叶级数，一眼就能验算！",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q22",
+    "no": "22",
+    "module": "静电场核心",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "补充例题 2.12",
+    "q": "【难点攻坚·无限长金属槽分离变量】无限长金属槽两侧壁 x = 0, a 为零电位，槽底 y = 0 为电位 U，槽向上方 y → +∞ 无限延伸。解出 Y″ − (nπ/a)²Y = 0 后，关于 Y(y) 的<strong>关键取舍</strong>是（　）。",
+    "options": [
+      "写成 Y(y) = A<sub>n</sub> e<sup>−nπy/a</sup> + B<sub>n</sub> e<sup>+nπy/a</sup>，由 y → +∞ 时电位有界，必须令 B<sub>n</sub> = 0，只留 e<sup>−nπy/a</sup>",
+      "写成 Y(y) = A<sub>n</sub> sinh(nπy/a) + B<sub>n</sub> cosh(nπy/a) 且两项都保留",
+      "由 y → +∞ 令 A<sub>n</sub> = 0，只留 e<sup>+nπy/a</sup>",
+      "写成 Y(y) = A<sub>n</sub> sin(nπy/a)"
+    ],
+    "answer": 0,
+    "rule": "有限区间用 sinh/cosh；<strong>半无限区间（y → +∞）直接写指数 e<sup>±ky</sup>，用有界条件杀掉增长项 e<sup>+ky</sup></strong>！",
+    "explain": "这是无限域分离变量的黄金步骤：y → +∞ 时 e<sup>+nπy/a</sup> → ∞ 违背物理有界性，因此 B<sub>n</sub> = 0；剩下的 A<sub>n</sub> 由 y = 0 处 U = Σ A<sub>n</sub> sin(nπx/a) 一步定出 A<sub>n</sub> = 4U/(nπ)（n 为奇数）。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q23",
+    "no": "23",
+    "module": "静电场核心",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "核心重点 / 练习选择题 5",
+    "q": "【核心高频·判断矢量场能否作静电场】题目给出四个矢量场，问“哪一个可能是静电场？”。最直接、充要的<strong>第一步判定动作</strong>是（　）。",
+    "options": [
+      "计算 ∇·<strong>E</strong>，看散度是否为 0（误以为静电场无散）",
+      "看矢量场的模长是否为常数",
+      "看各分量是否都为正数",
+      "计算 ∇×<strong>E</strong>，看旋度是否恒为 <strong>0</strong>（静电场是无旋保守场！）"
+    ],
+    "answer": 3,
+    "rule": "静电场是<strong>有散无旋场</strong>：∇·<strong>E</strong> = ρ/ε<sub>0</sub>（一般不为 0！），但 <strong>∇×E ≡ 0</strong> 必成立！",
+    "explain": "超级高频概念坑！静电场有源（电荷），所以它<strong>不是</strong>无散场；但静电场保守无旋，只要验证 ∇×<strong>E</strong> = <strong>0</strong>（如 <strong>E</strong> = x<strong>e</strong><sub>x</sub> + 2y<strong>e</strong><sub>y</sub> + 3z<strong>e</strong><sub>z</sub>，各分量只依赖自身坐标，交叉偏导全为 0）即可秒选！",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q24",
+    "no": "24",
+    "module": "静电场核心",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "核心重点 / 练习判断题 3",
+    "q": "【核心概念·亥姆霍兹唯一性定理】关于“在空间<strong>有限区域</strong>内有一矢量场 <strong>F</strong>，若已知它的散度和旋度，则该矢量场就唯一确定了”这一说法，判断与理由正确的是（　）。",
+    "options": [
+      "正确，散度决定源、旋度决定涡，两者合起来完全确定矢量场",
+      "错误，只需要知道旋度即可，不需要知道散度",
+      "错误，在有限区域内除了散度和旋度外，还必须给定<strong>边界条件</strong>（如边界上的法向或切向分量）才能唯一确定",
+      "错误，任何情况下矢量场都不可能唯一确定"
+    ],
+    "answer": 2,
+    "rule": "有限区域确定矢量场三大件缺一不可：<strong>散度 + 旋度 + 边界条件</strong>（无限大区域则是无穷远处趋于 0 的条件）！",
+    "explain": "这是练习判断题里的经典原题！因为任何满足 ∇·<strong>F</strong><sub>0</sub> = 0 且 ∇×<strong>F</strong><sub>0</sub> = <strong>0</strong> 的调和场（如均匀常场）加到 <strong>F</strong> 上都不会改变散度和旋度，只有边界条件能把它钉死。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q25",
+    "no": "25",
+    "module": "静电场核心",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "核心重点 / 例 2.8",
+    "q": "【符号排雷·平行板极板电位对调】平行板电容器下极板 z = 0、上极板 z = d。若改为<strong>上极板接地（φ = 0）、下极板接 +U</strong>，解拉普拉斯方程 d²φ/dz² = 0 后得到的 φ(z) 与 <strong>E</strong> 分别是（　）。",
+    "options": [
+      "φ(z) = U(1 − z/d)，<strong>E</strong> = +(U/d)<strong>e</strong><sub>z</sub>（由下板高电位指向上板低电位）",
+      "φ(z) = (U/d)z，<strong>E</strong> = −(U/d)<strong>e</strong><sub>z</sub>",
+      "φ(z) = U(1 − z/d)，<strong>E</strong> = −(U/d)<strong>e</strong><sub>z</sub>",
+      "φ(z) = −(U/d)z，<strong>E</strong> = +(U/d)<strong>e</strong><sub>z</sub>"
+    ],
+    "answer": 0,
+    "rule": "先看哪块板电位高：电场永远从高电位板指向低电位板，算完 <strong>E</strong> = −∇φ 立刻用物理方向复核！",
+    "explain": "由 φ(0) = U ⇒ c<sub>2</sub> = U；φ(d) = 0 ⇒ c<sub>1</sub> = −U/d，故 φ(z) = U(1 − z/d)，再取 <strong>E</strong> = −(dφ/dz)<strong>e</strong><sub>z</sub> = +(U/d)<strong>e</strong><sub>z</sub>，正好向上指向接地的上极板。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q26",
+    "no": "26",
+    "module": "静电场核心",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "核心重点 / 练习选择题 3",
+    "q": "【核心重点·静电场基本方程辨析】下面关于静电场基本公式的叙述中，<strong>唯一错误</strong>的一项是（　）。",
+    "options": [
+      "真空中静止点电荷 q 激发的电场为 <strong>E</strong>(<strong>r</strong>) = q<strong>R</strong> / (4πε<sub>0</sub>R³)",
+      "静电场中任意闭合路径环流 ∮<sub>C</sub> <strong>E</strong>·d<strong>l</strong> = 0",
+      "静电场是无散场（∇·<strong>E</strong> = 0 处处成立）",
+      "电位函数 φ 与电场强度 <strong>E</strong> 的关系为 <strong>E</strong> = −∇φ"
+    ],
+    "answer": 2,
+    "rule": "静电场：<strong>无旋有散</strong>（∇×<strong>E</strong> = 0，∇·<strong>E</strong> = ρ/ε）；恒定磁场：<strong>无散有旋</strong>（∇·<strong>B</strong> = 0，∇×<strong>H</strong> = <strong>J</strong>）！",
+    "explain": "千万别把静电场和恒定磁场的“无旋/无散”记混！电荷是静电场的散度源，因此静电场是有散场（仅在无电荷区域 ρ = 0 时散度才为 0）；磁感线闭合无磁单极，恒定磁场才是无散场。",
+    "chapter": "静电场核心"
+  },
+  {
+    "id": "em-q27",
+    "no": "27",
+    "module": "矢量分析",
+    "tag": "符号与漏项",
+    "core": true,
+    "source": "补充例题 1.1 / 习题 1.1",
+    "q": "【符号排雷·矢量叉积】计算 <strong>A</strong>×<strong>B</strong>（如 <strong>A</strong> = 3<strong>e</strong><sub>x</sub> + 4<strong>e</strong><sub>y</sub> + 2<strong>e</strong><sub>z</sub>，<strong>B</strong> = 2<strong>e</strong><sub>x</sub> + 4<strong>e</strong><sub>y</sub> + 7<strong>e</strong><sub>z</sub>）时，按三阶行列式展开，最容易写错符号的是哪个分量？（　）",
+    "options": [
+      "x 分量应加负号：−(A<sub>y</sub>B<sub>z</sub> − A<sub>z</sub>B<sub>y</sub>)",
+      "y 分量自带负号：−(A<sub>x</sub>B<sub>z</sub> − A<sub>z</sub>B<sub>x</sub>) = A<sub>z</sub>B<sub>x</sub> − A<sub>x</sub>B<sub>z</sub>（本题为 2×2 − 3×7 = −17）",
+      "z 分量应加负号：−(A<sub>x</sub>B<sub>y</sub> − A<sub>y</sub>B<sub>x</sub>)",
+      "三个分量全部取正号相加"
+    ],
+    "answer": 1,
+    "rule": "行列式展开口诀“<strong>正、负、正</strong>”：e<sub>y</sub> 前面的负号一丢，整题叉积立刻错！",
+    "explain": "<strong>e</strong><sub>y</sub> 的代数余子式带 (−1)<sup>1+2</sup> = −1，所以是 −(3×7 − 2×2) = −17，写成 +17 是矢量代数头号失分点。",
+    "chapter": "矢量分析"
+  },
+  {
+    "id": "em-q28",
+    "no": "28",
+    "module": "矢量分析",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "补充例题 1.5 / 习题 1.20",
+    "q": "【关键下一步·方向导数】求标量场 u(x, y, z) 在点 A 处沿方向 <strong>l</strong> = 2<strong>e</strong><sub>x</sub> + <strong>e</strong><sub>y</sub> + 2<strong>e</strong><sub>z</sub> 的方向导数，已算出梯度 ∇u|<sub>A</sub>。<strong>下一步</strong>绝不能漏掉的操作是（　）。",
+    "options": [
+      "直接用 ∇u|<sub>A</sub> · <strong>l</strong> 计算点积",
+      "先将梯度 ∇u|<sub>A</sub> 单位化，再与 <strong>l</strong> 点乘",
+      "计算叉积 ∇u|<sub>A</sub> × <strong>l</strong>，结果是一个矢量",
+      "先将 <strong>l</strong> 单位化：<strong>e</strong><sub>l</sub> = <strong>l</strong> / |<strong>l</strong>| = (2, 1, 2)/3，再算点积 ∇u|<sub>A</sub> · <strong>e</strong><sub>l</sub>"
+    ],
+    "answer": 3,
+    "rule": "方向导数 = 梯度 · <strong>单位方向矢量</strong>（∂u/∂l = ∇u · <strong>e</strong><sub>l</sub>），且结果是一个标量！忘记把 <strong>l</strong> 除以 |<strong>l</strong>| 会放大 |<strong>l</strong>| 倍！",
+    "explain": "方向导数只依赖方向不依赖 <strong>l</strong> 的长度，因此必须先把 <strong>l</strong> 除以模长 |<strong>l</strong>| = √(2²+1²+2²) = 3；而梯度 ∇u 本身代表最大变化率，绝不能把梯度单位化！",
+    "chapter": "矢量分析"
+  },
+  {
+    "id": "em-q29",
+    "no": "29",
+    "module": "矢量分析",
+    "tag": "符号与漏项",
+    "core": false,
+    "source": "补充例题 1.3",
+    "q": "【符号排雷·立方体逐面通量】验证单位立方体（0 ≤ x, y, z ≤ 1）表面的高斯散度定理，需要逐面计算 ∮ <strong>A</strong>·d<strong>S</strong>。关于六个面的外法线矢量 <strong>n</strong>，正确的是（　）。",
+    "options": [
+      "x = 0 和 x = 1 两个面的外法线都是 +<strong>e</strong><sub>x</sub>",
+      "x = 1、y = 1、z = 1 面分别取 +<strong>e</strong><sub>x</sub>, +<strong>e</strong><sub>y</sub>, +<strong>e</strong><sub>z</sub>；而 x = 0、y = 0、z = 0 面必须取 <strong>−e<sub>x</sub>, −e<sub>y</sub>, −e<sub>z</sub></strong>",
+      "六个面统一取坐标轴正向（+<strong>e</strong><sub>x</sub>, +<strong>e</strong><sub>y</sub>, +<strong>e</strong><sub>z</sub>）",
+      "外法线方向由矢量场 <strong>A</strong> 的方向决定"
+    ],
+    "answer": 1,
+    "rule": "闭合曲面的法线永远“<strong>由内指向外</strong>”：坐标较小的底面/背面外法线带负号！",
+    "explain": "如果 x = 0 面上 A<sub>x</sub> 不为零却漏写负号，逐面通量之和就会和高斯散度定理 ∫(∇·<strong>A</strong>) dV 对不上。写每个面积分前先标出外法线 <strong>n</strong> 是最稳习惯。",
+    "chapter": "矢量分析"
+  },
+  {
+    "id": "em-q30",
+    "no": "30",
+    "module": "矢量分析",
+    "tag": "符号与漏项",
+    "core": false,
+    "source": "补充习题 1.12",
+    "q": "【符号与漏项·球面通量积分】计算半径 R = 5 的球面上通量 ∮<sub>S</sub> (3 sin θ <strong>e</strong><sub>r</sub>) · d<strong>S</strong> 时，球面面元 d<strong>S</strong> 及积分上下限应写为（　）。",
+    "options": [
+      "d<strong>S</strong> = <strong>e</strong><sub>r</sub> R² sin θ dθ dφ，θ ∈ [0, π]，φ ∈ [0, 2π]",
+      "d<strong>S</strong> = <strong>e</strong><sub>r</sub> R² dθ dφ，θ ∈ [0, π]，φ ∈ [0, 2π]",
+      "d<strong>S</strong> = <strong>e</strong><sub>r</sub> R² sin θ dθ dφ，θ ∈ [0, 2π]，φ ∈ [0, π]",
+      "d<strong>S</strong> = <strong>e</strong><sub>r</sub> R dθ dφ，θ ∈ [0, π]，φ ∈ [0, 2π]"
+    ],
+    "answer": 0,
+    "rule": "球面面元必带 <strong>R² sin θ dθ dφ</strong>；且极角 θ 只积 0→π，方位角 φ 才积 0→2π！",
+    "explain": "本题 (3 sin θ)·(R² sin θ) = 75 sin²θ，对 φ 积出 2π，对 θ 在 [0, π] 积 sin²θ 得 π/2，总通量 = 75 × 2π × (π/2) = 75π²。漏掉面元里的 sin θ 会少一次幂！",
+    "chapter": "矢量分析"
+  },
+  {
+    "id": "em-q31",
+    "no": "31",
+    "module": "矢量分析",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "核心重点 / 练习选择题 1 & 习题 1.25",
+    "q": "【核心重点·矢量恒等式与坐标散度】下面两件事最容易搞混：① 恒成立的矢量恒等式；② 圆柱坐标散度公式。<strong>完全正确</strong>的是（　）。",
+    "options": [
+      "<strong>A</strong>×<strong>B</strong> = <strong>B</strong>×<strong>A</strong>；圆柱散度不含 1/r 因子",
+      "∇×(∇×<strong>A</strong>) ≡ <strong>0</strong>；圆柱散度 ∇·<strong>B</strong> = ∂B<sub>r</sub>/∂r + ∂B<sub>φ</sub>/∂φ + ∂B<sub>z</sub>/∂z",
+      "∇·(∇φ) ≡ 0；圆柱散度 ∇·<strong>B</strong> = (1/r) ∂B<sub>r</sub>/∂r + (1/r) ∂B<sub>φ</sub>/∂φ + ∂B<sub>z</sub>/∂z",
+      "∇×(∇φ) ≡ <strong>0</strong>（梯度场必无旋）；圆柱散度 ∇·<strong>B</strong> = (1/r) ∂(rB<sub>r</sub>)/∂r + (1/r) ∂B<sub>φ</sub>/∂φ + ∂B<sub>z</sub>/∂z"
+    ],
+    "answer": 3,
+    "rule": "两大零恒等式：<strong>∇×(∇φ) ≡ 0</strong>（梯度的旋度为 0）与 <strong>∇·(∇×A) ≡ 0</strong>（旋度的散度为 0）；圆柱散度第一项先把 B<sub>r</sub> 乘 r 再求导！",
+    "explain": "记住“梯旋零、旋散零”！另外圆柱坐标下 ∇·<strong>B</strong> 绝不是直接 ∂B<sub>r</sub>/∂r：例如 B<sub>r</sub> = 2 sin φ 看似与 r 无关，但 (1/r)∂(r·2 sin φ)/∂r = (2 sin φ)/r ≠ 0！",
+    "chapter": "矢量分析"
+  },
+  {
+    "id": "em-q32",
+    "no": "32",
+    "module": "矢量分析",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "核心重点 / 练习计算题 10",
+    "q": "【核心高频·待定系数使矢量场无旋】已知 <strong>A</strong> = (x² + axz)<strong>e</strong><sub>x</sub> + (y² + bxy)<strong>e</strong><sub>y</sub> + (z² + cyz)<strong>e</strong><sub>z</sub>，要确定使 <strong>A</strong> 为无旋场的 a, b, c 值，最稳的操作是（　）。",
+    "options": [
+      "令 ∇·<strong>A</strong> = 0，解出一个关于 a, b, c 的方程",
+      "令 <strong>A</strong> 在原点处为 <strong>0</strong> 即可",
+      "展开 ∇×<strong>A</strong> 的三个分量分别令其恒为 0：∂A<sub>z</sub>/∂y − ∂A<sub>y</sub>/∂z = cz = 0，∂A<sub>x</sub>/∂z − ∂A<sub>z</sub>/∂x = ax = 0，∂A<sub>y</sub>/∂x − ∂A<sub>x</sub>/∂y = by = 0 ⇒ a = b = c = 0",
+      "只让 (∇×<strong>A</strong>)<sub>z</sub> = 0 即可判定无旋"
+    ],
+    "answer": 2,
+    "rule": "“无旋场” ⇔ <strong>∇×A ≡ 0</strong>（三个分量对任意 x, y, z 同时恒为零），逐项列三个偏导等式即可秒解！",
+    "explain": "本题三对交叉偏导恰好分别只含 c、a、b，必须对空间任意 (x, y, z) 恒成立，因此 a = b = c = 0。切忌把“无旋”错算成“无散”！",
+    "chapter": "矢量分析"
+  },
+  {
+    "id": "em-q33",
+    "no": "33",
+    "module": "恒定磁场与电流",
+    "tag": "难点攻坚",
+    "core": true,
+    "source": "补充例题 2.14",
+    "q": "【难点攻坚·载流圆柱导体内磁场】半径为 a 的无限长直导体通有<strong>均匀分布</strong>电流 I。用安培环路定理求<strong>导体内部 r ≤ a</strong> 处磁场时，半径 r 的圆形环路所包围电流 I<sub>enc</sub> 应为（　）。",
+    "options": [
+      "I<sub>enc</sub> = I · (r² / a²)（按截面积 πr²/(πa²) 比例），得 B<sub>φ</sub> = μ<sub>0</sub>Ir / (2πa²)",
+      "I<sub>enc</sub> = I · (r / a)（按半径一次方比例）",
+      "I<sub>enc</sub> = I（包围全部电流）",
+      "I<sub>enc</sub> = 0（实心均匀载流导体内部无磁场）"
+    ],
+    "answer": 0,
+    "rule": "实心均匀载流：内部包围电流按<strong>面积比 r²/a²</strong>；若题目说“空心/表面电流”，内部才是 I<sub>enc</sub> = 0！",
+    "explain": "审题必看“均匀分布”还是“表面分布”！均匀分布时电流密度 J = I/(πa²)，半径 r 内电流 = J·πr² = I(r²/a²)，且 r = a 处内外场 B<sub>φ</sub> = μ<sub>0</sub>I/(2πa) 连续。",
+    "chapter": "恒定磁场与电流"
+  },
+  {
+    "id": "em-q34",
+    "no": "34",
+    "module": "恒定磁场与电流",
+    "tag": "难点攻坚",
+    "core": false,
+    "source": "补充例题 2.17",
+    "q": "【难点攻坚·同轴线外导体内部磁场】同轴线内导体通电流 +I（半径 a），厚外导体（内径 b、外径 c）回流电流 −I（均匀分布）。求<strong>外导体内部 b ≤ r ≤ c</strong> 的 H<sub>3</sub>(r) 时，包围净电流 I<sub>enc</sub> 应写为（　）。",
+    "options": [
+      "I<sub>enc</sub> = I（直接套用导体间公式 H = I/(2πr)）",
+      "I<sub>enc</sub> = I · (r² − b²)/(c² − b²)",
+      "I<sub>enc</sub> = I − I · (r² − b²)/(c² − b²) = I · (c² − r²)/(c² − b²)（随 r 增大从 I 线性递减至 0）",
+      "I<sub>enc</sub> = 0（外导体内部磁场处处为零）"
+    ],
+    "answer": 2,
+    "rule": "外导体内净电流 = 内导体 +I 减去环路已包进来的外导体回流 −I·[(r²−b²)/(c²−b²)]，检查端点：r = b 为 I，r = c 为 0！",
+    "explain": "直接套 H = I/(2πr) 是同轴线磁能题最常见的失分点！记住用两个端点秒验：r = b 时回到 I，r = c 时总电流正负抵消恰好为 0。",
+    "chapter": "恒定磁场与电流"
+  },
+  {
+    "id": "em-q35",
+    "no": "35",
+    "module": "恒定磁场与电流",
+    "tag": "公式辨析",
+    "core": false,
+    "source": "补充例题 2.16",
+    "q": "【公式辨析·开气隙环形铁芯螺线管】环形铁芯（半径 R、磁导率 μ、绕 N 匝通电流 I）开一个长度为 t 的小气隙。关于铁芯内与气隙内的 B 和 H，<strong>关键第一步</strong>是（　）。",
+    "options": [
+      "直接套用无气隙公式 H<sub>i</sub> = H<sub>g</sub> = NI/(2πR)",
+      "铁芯与气隙界面法向 <strong>B 连续</strong>（B<sub>i</sub> = B<sub>g</sub> = B），但 <strong>H 不连续</strong>（H<sub>i</sub> = B/μ，H<sub>g</sub> = B/μ<sub>0</sub>），再列安培环路 H<sub>i</sub>(2πR − t) + H<sub>g</sub>t = NI",
+      "法向 H 连续（H<sub>i</sub> = H<sub>g</sub>），但 B 不连续",
+      "气隙很短，可以直接忽略 H<sub>g</sub>t 这一项"
+    ],
+    "answer": 1,
+    "rule": "磁路气隙铁律：<strong>B 连续、H 跳变</strong>（H<sub>g</sub> = (μ/μ<sub>0</sub>)H<sub>i</sub> ≫ H<sub>i</sub>），气隙虽短却承担绝大部分磁压降，绝不能忽略！",
+    "explain": "把 H<sub>i</sub> = B/μ、H<sub>g</sub> = B/μ<sub>0</sub> 代入安培环路，得 B[(2πR − t)/μ + t/μ<sub>0</sub>] = NI。因为 μ ≫ μ<sub>0</sub>，t/μ<sub>0</sub> 往往远大于铁芯磁阻，直接把 B 拉低很多。",
+    "chapter": "恒定磁场与电流"
+  },
+  {
+    "id": "em-q36",
+    "no": "36",
+    "module": "恒定磁场与电流",
+    "tag": "符号与漏项",
+    "core": false,
+    "source": "补充例题 2.3",
+    "q": "【符号排雷·有限长直电流毕奥–萨伐尔定律】有限长直导线通电流 I（沿 +z 轴），用毕奥–萨伐尔定律推导得 B = [μ<sub>0</sub>I/(4πr)](sin α<sub>1</sub> − sin α<sub>2</sub>)<strong>e</strong><sub>φ</sub>（α 为 <strong>R</strong> 与垂线夹角）。当导线变为无限长时，α<sub>1</sub>, α<sub>2</sub> 应取（　）。",
+    "options": [
+      "α<sub>1</sub> = π/2，α<sub>2</sub> = +π/2（算得 B = 0）",
+      "B 的方向沿径向 <strong>e</strong><sub>r</sub>",
+      "α<sub>1</sub> = 0，α<sub>2</sub> = π",
+      "α<sub>1</sub> = π/2，α<sub>2</sub> = −π/2，代入得 sin(π/2) − sin(−π/2) = 2 ⇒ B = μ<sub>0</sub>I / (2πr)"
+    ],
+    "answer": 3,
+    "rule": "以垂线为基准：下端在垂线下方为正角 α<sub>1</sub> = +π/2，上端在垂线上方为负角 α<sub>2</sub> = −π/2，两者相减得 2；方向用右手螺旋定则秒验！",
+    "explain": "记住无限长直导线结果 μ<sub>0</sub>I/(2πr) 可以反过来检验有限长公式里的加减号：必须是 sin α<sub>1</sub> − sin α<sub>2</sub>（或两锐角之和 sin|α<sub>1</sub>| + sin|α<sub>2</sub>|）才对。",
+    "chapter": "恒定磁场与电流"
+  },
+  {
+    "id": "em-q37",
+    "no": "37",
+    "module": "恒定磁场与电流",
+    "tag": "关键下一步",
+    "core": true,
+    "source": "核心重点 / 练习计算题 9",
+    "q": "【核心高频·同轴线漏电导 G】同轴线内径 a、外径 b，中间媒质电导率 σ，加电压 U。已求得电场 E<sub>r</sub> = U/[r ln(b/a)]。<strong>下一步</strong>求单位长度漏电导 G 的最快最稳路径是（　）。",
+    "options": [
+      "直接把面积取成 π(b² − a²)，得 G = σπ(b² − a²)",
+      "由 <strong>J</strong> = σ<strong>E</strong> 算出通过半径 r 柱面的总电流 I = J<sub>r</sub>·2πr = 2πσU / ln(b/a)，再得 G = I/U = 2πσ / ln(b/a)（或直接由静电场比拟 C ↔ G、ε ↔ σ 秒写）",
+      "漏电导只与电压 U 成正比，G = σU / ln(b/a)",
+      "用并联公式 G = σ(b − a)/(2π)"
+    ],
+    "answer": 1,
+    "rule": "静电场 ↔ 恒定电场黄金比拟：<strong>ε ↔ σ，C ↔ G</strong>！同轴线 C = 2πε/ln(b/a) ⇒ 漏电导直接秒写 G = 2πσ/ln(b/a)！",
+    "explain": "用 J<sub>r</sub>·2πr 算总电流时 r 恰好消掉（说明各同轴柱面电流守恒），同时用 C/ε = G/σ 1 秒就能交叉验算，考试零失误！",
+    "chapter": "恒定磁场与电流"
+  },
+  {
+    "id": "em-q38",
+    "no": "38",
+    "module": "时变场基础",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "核心重点 / 练习选择题 4",
+    "q": "【核心重点·麦克斯韦方程组排雷】关于麦克斯韦方程组的积分形式，下面哪一项是<strong>错误</strong>的？（　）",
+    "options": [
+      "∮<sub>S</sub> <strong>D</strong>·d<strong>S</strong> = q / ε",
+      "∮<sub>C</sub> <strong>E</strong>·d<strong>l</strong> = − ∫<sub>S</sub> (∂<strong>B</strong>/∂t)·d<strong>S</strong>",
+      "∮<sub>S</sub> <strong>B</strong>·d<strong>S</strong> = 0",
+      "∮<sub>C</sub> <strong>H</strong>·d<strong>l</strong> = ∫<sub>S</sub> (<strong>J</strong> + ∂<strong>D</strong>/∂t)·d<strong>S</strong>"
+    ],
+    "answer": 0,
+    "rule": "<strong>D</strong> 已经乘过 ε 了！所以 ∮<sub>S</sub> <strong>D</strong>·d<strong>S</strong> = <strong>q</strong>（不含 1/ε）；只有 ∮<sub>S</sub> <strong>E</strong>·d<strong>S</strong> 才等于 q/ε<sub>0</sub>！",
+    "explain": "这是练习选择题第 4 题的高频经典坑！D = εE，如果用 <strong>D</strong> 写高斯定理却还在右边多除以 ε，就等于重复除了两次介电常数。",
+    "chapter": "时变场基础"
+  },
+  {
+    "id": "em-q39",
+    "no": "39",
+    "module": "时变场基础",
+    "tag": "符号与漏项",
+    "core": false,
+    "source": "补充例题 3.1",
+    "q": "【难点攻坚·时变磁场中旋转线圈】矩形线圈（面积 S = hw）置于时变磁场 B = B<sub>0</sub> sin ωt 中，同时以角速度 ω 旋转（夹角 α = ωt）。求感应电动势 ε = −dΦ/dt 时，关键一步是（　）。",
+    "options": [
+      "把 cos α 当作常数，只对 sin ωt 求导得 −ωB<sub>0</sub>hw cos ωt cos α",
+      "感应电动势频率仍为 ω，且与旋转无关",
+      "忽略负号，写成 ε = +dΦ/dt",
+      "先化简 Φ = B<sub>0</sub>hw sin ωt cos ωt = (1/2)B<sub>0</sub>hw sin(2ωt)，再求导得 ε = −ωB<sub>0</sub>hw cos(2ωt)（频率变为 2ω！）"
+    ],
+    "answer": 3,
+    "rule": "磁场和角度同时随时间变化 ⇒ 磁通含 sin ωt · cos ωt = <strong>(1/2) sin 2ωt</strong>，求导后电动势频率翻倍为 <strong>2ω</strong>，且别忘楞次负号！",
+    "explain": "同时存在感生与动生电动势时，最不易错的算法就是先写出总磁通 Φ(t) = <strong>B</strong>(t)·<strong>S</strong>(t)，再用倍角公式合并后一次性对 t 求导。",
+    "chapter": "时变场基础"
+  },
+  {
+    "id": "em-q40",
+    "no": "40",
+    "module": "时变场基础",
+    "tag": "公式辨析",
+    "core": true,
+    "source": "补充例题 3.2–3.3 / 练习选择题 7",
+    "q": "【公式辨析·位移电流与媒质判据】关于位移电流密度 <strong>J</strong><sub>d</sub> = ∂<strong>D</strong>/∂t 以及正弦场中传导电流与位移电流之比 J<sub>cm</sub>/J<sub>dm</sub> = σ/(ωε)，下列说法<strong>完全正确</strong>的是（　）。",
+    "options": [
+      "当 σ/(ωε) ≫ 1 时媒质表现为介质特性；当 σ/(ωε) ≪ 1 时表现为导体特性",
+      "位移电流方向与导线中的传导电流方向相反",
+      "当 σ/(ωε) ≫ 1 时传导电流占主导（良导体特性）；当 σ/(ωε) ≪ 1 时位移电流占主导（介质特性），且平行板间位移电流 i<sub>d</sub> 等于导线传导电流 i",
+      "位移电流比值与频率 ω 无关"
+    ],
+    "answer": 2,
+    "rule": "分子是 σ（传导）、分母是 ωε（位移）：比值 ≫ 1 导体占优，比值 ≪ 1 介质占优！全电流 i = i<sub>d</sub> 方向连续！",
+    "explain": "看分子分母物理意义就能 100% 不记反：σ 越大越导电，ωε 越大位移电流越大。平行板电容器外加交流电时，i = dq/dt = (ε<sub>0</sub>S/d)(dU/dt) = J<sub>d</sub>S = i<sub>d</sub>，全电流严格连续。",
+    "chapter": "时变场基础"
+  }
+];
 const STORE_KEY = "qa_revealed_v4";
 const MASTERY_KEY = "qa_mastery_v2";
 const MCQ_KEY = "qa_mcq_v2";
@@ -2962,6 +3777,7 @@ const PREF_KEY = "qa_prefs_v1";
 const CHAPTER_ORDER = {
   ode: ["第1章", "第2章", "第3章"],
   ode_mcq: ["第1章", "第2章"],
+  em_mcq: ["静电场核心", "矢量分析", "恒定磁场与电流", "时变场基础"],
   ckt: ["第1·2章", "第2章", "第3章", "第4章", "第5章", "第6章", "第7章"],
   em: ["第1章 矢量分析", "第2章 静电场与边界", "第3章 恒定场"]
 };
@@ -2977,6 +3793,21 @@ const MCQ_FILTERS = [
   { key: "dim:通解结构", label: "通解结构" },
   { key: "dim:易错排雷", label: "易错排雷" }
 ];
+function mcqFilters(){
+  const bank = mcqBank() || [];
+  const list = [
+    { key: "all", label: "全部" },
+    { key: "wrong", label: "❌ 做错的" },
+    { key: "unanswered", label: "未作答" },
+    { key: "correct", label: "✅ 做对的" }
+  ];
+  if(bank.some(q => q.core)) list.push({ key: "core", label: "🔥 考试核心重点" });
+  const dims = [];
+  bank.forEach(q => { if(q.tag && !dims.includes(q.tag)) dims.push(q.tag); });
+  dims.forEach(t => list.push({ key: "dim:" + t, label: t }));
+  return list;
+}
+
 const MASTERY_FILTERS = [
   { key: "all", label: "全部" },
   { key: "todo", label: "待巩固（不会+模糊）" },
@@ -3009,9 +3840,10 @@ let resetConfirmTimer = null;
 function savePrefs(){
   saveJSON(PREF_KEY, { lib: activeLib, view: viewMode });
 }
-function isMcqMode(){ return activeLib === "ode_mcq"; }
+function mcqBank(){ return activeLib === "ode_mcq" ? ODE_MCQS : (activeLib === "em_mcq" ? EM_MCQS : null); }
+function isMcqMode(){ return mcqBank() !== null; }
 function libQuestions(){
-  if(isMcqMode()) return ODE_MCQS;
+  if(isMcqMode()) return mcqBank();
   return QUESTIONS.filter(q => q.lib === activeLib);
 }
 function matchesMastery(q, filterKey){
@@ -3022,6 +3854,7 @@ function matchesMastery(q, filterKey){
     if(filterKey === "wrong") return answered && picked !== q.answer;
     if(filterKey === "correct") return answered && picked === q.answer;
     if(filterKey === "unanswered") return !answered;
+    if(filterKey === "core") return !!q.core;
     if(filterKey.startsWith("dim:")) return q.tag === filterKey.slice(4);
     return true;
   }
@@ -3036,7 +3869,7 @@ function matchesMastery(q, filterKey){
 }
 function matchesSearch(q, kw){
   if(!kw) return true;
-  const extra = isMcqMode() ? ((q.tag || "") + " " + (q.options || []).join(" ") + " " + (q.rule || "")) : ((q.title || "") + " " + (q.type || ""));
+  const extra = isMcqMode() ? ((q.tag || "") + " " + (q.options || []).join(" ") + " " + (q.rule || "") + " " + (q.explain || "")) : ((q.title || "") + " " + (q.type || ""));
   const hay = (q.no + " " + q.chapter + " " + extra + " " + q.q).replace(/<[^>]+>/g, " ").toLowerCase();
   return kw.split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
 }
@@ -3050,7 +3883,7 @@ function filteredQuestions(){
 }
 function chaptersFor(lib){
   const seen = [];
-  const srcList = lib === "ode_mcq" ? ODE_MCQS : QUESTIONS.filter(q => q.lib === lib);
+  const srcList = (lib === "ode_mcq" || lib === "em_mcq") ? (lib === "ode_mcq" ? ODE_MCQS : EM_MCQS) : QUESTIONS.filter(q => q.lib === lib);
   srcList.forEach(q => {
     if(!seen.includes(q.chapter)) seen.push(q.chapter);
   });
@@ -3073,6 +3906,7 @@ function renderLibTabs(){
   document.getElementById("heroOdeMcq").hidden = activeLib !== "ode_mcq";
   document.getElementById("heroCkt").hidden = activeLib !== "ckt";
   document.getElementById("heroEm").hidden = activeLib !== "em";
+  document.getElementById("heroEmMcq").hidden = activeLib !== "em_mcq";
   document.getElementById("listHeading").textContent = viewMode === "single" ? "单题专注模式" : "题目列表";
 }
 
@@ -3100,7 +3934,7 @@ function renderChips(){
 function renderMasteryChips(){
   const qs = libQuestions().filter(q => activeChapter === "全部" || q.chapter === activeChapter);
   const el = document.getElementById("masteryChips");
-  const filters = isMcqMode() ? MCQ_FILTERS : MASTERY_FILTERS;
+  const filters = isMcqMode() ? mcqFilters() : MASTERY_FILTERS;
   el.innerHTML = filters.map(f => {
     const n = qs.filter(q => matchesMastery(q, f.key)).length;
     return '<button type="button" class="chip" data-mf="' + f.key + '" aria-pressed="' + (f.key === activeMastery) + '">' + f.label + ' <span class="count">' + n + '</span></button>';
@@ -3159,6 +3993,7 @@ function mcqCard(q){
       '<span class="qa-no">M' + q.no + '</span>' +
       '<span class="qa-ch">' + q.chapter + '</span>' +
       '<span class="mcq-dim-tag">' + q.tag + '</span>' +
+      (q.core ? '<span class="mcq-dim-tag" style="background:#fef3c7;color:#92400e">🔥 核心</span>' : '') +
       pill +
     '</div>' +
     '<div class="qa-q"><p class="stem">' + q.q + '</p></div>' +
@@ -3271,7 +4106,7 @@ function bindCardEvents(root){
       revealed[id] = true;
       saveJSON(MCQ_KEY, mcqAns);
       saveJSON(STORE_KEY, revealed);
-      const q = ODE_MCQS.find(x => x.id === id);
+      const q = mcqBank().find(x => x.id === id);
       if(q){
         const card = btn.closest(".qa-item");
         if(card){
