@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工程数学 ODE · 电路原理 · 大题刷题网站</title>
+<title>工程数学 ODE · 电路原理 · 工程电磁场 · 大题刷题网站</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231558d6'/%3E%3Ccircle cx='20' cy='20' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M20 7v26M7 20h26' stroke='white' stroke-width='1' opacity='.45'/%3E%3Ccircle cx='20' cy='20' r='2' fill='white'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -193,6 +193,17 @@
   .kbd-hint{text-align:center;font-size:11.5px;color:#8ea1b4;margin:22px 0 0;font-family:var(--mono)}
   .foot{text-align:center;font-size:11px;color:#9eb0c0;margin:8px 0 0}
 
+  /* search & floating back-to-top */
+  .search-row{display:flex;align-items:center;gap:8px;margin-top:14px}
+  .search-input{flex:1;min-width:0;padding:9px 13px;border-radius:11px;border:1px solid var(--line);background:#fbfdff;font-family:inherit;font-size:13px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  .search-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,88,214,.12);background:#fff}
+  .search-clear{padding:8px 12px;font-size:12px}
+  .search-clear[hidden]{display:none !important}
+  .linkbtn.is-confirm{color:#a9342a;background:#fdeceb;border:1px solid #efb6b0;font-weight:700}
+  .back-top{position:fixed;right:20px;bottom:22px;z-index:50;padding:10px 14px;border-radius:999px;border:1px solid #cbd5e1;background:rgba(255,255,255,.94);color:var(--ink);font-size:12.5px;font-weight:700;box-shadow:0 10px 26px -12px rgba(15,35,56,.45);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .18s,transform .18s,border-color .15s}
+  .back-top.is-visible{opacity:1;pointer-events:auto;transform:none}
+  .back-top:hover{border-color:var(--blue);color:var(--blue)}
+
   /* modal */
   .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.62);backdrop-filter:blur(3px);padding:20px}
   .modal.open{display:flex}
@@ -213,7 +224,7 @@
   }
   @media print{
     body{background:#fff}
-    body::before,.top-switch-row,.control-panel,.qa-foot,.rate-bar,.kbd-hint,.foot,.zoom-badge,.single-nav{display:none !important}
+    body::before,.top-switch-row,.control-panel,.qa-foot,.rate-bar,.kbd-hint,.foot,.zoom-badge,.single-nav,.back-top{display:none !important}
     .shell{width:100%;padding:0}
     .panel{box-shadow:none;border:0;padding:0}
     .qa-item{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid;page-break-inside:avoid;margin-bottom:14px}
@@ -233,18 +244,19 @@
         </svg>
       </div>
       <div class="brand-text">
-        <strong>工程数学 ODE · 电路原理 刷题网站</strong>
-        <span>ODE &amp; Circuit Principles · 48 Big Questions</span>
+        <strong>工程数学 · 电路原理 · 工程电磁场 刷题网站</strong>
+        <span>ODE &amp; Circuit &amp; Electromagnetics · 69 Big Questions</span>
       </div>
     </div>
-    <div class="top-meta">ODE 24 大题 · 电路原理 24 大题（优化版）</div>
+    <div class="top-meta">ODE 24 · 电路 32 · 电磁场 13（优化版）</div>
   </header>
 
   <section class="screen" id="screen-home">
     <div class="top-switch-row">
       <nav class="lib-tabs" id="libTabs" aria-label="题库切换">
         <button type="button" class="lib-tab is-active" data-lib="ode">工程数学 ODE <span class="tnum">24 大题</span></button>
-        <button type="button" class="lib-tab" data-lib="ckt">电路原理 <span class="tnum">24 大题</span></button>
+        <button type="button" class="lib-tab" data-lib="ckt">电路原理 <span class="tnum">32 大题</span></button>
+        <button type="button" class="lib-tab" data-lib="em">工程电磁场 <span class="tnum">13 大题</span></button>
       </nav>
       <nav class="lib-tabs" id="viewTabs" aria-label="视图切换">
         <button type="button" class="lib-tab is-active" data-view="list">列表浏览</button>
@@ -269,13 +281,27 @@
     <div id="heroCkt" class="lib-hero" hidden>
       <div class="hero">
         <p class="eyebrow">电路原理 · 第 1–8 章 考前复习</p>
-        <h1>把 24 道电路大题，<br>练成 <em>解题手感</em></h1>
-        <p class="lead">完整覆盖第 1–8 章 22 道核心母题考点并新增 2 道综合设计大题（全新换数与参数），全部配备统一规范的矢量电路图（题干图零剧透，波特图/谐振曲线/功率三角形置于解析区）。点击任意电路图可放大查看细节。</p>
+        <h1>把 32 道电路大题，<br>练成 <em>解题手感</em></h1>
+        <p class="lead">完整覆盖第 1–8 章核心母题与高频盲区补充集（共 32 题，全新换数与参数、零原题重合），含桥式网络、第 4 章拉普拉斯反变换、并联 RLC 自然响应与谐振、交流共轭匹配、波特图反推等，全部配备规范矢量电路图（题干图零剧透，解析区配曲线/功率图）。点击任意电路图可放大查看细节。</p>
         <div class="stats">
-          <span class="stat"><b>24</b><span>道大题</span></span>
+          <span class="stat"><b>32</b><span>道大题</span></span>
           <span class="stat"><b>8</b><span>个章节</span></span>
           <span class="stat"><b>矢量</b><span>无剧透电路图</span></span>
           <span class="stat"><b>解析</b><span>配曲线/功率图</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="heroEm" class="lib-hero" hidden>
+      <div class="hero">
+        <p class="eyebrow">工程电磁场 · 第 1–3 章 考前复习</p>
+        <h1>把 13 道电磁场大题，<br>练成 <em>解题手感</em></h1>
+        <p class="lead">聚焦考纲范围内的第 1–3 章（已剔除电磁波内容），严格对标《工程电磁场练习参考题》矢量分析、静电场、边界条件及恒定场核心考点全新变式命制，涵盖高斯定理、泊松/拉普拉斯方程、复合介质电容、漏电导与界面电荷、安培环路定律等。12 道物理几何题均配备零剧透矢量图，点击可放大查看。</p>
+        <div class="stats">
+          <span class="stat"><b>13</b><span>道大题</span></span>
+          <span class="stat"><b>3</b><span>个模块</span></span>
+          <span class="stat"><b>12</b><span>张矢量示意图</span></span>
+          <span class="stat"><b>变式</b><span>零原题重合</span></span>
         </div>
       </div>
     </div>
@@ -288,12 +314,17 @@
       <div class="essay-actions">
         <button type="button" class="btn btn-primary" id="showAllBtn">全部显示解析</button>
         <button type="button" class="btn btn-ghost" id="hideAllBtn">全部隐藏解析（自测）</button>
+        <button type="button" class="btn btn-ghost" id="randomBtn">随机抽题自测</button>
         <button type="button" class="btn btn-ghost" id="printBtn">打印 / 导出 PDF</button>
         <button type="button" class="linkbtn" id="resetBtn">清空本库记录</button>
       </div>
       <div class="progress-line">
         <span id="progressText">已查看 0 / 24 · 已掌握 0 / 24</span>
         <span class="progress-track"><i class="progress-fill" id="progressFill" style="width:0%"></i></span>
+      </div>
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="关键词快搜当前题库（如：戴维南、波特、高斯、拉普拉斯、泊松…）" aria-label="关键词搜索题目">
+        <button type="button" class="btn btn-ghost search-clear" id="searchClearBtn" hidden>清除</button>
       </div>
 
       <div class="panel-head" style="margin-top:18px">
@@ -332,10 +363,12 @@
     </div>
 
     <p class="kbd-hint">提示：解析默认隐藏，点击电路图可放大；当前题库、视图模式、查看状态与自评结果自动保存在本机浏览器</p>
-    <p class="foot">依据《工程数学 1–3 章 ODE 考前精解》与《电路原理 重点刷题集 / 第 7–8 章补全刷题集》考点全新命制，仅供期末复习使用</p>
+    <p class="foot">依据《工程数学 1–3 章 ODE》《电路原理 重点/补全/讲义高频集》与《工程电磁场练习参考题》考点全新变式命制，仅供期末复习使用</p>
   </section>
 
 </div>
+
+<button type="button" class="back-top" id="backToTop" aria-label="返回顶部">↑ 顶部</button>
 
 <div class="modal" id="figModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
@@ -1178,7 +1211,7 @@ const QUESTIONS = [
     "id": "ckt-07",
     "new": false,
     "exp_html": "<li>考点：直流稳态等效、储能公式。</li><li>得分要点：稳态等效 2 分；i<sub>L</sub> 2 分；W<sub>L</sub> 2 分；v<sub>C</sub> 2 分；W<sub>C</sub> 2 分。</li><li>认知层次说明：L3 应用，要求用直流稳态等效计算电流、电压与储能。</li><li>常见失分点：直流稳态：电容变断路，电感变导线；W<sub>L</sub> = ½Li²、W<sub>C</sub> = ½Cv²。</li>",
-    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 468 214\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题7 直流稳态电容开路电感短路电路\"><defs><marker id=\"arr-red-7\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"arr-blue-7\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker></defs><line x1=\"72\" y1=\"46\" x2=\"72\" y2=\"99.0\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"72\" y1=\"141.0\" x2=\"72\" y2=\"194\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"72\" cy=\"120.0\" r=\"21\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><line x1=\"72\" y1=\"131.0\" x2=\"72\" y2=\"110.0\" stroke=\"#dc2626\" stroke-width=\"2.3\" stroke-linecap=\"round\" marker-end=\"url(#arr-red-7)\"/><text x=\"46\" y=\"125\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"14.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">12 A</text><line x1=\"72\" y1=\"46\" x2=\"260\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"162\" cy=\"46\" r=\"3.6\" fill=\"#1e293b\"/><polyline points=\"162,46 162,89.0 154,91.6 170,96.8 154,101.9 170,107.1 154,112.2 170,117.4 154,122.6 170,127.8 154,132.9 170,138.1 154,143.2 170,148.4 162,151.0 162,194\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"162\" cy=\"194\" r=\"3.6\" fill=\"#1e293b\"/><text x=\"148\" y=\"125\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan><tspan baseline-shift=\"sub\" font-size=\"11\">1</tspan> = 3 Ω</text><circle cx=\"260\" cy=\"46\" r=\"3.6\" fill=\"#1e293b\"/><line x1=\"260\" y1=\"46\" x2=\"260\" y2=\"116.0\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"124.0\" x2=\"260\" y2=\"194\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"242\" y1=\"116.0\" x2=\"278\" y2=\"116.0\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"242\" y1=\"124.0\" x2=\"278\" y2=\"124.0\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><circle cx=\"260\" cy=\"194\" r=\"3.6\" fill=\"#1e293b\"/><text x=\"238\" y=\"118\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">C = 20 μF</text><text x=\"238\" y=\"136\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">(<tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"11\">C</tspan>)</text><polyline points=\"260,46 288.0,46 290.8,38 296.2,54 301.8,38 307.2,54 312.8,38 318.2,54 323.8,38 329.2,54 334.8,38 340.2,54 345.8,38 351.2,54 354.0,46 382,46\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"321.0\" y=\"30\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"14.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan><tspan baseline-shift=\"sub\" font-size=\"11\">2</tspan> = 6 Ω</text><line x1=\"382\" y1=\"46\" x2=\"382\" y2=\"86.0\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"382\" y1=\"154.0\" x2=\"382\" y2=\"194\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M 382 86.0 A 8.5 8.5 0 0 1 382 103.0 A 8.5 8.5 0 0 1 382 120.0 A 8.5 8.5 0 0 1 382 137.0 A 8.5 8.5 0 0 1 382 154.0\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"398\" y=\"125\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"14.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">L = 10 mH</text><line x1=\"360\" y1=\"92\" x2=\"360\" y2=\"152\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-linecap=\"round\" marker-end=\"url(#arr-red-7)\"/><text x=\"352\" y=\"126\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"15\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">i</tspan><tspan baseline-shift=\"sub\" font-size=\"11\">L</tspan></text><line x1=\"72\" y1=\"194\" x2=\"382\" y2=\"194\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>"
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"-6 0 502 214\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题7 直流稳态电容开路电感短路电路\"><defs><marker id=\"arr-red-7\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"arr-blue-7\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker></defs><line x1=\"72\" y1=\"46\" x2=\"72\" y2=\"99.0\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"72\" y1=\"141.0\" x2=\"72\" y2=\"194\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"72\" cy=\"120.0\" r=\"21\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><line x1=\"72\" y1=\"131.0\" x2=\"72\" y2=\"110.0\" stroke=\"#dc2626\" stroke-width=\"2.3\" stroke-linecap=\"round\" marker-end=\"url(#arr-red-7)\"/><text x=\"46\" y=\"125\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"14.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">12 A</text><line x1=\"72\" y1=\"46\" x2=\"260\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"162\" cy=\"46\" r=\"3.6\" fill=\"#1e293b\"/><polyline points=\"162,46 162,89.0 154,91.6 170,96.8 154,101.9 170,107.1 154,112.2 170,117.4 154,122.6 170,127.8 154,132.9 170,138.1 154,143.2 170,148.4 162,151.0 162,194\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"162\" cy=\"194\" r=\"3.6\" fill=\"#1e293b\"/><text x=\"148\" y=\"125\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan><tspan baseline-shift=\"sub\" font-size=\"11\">1</tspan> = 3 Ω</text><circle cx=\"260\" cy=\"46\" r=\"3.6\" fill=\"#1e293b\"/><line x1=\"260\" y1=\"46\" x2=\"260\" y2=\"116.0\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"124.0\" x2=\"260\" y2=\"194\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"242\" y1=\"116.0\" x2=\"278\" y2=\"116.0\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"242\" y1=\"124.0\" x2=\"278\" y2=\"124.0\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><circle cx=\"260\" cy=\"194\" r=\"3.6\" fill=\"#1e293b\"/><text x=\"238\" y=\"118\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">C = 20 μF</text><text x=\"238\" y=\"136\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">(<tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"11\">C</tspan>)</text><polyline points=\"260,46 288.0,46 290.8,38 296.2,54 301.8,38 307.2,54 312.8,38 318.2,54 323.8,38 329.2,54 334.8,38 340.2,54 345.8,38 351.2,54 354.0,46 382,46\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"321.0\" y=\"30\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"14.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan><tspan baseline-shift=\"sub\" font-size=\"11\">2</tspan> = 6 Ω</text><line x1=\"382\" y1=\"46\" x2=\"382\" y2=\"86.0\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"382\" y1=\"154.0\" x2=\"382\" y2=\"194\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M 382 86.0 A 8.5 8.5 0 0 1 382 103.0 A 8.5 8.5 0 0 1 382 120.0 A 8.5 8.5 0 0 1 382 137.0 A 8.5 8.5 0 0 1 382 154.0\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"398\" y=\"125\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"14.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">L = 10 mH</text><line x1=\"360\" y1=\"92\" x2=\"360\" y2=\"152\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-linecap=\"round\" marker-end=\"url(#arr-red-7)\"/><text x=\"352\" y=\"126\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"15\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">i</tspan><tspan baseline-shift=\"sub\" font-size=\"11\">L</tspan></text><line x1=\"72\" y1=\"194\" x2=\"382\" y2=\"194\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>"
   },
   {
     "no": "08",
@@ -1479,7 +1512,7 @@ const QUESTIONS = [
     "id": "ckt-18",
     "new": false,
     "exp_html": "<li>考点：功率因数校正、无功补偿电容。</li><li>得分要点：Q<sub>1</sub>、Q<sub>2</sub> 4 分；Q<sub>C</sub> 2 分；C 4 分。</li><li>认知层次说明：L3 应用，要求完成功率因数补偿计算。</li><li>常见失分点：一步公式 C = P(tanθ<sub>1</sub> − tanθ<sub>2</sub>)/(ωV<sub>rms</sub>²)；并联纯电容不改变有功功率 P，只抵消感性无功。</li>",
-    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 448 226\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题18 功率因数校正并联电容电路\"><defs><marker id=\"ar-c18\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-c18\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-c18\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker></defs><line x1=\"116\" y1=\"48\" x2=\"116\" y2=\"97\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"116\" y1=\"139\" x2=\"116\" y2=\"190\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"116\" cy=\"118\" r=\"21\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><path d=\"M 105 118 C 108.5 107, 113 107, 116 118 C 119 129, 123.5 129, 127 118\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"88\" y=\"112\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">V</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">rms</tspan> = 240 V</text><text x=\"88\" y=\"132\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">f</tspan> = 50 Hz</text><line x1=\"116\" y1=\"48\" x2=\"346\" y2=\"48\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"116\" y1=\"190\" x2=\"346\" y2=\"190\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"144\" y1=\"34\" x2=\"194\" y2=\"34\" stroke=\"#dc2626\" stroke-width=\"2.1\" stroke-linecap=\"round\" marker-end=\"url(#ar-c18)\"/><text x=\"169\" y=\"26\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">I</tspan></text><circle cx=\"224\" cy=\"48\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"224\" cy=\"190\" r=\"3.5\" fill=\"#1e293b\"/><line x1=\"224\" y1=\"48\" x2=\"224\" y2=\"114.5\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"224\" y1=\"123.5\" x2=\"224\" y2=\"190\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"208\" y1=\"114.5\" x2=\"240\" y2=\"114.5\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"208\" y1=\"123.5\" x2=\"240\" y2=\"123.5\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><text x=\"248\" y=\"114\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"14.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">C</tspan> = ?</text><text x=\"248\" y=\"134\" text-anchor=\"start\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">并联补偿</text><line x1=\"346\" y1=\"48\" x2=\"346\" y2=\"78\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><rect x=\"298\" y=\"78\" width=\"96\" height=\"82\" rx=\"8\" fill=\"#f8fbff\" stroke=\"#1e293b\" stroke-width=\"2.1\"/><line x1=\"346\" y1=\"160\" x2=\"346\" y2=\"190\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"346\" y=\"102\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">感性负载</text><text x=\"346\" y=\"122\" text-anchor=\"middle\" fill=\"#334155\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">P</tspan> = 18 kW</text><text x=\"346\" y=\"142\" text-anchor=\"middle\" fill=\"#334155\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">PF<tspan baseline-shift=\"sub\" font-size=\"10.5\">1</tspan> = 0.8 滞后</text><text x=\"232\" y=\"214\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">目标：总功率因数提高至 PF<tspan baseline-shift=\"sub\" font-size=\"10.5\">2</tspan> = 0.9（滞后）</text></svg>"
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 464 226\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题18 功率因数校正并联电容电路\"><defs><marker id=\"ar-c18\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-c18\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-c18\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker></defs><g transform=\"translate(14,0)\"><line x1=\"116\" y1=\"48\" x2=\"116\" y2=\"97\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"116\" y1=\"139\" x2=\"116\" y2=\"190\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"116\" cy=\"118\" r=\"21\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><path d=\"M 105 118 C 108.5 107, 113 107, 116 118 C 119 129, 123.5 129, 127 118\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"88\" y=\"112\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">V</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">rms</tspan> = 240 V</text><text x=\"88\" y=\"132\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">f</tspan> = 50 Hz</text><line x1=\"116\" y1=\"48\" x2=\"346\" y2=\"48\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"116\" y1=\"190\" x2=\"346\" y2=\"190\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"144\" y1=\"34\" x2=\"194\" y2=\"34\" stroke=\"#dc2626\" stroke-width=\"2.1\" stroke-linecap=\"round\" marker-end=\"url(#ar-c18)\"/><text x=\"169\" y=\"26\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">I</tspan></text><circle cx=\"224\" cy=\"48\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"224\" cy=\"190\" r=\"3.5\" fill=\"#1e293b\"/><line x1=\"224\" y1=\"48\" x2=\"224\" y2=\"114.5\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"224\" y1=\"123.5\" x2=\"224\" y2=\"190\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"208\" y1=\"114.5\" x2=\"240\" y2=\"114.5\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"208\" y1=\"123.5\" x2=\"240\" y2=\"123.5\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><text x=\"248\" y=\"114\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"14.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">C</tspan> = ?</text><text x=\"248\" y=\"134\" text-anchor=\"start\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">并联补偿</text><line x1=\"346\" y1=\"48\" x2=\"346\" y2=\"78\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><rect x=\"298\" y=\"78\" width=\"96\" height=\"82\" rx=\"8\" fill=\"#f8fbff\" stroke=\"#1e293b\" stroke-width=\"2.1\"/><line x1=\"346\" y1=\"160\" x2=\"346\" y2=\"190\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"346\" y=\"102\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">感性负载</text><text x=\"346\" y=\"122\" text-anchor=\"middle\" fill=\"#334155\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">P</tspan> = 18 kW</text><text x=\"346\" y=\"142\" text-anchor=\"middle\" fill=\"#334155\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">PF<tspan baseline-shift=\"sub\" font-size=\"10.5\">1</tspan> = 0.8 滞后</text><text x=\"232\" y=\"214\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">目标：总功率因数提高至 PF<tspan baseline-shift=\"sub\" font-size=\"10.5\">2</tspan> = 0.9（滞后）</text></g></svg>"
   },
   {
     "no": "19",
@@ -1645,6 +1678,602 @@ const QUESTIONS = [
     "new": false,
     "exp_html": "<li>考点：三相功率、功率因数补偿、电容计算、线路电流与损耗。</li><li>得分要点：补偿前各量 3 分；Q<sub>2</sub>、Q<sub>C</sub> 2 分；每相电容 3 分；I<sub>L2</sub> 与工程意义 2 分。</li><li>认知层次说明：L6 创造，要求综合运用三相功率与无功补偿知识完成设计计算。</li><li>常见失分点：三相补偿公式 C = P(tanθ<sub>1</sub> − tanθ<sub>2</sub>)/(3ωV<sub>p</sub>²)（Y 接，V<sub>p</sub> = V<sub>L</sub>/√3）；工程上通常补偿到 0.9–0.95 左右。</li>",
     "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 456 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题24 三相功率因数补偿电路\"><defs><marker id=\"ar-c24\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-c24\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-c24\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker></defs><rect x=\"18\" y=\"34\" width=\"104\" height=\"156\" rx=\"10\" fill=\"#f8fbff\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"70\" y=\"72\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">对称三相</text><text x=\"70\" y=\"92\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">交流电源</text><text x=\"70\" y=\"122\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">V</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">L</tspan> = 400 V</text><text x=\"70\" y=\"144\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">f</tspan> = 50 Hz</text><line x1=\"122\" y1=\"56\" x2=\"336\" y2=\"56\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"122\" cy=\"56\" r=\"3.2\" fill=\"#1e293b\"/><text x=\"132\" y=\"49\" text-anchor=\"start\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">a</text><line x1=\"122\" y1=\"112\" x2=\"336\" y2=\"112\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"122\" cy=\"112\" r=\"3.2\" fill=\"#1e293b\"/><text x=\"132\" y=\"105\" text-anchor=\"start\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">b</text><line x1=\"122\" y1=\"168\" x2=\"336\" y2=\"168\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"122\" cy=\"168\" r=\"3.2\" fill=\"#1e293b\"/><text x=\"132\" y=\"161\" text-anchor=\"start\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">c</text><line x1=\"148\" y1=\"42\" x2=\"192\" y2=\"42\" stroke=\"#dc2626\" stroke-width=\"2.1\" stroke-linecap=\"round\" marker-end=\"url(#ar-c24)\"/><text x=\"170\" y=\"34\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">I</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">L</tspan></text><rect x=\"206\" y=\"44\" width=\"96\" height=\"136\" rx=\"8\" fill=\"#f8fbff\" stroke=\"#1e293b\" stroke-width=\"2.1\"/><circle cx=\"206\" cy=\"56\" r=\"3.4\" fill=\"#1e293b\"/><circle cx=\"302\" cy=\"56\" r=\"3.4\" fill=\"#1e293b\"/><circle cx=\"206\" cy=\"112\" r=\"3.4\" fill=\"#1e293b\"/><circle cx=\"302\" cy=\"112\" r=\"3.4\" fill=\"#1e293b\"/><circle cx=\"206\" cy=\"168\" r=\"3.4\" fill=\"#1e293b\"/><circle cx=\"302\" cy=\"168\" r=\"3.4\" fill=\"#1e293b\"/><text x=\"254\" y=\"88\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">三相感性负载</text><text x=\"254\" y=\"114\" text-anchor=\"middle\" fill=\"#334155\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">P</tspan> = 60 kW</text><text x=\"254\" y=\"138\" text-anchor=\"middle\" fill=\"#334155\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">PF<tspan baseline-shift=\"sub\" font-size=\"10.5\">1</tspan> = 0.75 滞后</text><rect x=\"336\" y=\"44\" width=\"104\" height=\"136\" rx=\"8\" fill=\"#f2fbf7\" stroke=\"#0f7a55\" stroke-width=\"2.1\"/><circle cx=\"336\" cy=\"56\" r=\"3.4\" fill=\"#0f7a55\"/><circle cx=\"336\" cy=\"112\" r=\"3.4\" fill=\"#0f7a55\"/><circle cx=\"336\" cy=\"168\" r=\"3.4\" fill=\"#0f7a55\"/><text x=\"388\" y=\"86\" text-anchor=\"middle\" fill=\"#0f7a55\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">Y 接电容组</text><text x=\"388\" y=\"112\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">C</tspan> = ?（每相）</text><text x=\"388\" y=\"138\" text-anchor=\"middle\" fill=\"#0f7a55\" font-size=\"12\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">→ PF<tspan baseline-shift=\"sub\" font-size=\"10.5\">2</tspan> = 0.95</text><text x=\"230\" y=\"208\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">并联补偿目标：总功率因数从 0.75（滞后）提高至 0.95（滞后）</text></svg>"
+  },
+  {
+    "no": "25",
+    "chapter": "第1·2章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "桥式电阻网络的开路与短路端口等效电阻",
+    "q": "<p class=\"stem\">如图所示四电阻桥式网络中，R<sub>ad</sub> = 40 Ω，R<sub>ab</sub> = 80 Ω，R<sub>bc</sub> = 120 Ω，R<sub>cd</sub> = 120 Ω。端口 1–2 接于节点 a、c，端口 3–4 接于节点 d、b。求：(1) 端口 1–2 开路时，从端口 3–4 看入的等效电阻 R<sub>34,oc</sub>；(2) 端口 3–4 开路时，从端口 1–2 看入的等效电阻 R<sub>12,oc</sub>；(3) 端口 1–2 短路时，从端口 3–4 看入的等效电阻 R<sub>34,sc</sub>；(4) 端口 3–4 短路时，从端口 1–2 看入的等效电阻 R<sub>12,sc</sub>。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 448 236\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题25 桥式电阻网络开路与短路端口等效电阻\"><defs><marker id=\"ar-c25\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-c25\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-c25\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker></defs><polyline points=\"224.0,46.0 196.0,67.0 190.1,62.6 195.2,76.3 183.5,67.7 188.5,81.3 176.8,72.7 181.9,86.3 170.1,77.7 175.2,91.3 163.5,82.7 168.5,96.3 156.8,87.7 161.9,101.3 156.0,97.0 128.0,118.0\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><polyline points=\"224.0,46.0 252.0,67.0 249.5,73.8 261.2,65.2 256.1,78.8 267.9,70.2 262.8,83.8 274.5,75.2 269.5,88.8 281.2,80.2 276.1,93.8 287.9,85.2 282.8,98.8 294.5,90.2 292.0,97.0 320.0,118.0\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><polyline points=\"320.0,118.0 292.0,139.0 286.1,134.7 291.2,148.3 279.5,139.7 284.5,153.3 272.8,144.7 277.9,158.3 266.1,149.7 271.2,163.3 259.5,154.7 264.5,168.3 252.8,159.7 257.9,173.3 252.0,169.0 224.0,190.0\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><polyline points=\"224.0,190.0 196.0,169.0 198.5,162.2 186.8,170.8 191.9,157.2 180.1,165.8 185.2,152.2 173.5,160.8 178.5,147.2 166.8,155.8 171.9,142.2 160.1,150.8 165.2,137.2 153.5,145.8 156.0,139.0 128.0,118.0\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"224\" y1=\"46\" x2=\"224\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"224\" y1=\"190\" x2=\"224\" y2=\"216\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"128\" y1=\"118\" x2=\"74\" y2=\"118\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"320\" y1=\"118\" x2=\"374\" y2=\"118\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"224\" cy=\"46\" r=\"3.6\" fill=\"#1e293b\"/><circle cx=\"320\" cy=\"118\" r=\"3.6\" fill=\"#1e293b\"/><circle cx=\"224\" cy=\"190\" r=\"3.6\" fill=\"#1e293b\"/><circle cx=\"128\" cy=\"118\" r=\"3.6\" fill=\"#1e293b\"/><circle cx=\"224\" cy=\"20\" r=\"4.2\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"224\" cy=\"216\" r=\"4.2\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"74\" cy=\"118\" r=\"4.2\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"374\" cy=\"118\" r=\"4.2\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><text x=\"236\" y=\"24\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"14.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">1</text><text x=\"212\" y=\"44\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"14\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">a</tspan></text><text x=\"236\" y=\"220\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"14.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">2</text><text x=\"212\" y=\"198\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"14\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">c</tspan></text><text x=\"64\" y=\"123\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"14.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">3</text><text x=\"116\" y=\"108\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"14\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">d</tspan></text><text x=\"384\" y=\"123\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"14.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">4</text><text x=\"332\" y=\"108\" text-anchor=\"start\" fill=\"#1d4ed8\" font-size=\"14\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">b</tspan></text><text x=\"154\" y=\"68\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">ad</tspan> = 40 Ω</text><text x=\"294\" y=\"68\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">ab</tspan> = 80 Ω</text><text x=\"294\" y=\"174\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">bc</tspan> = 120 Ω</text><text x=\"154\" y=\"174\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">cd</tspan> = 120 Ω</text></svg>",
+    "steps": [
+      "(1) 端口 1–2（a、c）开路，从 d、b 看入：支路 d–a–b 串联阻值为 R<sub>ad</sub> + R<sub>ab</sub> = 40 + 80 = 120 Ω；支路 d–c–b 串联阻值为 R<sub>cd</sub> + R<sub>bc</sub> = 120 + 120 = 240 Ω；两支路并联得 R<sub>34,oc</sub> = 120 ∥ 240 = (120 × 240)/(120 + 240) = <strong>80 Ω</strong>。",
+      "(2) 端口 3–4（d、b）开路，从 a、c 看入：支路 a–d–c 串联阻值为 R<sub>ad</sub> + R<sub>cd</sub> = 40 + 120 = 160 Ω；支路 a–b–c 串联阻值为 R<sub>ab</sub> + R<sub>bc</sub> = 80 + 120 = 200 Ω；两支路并联得 R<sub>12,oc</sub> = 160 ∥ 200 = (160 × 200)/360 = <strong>800/9 Ω ≈ 88.89 Ω</strong>。",
+      "(3) 端口 1–2（a、c）短路，节点 a 与 c 合并为同一节点 (a,c)：d 到 (a,c) 为 R<sub>ad</sub> ∥ R<sub>cd</sub> = 40 ∥ 120 = 30 Ω；(a,c) 到 b 为 R<sub>ab</sub> ∥ R<sub>bc</sub> = 80 ∥ 120 = 48 Ω；两并联组串联得 R<sub>34,sc</sub> = 30 + 48 = <strong>78 Ω</strong>。",
+      "(4) 端口 3–4（d、b）短路，节点 d 与 b 合并为同一节点 (d,b)：a 到 (d,b) 为 R<sub>ad</sub> ∥ R<sub>ab</sub> = 40 ∥ 80 = 80/3 Ω；(d,b) 到 c 为 R<sub>cd</sub> ∥ R<sub>bc</sub> = 120 ∥ 120 = 60 Ω；两并联组串联得 R<sub>12,sc</sub> = 80/3 + 60 = <strong>260/3 Ω ≈ 86.67 Ω</strong>。"
+    ],
+    "ans": "<p>(1) R<sub>34,oc</sub> = 80 Ω；(2) R<sub>12,oc</sub> = 800/9 Ω ≈ 88.89 Ω；(3) R<sub>34,sc</sub> = 78 Ω；(4) R<sub>12,sc</sub> = 260/3 Ω ≈ 86.67 Ω。</p>",
+    "note": "核心口诀：<strong>开路先串后并，短路先并后串</strong>。短路时先把被短接的两个节点合并成一个等电位点，再看剩余电阻哪些首尾相连，切忌凭直觉乱套串并联。",
+    "exp": [
+      "考点：桥式电阻网络的开路/短路拓扑重构与等效电阻计算。",
+      "得分要点：每小问 2.5 分，需写清串并联组合路径。",
+      "认知层次说明：L3 应用，考查节点合并与串并联结构识别。"
+    ],
+    "exp_html": "<li>考点：桥式电阻网络的开路/短路拓扑重构与等效电阻计算。</li><li>得分要点：每小问 2.5 分，需写清串并联组合路径。</li><li>认知层次说明：L3 应用，考查节点合并与串并联结构识别。</li><li>常见失分点：将短路当成开路处理，或节点合并后漏并某条支路。</li>",
+    "lib": "ckt",
+    "id": "ckt-25",
+    "new": true
+  },
+  {
+    "no": "26",
+    "chapter": "第4章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "拉普拉斯部分分式反变换与二阶微分方程求解",
+    "q": "<p class=\"stem\">(1) 求象函数 F(s) = (2s² + 5s + 7) / [(s + 1)(s + 2)(s − 3)] 的拉普拉斯反变换 f(t)（t ≥ 0）；(2) 用拉普拉斯变换求解二阶常系数微分方程 v<sub>C</sub>″(t) + 4v<sub>C</sub>′(t) + 4v<sub>C</sub>(t) = 0，已知初始条件 v<sub>C</sub>(0) = 6 V，v<sub>C</sub>′(0) = 0 V/s。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 524 182\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题26 拉普拉斯变换求解二阶微分方程流程图\"><defs><marker id=\"ar-c26\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-c26\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-c26\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker></defs><g transform=\"translate(22,0)\"><rect x=\"18\" y=\"42\" width=\"124\" height=\"96\" rx=\"10\" fill=\"#f8fbff\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"80\" y=\"68\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">时域微分方程</text><text x=\"80\" y=\"92\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"12\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">C</tspan>'' + 4<tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">C</tspan>' + 4<tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">C</tspan> = 0</text><text x=\"80\" y=\"114\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"11.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">C</tspan>(0)=6, <tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">C</tspan>'(0)=0</text><line x1=\"144\" y1=\"90\" x2=\"176\" y2=\"90\" stroke=\"#1d4ed8\" stroke-width=\"2.1\" stroke-linecap=\"round\" marker-end=\"url(#ab-c26)\"/><text x=\"160\" y=\"76\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">ℒ{·}</text><rect x=\"182\" y=\"42\" width=\"126\" height=\"96\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"245\" y=\"68\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">s 域代数方程</text><text x=\"245\" y=\"92\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">求 <tspan font-style=\"italic\">V</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">C</tspan>(s)</text><text x=\"245\" y=\"114\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"11.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">部分分式展开</text><line x1=\"310\" y1=\"90\" x2=\"342\" y2=\"90\" stroke=\"#dc2626\" stroke-width=\"2.1\" stroke-linecap=\"round\" marker-end=\"url(#ar-c26)\"/><text x=\"326\" y=\"76\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">ℒ⁻¹{·}</text><rect x=\"348\" y=\"42\" width=\"114\" height=\"96\" rx=\"10\" fill=\"#f2fbf7\" stroke=\"#0f7a55\" stroke-width=\"2\"/><text x=\"405\" y=\"68\" text-anchor=\"middle\" fill=\"#0f7a55\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">时域解析解</text><text x=\"405\" y=\"94\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">C</tspan>(t) = ?</text><text x=\"405\" y=\"116\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"11.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">(t ≥ 0)</text><text x=\"240\" y=\"166\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"11.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">核心：ℒ{f''(t)} = s²F(s) − sf(0) − f'(0)，重极点需按 1/(s+a) 与 1/(s+a)² 展开</text></g></svg>",
+    "steps": [
+      "(1) 将 F(s) 按单实极点做部分分式展开：F(s) = A/(s + 1) + B/(s + 2) + C/(s − 3)。",
+      "用留数（遮盖法）求系数：A = (2 − 5 + 7)/[(1)(−4)] = 4/(−4) = <strong>−1</strong>；B = (8 − 10 + 7)/[(−1)(−5)] = 5/5 = <strong>1</strong>；C = (18 + 15 + 7)/[(4)(5)] = 40/20 = <strong>2</strong>。",
+      "逐项反变换得：<strong>f(t) = (−e<sup>−t</sup> + e<sup>−2t</sup> + 2e<sup>3t</sup>) u(t)</strong>（t ≥ 0）。",
+      "(2) 对方程两边取拉普拉斯变换：[s²V<sub>C</sub>(s) − sv<sub>C</sub>(0) − v<sub>C</sub>′(0)] + 4[sV<sub>C</sub>(s) − v<sub>C</sub>(0)] + 4V<sub>C</sub>(s) = 0。",
+      "代入 v<sub>C</sub>(0) = 6、v<sub>C</sub>′(0) = 0 并整理：(s² + 4s + 4)V<sub>C</sub>(s) = 6s + 24 ⇒ V<sub>C</sub>(s) = 6(s + 4)/(s + 2)²。",
+      "按二重实极点展开：V<sub>C</sub>(s) = [6(s + 2) + 12]/(s + 2)² = 6/(s + 2) + 12/(s + 2)²；查表反变换得 <strong>v<sub>C</sub>(t) = (6 + 12t)e<sup>−2t</sup> V</strong>（t ≥ 0）。验证：v<sub>C</sub>(0) = 6，v<sub>C</sub>′(0) = 12 − 12 = 0，完全吻合。"
+    ],
+    "ans": "<p>(1) f(t) = −e<sup>−t</sup> + e<sup>−2t</sup> + 2e<sup>3t</sup>（t ≥ 0）；(2) v<sub>C</sub>(t) = (6 + 12t)e<sup>−2t</sup> V（t ≥ 0）。</p>",
+    "note": "高频易错点：ℒ{f″(t)} = s²F(s) − sf(0) − f′(0)，切勿把 f(0) 漏乘 s；遇到重极点 1/(s + a)² 时，反变换是 <strong>t e<sup>−at</sup></strong>，必须带出一次项因子 t。",
+    "exp": [
+      "考点：拉普拉斯部分分式展开（单极点与重极点）、导数定理求解二阶初值问题。",
+      "得分要点：(1) 系数 A、B、C 与反变换 5 分；(2) s 域方程建立、重极点拆分与反变换 5 分。",
+      "认知层次说明：L3 应用，是第 4 章电路 s 域分析的核心数学工具。"
+    ],
+    "exp_html": "<li>考点：拉普拉斯部分分式展开（单极点与重极点）、导数定理求解二阶初值问题。</li><li>得分要点：(1) 系数 A、B、C 与反变换 5 分；(2) s 域方程建立、重极点拆分与反变换 5 分。</li><li>认知层次说明：L3 应用，是第 4 章电路 s 域分析的核心数学工具。</li><li>常见失分点：导数定理中漏写 −sf(0) 或重极点展开漏掉 1/(s+a) 一阶项。</li>",
+    "lib": "ckt",
+    "id": "ckt-26",
+    "new": true
+  },
+  {
+    "no": "27",
+    "chapter": "第5章",
+    "bloom": "L4 分析",
+    "type": "计算题",
+    "diff": 3,
+    "title": "二阶并联 RLC 电路的自然响应完整求解",
+    "q": "<p class=\"stem\">如图所示无源并联 RLC 电路中，R = 4 Ω，L = 2.5 H，C = 25 mF（0.025 F）。已知初始电感电流 i<sub>L</sub>(0) = 3 A，且初始电流变化率 i<sub>L</sub>′(0) = 0 A/s（即初始电容电压 v<sub>C</sub>(0) = 0 V）。求：(1) 回路的特征方程与阻尼状态；(2) t ≥ 0 时的电感电流自然响应 i<sub>L</sub>(t)。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 504 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题27 二阶并联 RLC 自然响应电路\"><defs><marker id=\"ar-c27\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-c27\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-c27\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker></defs><line x1=\"104\" y1=\"48\" x2=\"388\" y2=\"48\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"104\" y1=\"178\" x2=\"388\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polyline points=\"104,48 104,86.0 96.5,88.2 111.5,92.8 96.5,97.2 111.5,101.8 96.5,106.2 111.5,110.8 96.5,115.2 111.5,119.8 96.5,124.2 111.5,128.8 96.5,133.2 111.5,137.8 104,140.0 104,178\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"84\" y=\"117\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan> = 4 Ω</text><circle cx=\"228\" cy=\"48\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"228\" cy=\"178\" r=\"3.5\" fill=\"#1e293b\"/><line x1=\"228\" y1=\"48\" x2=\"228\" y2=\"83.0\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M 228 83.0 A 7.5 7.5 0 0 1 228 98.0 A 7.5 7.5 0 0 1 228 113.0 A 7.5 7.5 0 0 1 228 128.0 A 7.5 7.5 0 0 1 228 143.0\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"228\" y1=\"143.0\" x2=\"228\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"246\" y=\"117\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">L</tspan> = 2.5 H</text><line x1=\"210\" y1=\"60\" x2=\"210\" y2=\"92\" stroke=\"#dc2626\" stroke-width=\"2.1\" stroke-linecap=\"round\" marker-end=\"url(#ar-c27)\"/><text x=\"202\" y=\"80\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">i</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">L</tspan>(t)</text><line x1=\"388\" y1=\"48\" x2=\"388\" y2=\"108.5\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"388\" y1=\"117.5\" x2=\"388\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"372\" y1=\"108.5\" x2=\"404\" y2=\"108.5\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"372\" y1=\"117.5\" x2=\"404\" y2=\"117.5\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><text x=\"414\" y=\"117\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">C</tspan> = 25 mF</text><text x=\"362\" y=\"82\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"15\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"354\" y=\"117\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">C</tspan></text><text x=\"362\" y=\"152\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"15\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−</text><text x=\"252\" y=\"206\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">零输入自然响应：初始条件 <tspan font-style=\"italic\">i</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">L</tspan>(0) = 3 A，<tspan font-style=\"italic\">i</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">L</tspan>'(0) = 0 A/s</text></svg>",
+    "steps": [
+      "并联 RLC 无源电路的二阶微分方程为 i<sub>L</sub>″ + (1/RC)i<sub>L</sub>′ + (1/LC)i<sub>L</sub> = 0，特征方程为 s² + (1/RC)s + 1/(LC) = 0。",
+      "代入参数计算系数：1/(RC) = 1/(4 × 0.025) = 10 s<sup>−1</sup>（即 α = 1/(2RC) = 5 Np/s）；1/(LC) = 1/(2.5 × 0.025) = 16 s<sup>−2</sup>（即 ω<sub>0</sub> = 4 rad/s）。",
+      "特征方程为 s² + 10s + 16 = (s + 2)(s + 8) = 0，解得两个不相等的负实根 s<sub>1</sub> = −2、s<sub>2</sub> = −8。因 α = 5 &gt; ω<sub>0</sub> = 4，电路处于<strong>过阻尼（Overdamped）</strong>状态。",
+      "设自然响应通解为 i<sub>L</sub>(t) = C<sub>1</sub>e<sup>−2t</sup> + C<sub>2</sub>e<sup>−8t</sup>，求导得 i<sub>L</sub>′(t) = −2C<sub>1</sub>e<sup>−2t</sup> − 8C<sub>2</sub>e<sup>−8t</sup>。",
+      "代入初始条件联立方程组：C<sub>1</sub> + C<sub>2</sub> = 3，−2C<sub>1</sub> − 8C<sub>2</sub> = 0（即 C<sub>1</sub> = −4C<sub>2</sub>）。解得 −3C<sub>2</sub> = 3 ⇒ <strong>C<sub>2</sub> = −1</strong>，<strong>C<sub>1</sub> = 4</strong>。",
+      "故自然响应为 <strong>i<sub>L</sub>(t) = 4e<sup>−2t</sup> − e<sup>−8t</sup> A</strong>（t ≥ 0）。回代检验：i<sub>L</sub>(0) = 4 − 1 = 3 A，i<sub>L</sub>′(0) = −8 + 8 = 0 A/s，符号与数值完全正确。"
+    ],
+    "ans": "<p>(1) 特征方程 s² + 10s + 16 = 0，s<sub>1</sub> = −2、s<sub>2</sub> = −8（过阻尼）；(2) i<sub>L</sub>(t) = 4e<sup>−2t</sup> − e<sup>−8t</sup> A（t ≥ 0）。</p>",
+    "note": "教材勘误警示：并联 RLC 的阻尼系数为 α = 1/(2RC)（不同于串联的 R/(2L)）；此外解出 C<sub>1</sub>、C<sub>2</sub> 后<strong>务必把 t = 0 代回原式检验</strong>，防止像教材原题勘误那样把 C<sub>2</sub> 的负号抄丢。",
+    "exp": [
+      "考点：并联 RLC 特征方程、过阻尼判别与初值定常数的完整流程。",
+      "得分要点：特征方程与根 4 分；阻尼判别 1 分；联立求 C<sub>1</sub>、C<sub>2</sub> 与最终表达式 5 分。",
+      "认知层次说明：L4 分析，要求区分串联与并联 RLC 阻尼公式并严格验算初值。"
+    ],
+    "exp_html": "<li>考点：并联 RLC 特征方程、过阻尼判别与初值定常数的完整流程。</li><li>得分要点：特征方程与根 4 分；阻尼判别 1 分；联立求 C<sub>1</sub>、C<sub>2</sub> 与最终表达式 5 分。</li><li>认知层次说明：L4 分析，要求区分串联与并联 RLC 阻尼公式并严格验算初值。</li><li>常见失分点：误套串联公式 α = R/(2L)，或求解 C<sub>2</sub> 时漏掉负号且未做 t = 0 验算。</li>",
+    "lib": "ckt",
+    "id": "ckt-27",
+    "new": true
+  },
+  {
+    "no": "28",
+    "chapter": "第6章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "非正弦周期波形有效值与多频信号有效值计算",
+    "q": "<p class=\"stem\">(1) 某周期电压波形 v(t) 如图所示，周期 T = 4 s：在 0 &lt; t &lt; 2 s 内 v(t) = 6t V，在 2 &lt; t &lt; 4 s 内 v(t) = −6 V，求其有效值 V<sub>rms</sub>；(2) 求多频混合电流 i(t) = 6 + 8 sin(3t − 15°) + 8 cos(5t + 40°) A 的有效值 I<sub>rms</sub>。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 464 232\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题28 非正弦周期电压波形图\"><defs><marker id=\"ar-c28\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-c28\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-c28\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker></defs><line x1=\"76\" y1=\"44\" x2=\"396\" y2=\"44\" stroke=\"#e2e8f0\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-dasharray=\"4,4\"/><line x1=\"76\" y1=\"179\" x2=\"396\" y2=\"179\" stroke=\"#e2e8f0\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-dasharray=\"4,4\"/><line x1=\"180\" y1=\"34\" x2=\"180\" y2=\"188\" stroke=\"#e2e8f0\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-dasharray=\"4,4\"/><line x1=\"284\" y1=\"34\" x2=\"284\" y2=\"188\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4,4\"/><line x1=\"56\" y1=\"134\" x2=\"414\" y2=\"134\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#ak-c28)\"/><line x1=\"76\" y1=\"198\" x2=\"76\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#ak-c28)\"/><text x=\"420\" y=\"138\" text-anchor=\"start\" fill=\"#1e293b\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">t</tspan> (s)</text><text x=\"76\" y=\"15\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">v</tspan>(t) (V)</text><polyline points=\"76,134 180,44 180,179 284,179 284,134 388,44\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"66\" y=\"48\" text-anchor=\"end\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">12</text><text x=\"66\" y=\"149\" text-anchor=\"end\" fill=\"#475569\" font-size=\"12\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">0</text><text x=\"66\" y=\"183\" text-anchor=\"end\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−6</text><text x=\"192\" y=\"150\" text-anchor=\"start\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">2</text><text x=\"294\" y=\"150\" text-anchor=\"start\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">4</text><text x=\"388\" y=\"150\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">6</text><line x1=\"76\" y1=\"206\" x2=\"284\" y2=\"206\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"76\" y1=\"200\" x2=\"76\" y2=\"212\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"284\" y1=\"200\" x2=\"284\" y2=\"212\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"180\" y=\"222\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">周期 <tspan font-style=\"italic\">T</tspan> = 4 s</text><text x=\"116\" y=\"78\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">v</tspan> = 6<tspan font-style=\"italic\">t</tspan></text><text x=\"232\" y=\"171\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−6 V</text></svg>",
+    "steps": [
+      "(1) 由有效值（均方根 RMS）定义：V<sub>rms</sub> = √[(1/T) ∫<sub>0</sub><sup>T</sup> v²(t) dt]，按两段分别积分。",
+      "第一段（0 → 2 s）：∫<sub>0</sub><sup>2</sup> (6t)² dt = 36 × [t³/3]<sub>0</sub><sup>2</sup> = 12 × 8 = 96 V²·s；第二段（2 → 4 s）：∫<sub>2</sub><sup>4</sup> (−6)² dt = 36 × (4 − 2) = 72 V²·s。",
+      "合并取均方根：V<sub>rms</sub> = √[(96 + 72)/4] = √(168/4) = <strong>√42 ≈ 6.48 V</strong>。",
+      "(2) 各分量频率互不相同（直流 ω = 0，正弦 ω = 3 rad/s，余弦 ω = 5 rad/s），满足正交叠加原理：I<sub>rms</sub> = √(I<sub>0</sub>² + I<sub>1,rms</sub>² + I<sub>2,rms</sub>²)。",
+      "注意直流分量不除以 √2，交流分量峰值除以 √2：I<sub>0</sub> = 6 A，I<sub>1,rms</sub> = 8/√2 A，I<sub>2,rms</sub> = 8/√2 A。",
+      "代入计算：I<sub>rms</sub> = √[6² + (8/√2)² + (8/√2)²] = √(36 + 32 + 32) = √100 = <strong>10 A</strong>（初相 −15°、+40° 对有效值无影响）。"
+    ],
+    "ans": "<p>(1) V<sub>rms</sub> = √42 ≈ 6.48 V；(2) I<sub>rms</sub> = 10 A。</p>",
+    "note": "三大铁律：① 非正弦波形平方后恒非负，负半周 (−6)² = +36 绝不可抵消；② 多频合成有效值中<strong>直流分量不除以 √2</strong>，只有正弦/余弦分量除以 √2；③ 不同频率正弦波的有效值与初相位无关。",
+    "exp": [
+      "考点：分段周期函数 RMS 积分定义、含直流与多频正弦信号的有效值正交叠加。",
+      "得分要点：(1) 分段积分与均方根 5 分；(2) 正交叠加公式与直流/交流区分 5 分。",
+      "认知层次说明：L3 应用，是第 6–7 章交流有效值与功率计算的基础必考题。"
+    ],
+    "exp_html": "<li>考点：分段周期函数 RMS 积分定义、含直流与多频正弦信号的有效值正交叠加。</li><li>得分要点：(1) 分段积分与均方根 5 分；(2) 正交叠加公式与直流/交流区分 5 分。</li><li>认知层次说明：L3 应用，是第 6–7 章交流有效值与功率计算的基础必考题。</li><li>常见失分点：把直流分量也除以 √2，或把各分量有效值直接线性相加而非平方和开根。</li>",
+    "lib": "ckt",
+    "id": "ckt-28",
+    "new": true
+  },
+  {
+    "no": "29",
+    "chapter": "第6章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "交流稳态电路的相量法节点电压分析",
+    "q": "<p class=\"stem\">如图所示正弦稳态交流电路中，电源电压 v<sub>s</sub>(t) = 12 cos(200t) V，电阻 R = 2 Ω，电容 C = 5 mF，电感 L = 10 mH。用相量法求：(1) 各元件的相量阻抗 Z<sub>R</sub>、Z<sub>C</sub>、Z<sub>L</sub>；(2) 输出节点电压相量 V<sub>o</sub> 及对应的时域表达式 v<sub>o</sub>(t)。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 490 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题29 交流稳态相量法节点分析电路\"><defs><marker id=\"ar-c29\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-c29\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-c29\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker></defs><line x1=\"138\" y1=\"54\" x2=\"138\" y2=\"99\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"138\" y1=\"141\" x2=\"138\" y2=\"186\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"138\" cy=\"120\" r=\"21\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><path d=\"M 127 120 C 130.5 109, 135 109, 138 120 C 141 131, 145.5 131, 149 120\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"110\" y=\"114\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">s</tspan>(t) =</text><text x=\"110\" y=\"134\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">12 cos(200t) V</text><polyline points=\"138,54 180.0,54 182.2,46.5 186.8,61.5 191.2,46.5 195.8,61.5 200.2,46.5 204.8,61.5 209.2,46.5 213.8,61.5 218.2,46.5 222.8,61.5 227.2,46.5 231.8,61.5 234.0,54 276,54\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"207\" y=\"34\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"14.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan> = 2 Ω</text><line x1=\"276\" y1=\"54\" x2=\"388\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"276\" cy=\"54\" r=\"4.0\" fill=\"#dc2626\"/><text x=\"276\" y=\"34\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"14\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">节点 <tspan font-style=\"italic\">V</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">o</tspan></text><circle cx=\"276\" cy=\"186\" r=\"3.5\" fill=\"#1e293b\"/><line x1=\"276\" y1=\"54\" x2=\"276\" y2=\"115.5\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"276\" y1=\"124.5\" x2=\"276\" y2=\"186\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"115.5\" x2=\"292\" y2=\"115.5\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"124.5\" x2=\"292\" y2=\"124.5\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><text x=\"252\" y=\"124\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">C</tspan> = 5 mF</text><line x1=\"388\" y1=\"54\" x2=\"388\" y2=\"90.0\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M 388 90.0 A 7.5 7.5 0 0 1 388 105.0 A 7.5 7.5 0 0 1 388 120.0 A 7.5 7.5 0 0 1 388 135.0 A 7.5 7.5 0 0 1 388 150.0\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"388\" y1=\"150.0\" x2=\"388\" y2=\"186\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"372\" y=\"124\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">L</tspan> = 10 mH</text><text x=\"442\" y=\"86\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"15\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"442\" y=\"124\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"14\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">o</tspan>(t)</text><text x=\"442\" y=\"160\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"15\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−</text><line x1=\"138\" y1=\"186\" x2=\"388\" y2=\"186\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"276\" y1=\"186\" x2=\"276\" y2=\"198\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"264\" y1=\"198\" x2=\"288\" y2=\"198\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"268\" y1=\"203\" x2=\"284\" y2=\"203\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"272\" y1=\"208\" x2=\"280\" y2=\"208\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>",
+    "steps": [
+      "(1) 由激励 v<sub>s</sub>(t) = 12 cos(200t) V 得角频率 ω = 200 rad/s，峰值相量 V<sub>s</sub> = 12∠0° V。",
+      "各元件相量阻抗：Z<sub>R</sub> = 2 Ω；Z<sub>C</sub> = 1/(jωC) = 1/(j × 200 × 5×10<sup>−3</sup>) = <strong>−j1 Ω</strong>；Z<sub>L</sub> = jωL = j × 200 × 10×10<sup>−3</sup> = <strong>j2 Ω</strong>。",
+      "(2) 对节点 V<sub>o</sub> 列 KCL 方程：(V<sub>o</sub> − V<sub>s</sub>)/Z<sub>R</sub> + V<sub>o</sub>/Z<sub>C</sub> + V<sub>o</sub>/Z<sub>L</sub> = 0，即 (12 − V<sub>o</sub>)/2 = V<sub>o</sub>/(−j1) + V<sub>o</sub>/(j2)。",
+      "利用 1/(−j) = +j 与 1/j = −j 化简右侧：V<sub>o</sub>/(−j1) + V<sub>o</sub>/(j2) = jV<sub>o</sub> − j0.5V<sub>o</sub> = j0.5V<sub>o</sub>。",
+      "两边同乘 2：12 − V<sub>o</sub> = jV<sub>o</sub> ⇒ (1 + j)V<sub>o</sub> = 12 ⇒ V<sub>o</sub> = 12/(1 + j) = 12(1 − j)/2 = <strong>6 − j6 V</strong>。",
+      "化为极坐标：|V<sub>o</sub>| = √(6² + (−6)²) = 6√2 ≈ 8.49 V，∠V<sub>o</sub> = −45°，故 V<sub>o</sub> = <strong>6√2∠−45° ≈ 8.49∠−45° V</strong>；还原时域得 <strong>v<sub>o</sub>(t) = 8.49 cos(200t − 45°) V</strong>。"
+    ],
+    "ans": "<p>(1) Z<sub>R</sub> = 2 Ω，Z<sub>C</sub> = −j1 Ω，Z<sub>L</sub> = j2 Ω；(2) V<sub>o</sub> = 6√2∠−45° ≈ 8.49∠−45° V，v<sub>o</sub>(t) = 8.49 cos(200t − 45°) V。</p>",
+    "note": "相量法三大检查点：① 确认 ω 与单位换算（mF = 10<sup>−3</sup> F，mH = 10<sup>−3</sup> H）；② 记住 1/j = −j、1/(−j) = +j；③ 题目输入为 cos(·) 时，最终还原时域结果仍写为 cos(ωt + φ)。",
+    "exp": [
+      "考点：RLC 元件阻抗变换、交流相量 KCL 节点电压法与时域还原。",
+      "得分要点：阻抗变换 3 分；KCL 方程与复数求解 5 分；极坐标与时域表达式 2 分。",
+      "认知层次说明：L3 应用，是交流稳态分析最标准的节点法母题。"
+    ],
+    "exp_html": "<li>考点：RLC 元件阻抗变换、交流相量 KCL 节点电压法与时域还原。</li><li>得分要点：阻抗变换 3 分；KCL 方程与复数求解 5 分；极坐标与时域表达式 2 分。</li><li>认知层次说明：L3 应用，是交流稳态分析最标准的节点法母题。</li><li>常见失分点：将电容阻抗正负号写反，或在复数分母有理化时出错。</li>",
+    "lib": "ckt",
+    "id": "ckt-29",
+    "new": true
+  },
+  {
+    "no": "30",
+    "chapter": "第7章",
+    "bloom": "L4 分析",
+    "type": "计算题",
+    "diff": 3,
+    "title": "交流电路最大平均功率传输（共轭匹配与戴维南等效）",
+    "q": "<p class=\"stem\">如图所示交流电路中，电源电压为峰值相量 V<sub>s</sub> = 30∠0° V。从端口 a–b 左侧看入，串联电容阻抗为 −j5 Ω，并联支路为 (4 + j2) Ω，串联电感阻抗为 j6 Ω。求：(1) 端口 a–b 左侧的戴维南等效阻抗 Z<sub>Th</sub> 与开路电压相量 V<sub>Th</sub>；(2) 为使负载 Z<sub>L</sub> 获得最大平均功率，Z<sub>L</sub> 应取何值；(3) 负载获得的最大平均功率 P<sub>avg,max</sub>。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 494 224\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题30 交流最大平均功率传输电路\"><defs><marker id=\"ar-c30\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-c30\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-c30\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker></defs><g transform=\"translate(30,0)\"><line x1=\"104\" y1=\"52\" x2=\"104\" y2=\"102\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"104\" y1=\"144\" x2=\"104\" y2=\"194\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"104\" cy=\"123\" r=\"21\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><path d=\"M 93 123 C 96.5 112, 101 112, 104 123 C 107 134, 111.5 134, 115 123\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"76\" y=\"114\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">V</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">s</tspan> = 30∠0° V</text><text x=\"76\" y=\"134\" text-anchor=\"end\" fill=\"#475569\" font-size=\"11.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">（峰值相量）</text><line x1=\"104\" y1=\"52\" x2=\"154.5\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"163.5\" y1=\"52\" x2=\"214\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"154.5\" y1=\"36\" x2=\"154.5\" y2=\"68\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"163.5\" y1=\"36\" x2=\"163.5\" y2=\"68\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><text x=\"159\" y=\"28\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−j5 Ω</text><circle cx=\"214\" cy=\"52\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"214\" cy=\"194\" r=\"3.5\" fill=\"#1e293b\"/><polyline points=\"214,52 214,65.0 207.5,67.2 220.5,71.6 207.5,76.0 220.5,80.4 207.5,84.8 220.5,89.2 207.5,93.6 220.5,98.0 207.5,102.4 220.5,106.8 214,109.0 214,122\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"232\" y=\"92\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">4 Ω</text><line x1=\"214\" y1=\"122\" x2=\"214\" y2=\"138.5\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M 214 138.5 A 6.5 6.5 0 0 1 214 151.5 A 6.5 6.5 0 0 1 214 164.5 A 6.5 6.5 0 0 1 214 177.5\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"214\" y1=\"177.5\" x2=\"214\" y2=\"194\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"232\" y=\"162\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">j2 Ω</text><line x1=\"214\" y1=\"52\" x2=\"255.0\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M 255.0 52 A 7.5 7.5 0 0 1 270.0 52 A 7.5 7.5 0 0 1 285.0 52 A 7.5 7.5 0 0 1 300.0 52 A 7.5 7.5 0 0 1 315.0 52\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"315.0\" y1=\"52\" x2=\"356\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"285\" y=\"32\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">j6 Ω</text><line x1=\"104\" y1=\"194\" x2=\"356\" y2=\"194\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"356\" cy=\"52\" r=\"4.2\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"356\" cy=\"194\" r=\"4.2\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><text x=\"356\" y=\"38\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"14\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">a</tspan></text><text x=\"356\" y=\"212\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"14\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">b</tspan></text><line x1=\"360\" y1=\"52\" x2=\"412\" y2=\"52\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-dasharray=\"4,3\"/><line x1=\"360\" y1=\"194\" x2=\"412\" y2=\"194\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-dasharray=\"4,3\"/><line x1=\"412\" y1=\"52\" x2=\"412\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-dasharray=\"4,3\"/><line x1=\"412\" y1=\"158\" x2=\"412\" y2=\"194\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-dasharray=\"4,3\"/><rect x=\"386\" y=\"88\" width=\"52\" height=\"70\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"412\" y=\"120\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"14.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">Z</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">L</tspan></text><text x=\"412\" y=\"140\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">= ?</text></g></svg>",
+    "steps": [
+      "(1) 断开负载 Z<sub>L</sub>，将电压源 V<sub>s</sub> 短路求 Z<sub>Th</sub>：Z<sub>Th</sub> = [(−j5) ∥ (4 + j2)] + j6。",
+      "计算并联部分：(−j5)(4 + j2)/(4 + j2 − j5) = (10 − j20)/(4 − j3) = [(10 − j20)(4 + j3)]/25 = (100 − j50)/25 = 4 − j2 Ω。",
+      "加上串联 j6 Ω 得：<strong>Z<sub>Th</sub> = (4 − j2) + j6 = 4 + j4 Ω</strong>。",
+      "保留电压源 V<sub>s</sub> = 30∠0° V，端口 a–b 开路时 j6 Ω 支路无电流，由分压公式得：V<sub>Th</sub> = [(4 + j2)/(4 + j2 − j5)] × 30 = [(4 + j2)/(4 − j3)] × 30 = [(4 + j2)(4 + j3)/25] × 30 = [(10 + j20)/25] × 30 = <strong>12 + j24 V</strong>（模平方 |V<sub>Th</sub>|² = 12² + 24² = 720 V²，|V<sub>Th</sub>| = 12√5 ≈ 26.83 V）。",
+      "(2) 由交流最大平均功率传输定理（共轭匹配）：<strong>Z<sub>L</sub> = Z<sub>Th</sub>* = 4 − j4 Ω</strong>。",
+      "(3) 题给 V<sub>s</sub> 为<strong>峰值相量</strong>，故 V<sub>Th</sub> 也是峰值相量，最大平均功率公式分母为 <strong>8R<sub>Th</sub></strong>：P<sub>avg,max</sub> = |V<sub>Th</sub>|² / (8R<sub>Th</sub>) = 720 / (8 × 4) = <strong>22.5 W</strong>。"
+    ],
+    "ans": "<p>(1) Z<sub>Th</sub> = 4 + j4 Ω，V<sub>Th</sub> = 12 + j24 V（≈ 26.83∠63.43° V）；(2) Z<sub>L</sub> = 4 − j4 Ω；(3) P<sub>avg,max</sub> = 22.5 W。</p>",
+    "note": "终极易错点：务必看清电源相量是<strong>峰值（Amplitude）</strong>还是<strong>有效值（RMS）</strong>！峰值相量用 P<sub>max</sub> = |V<sub>Th</sub>|²/(8R<sub>Th</sub>)，有效值相量用 P<sub>max</sub> = |V<sub>Th,rms</sub>|²/(4R<sub>Th</sub>)，相差整整 2 倍！",
+    "exp": [
+      "考点：交流戴维南等效、复数共轭匹配条件、峰值相量下的最大平均功率公式。",
+      "得分要点：Z<sub>Th</sub> 3 分；V<sub>Th</sub> 3 分；共轭匹配 Z<sub>L</sub> 2 分；P<sub>avg,max</sub>（正确选 8R<sub>Th</sub>）2 分。",
+      "认知层次说明：L4 分析，综合考查复数运算、戴维南化简与功率公式辨析。"
+    ],
+    "exp_html": "<li>考点：交流戴维南等效、复数共轭匹配条件、峰值相量下的最大平均功率公式。</li><li>得分要点：Z<sub>Th</sub> 3 分；V<sub>Th</sub> 3 分；共轭匹配 Z<sub>L</sub> 2 分；P<sub>avg,max</sub>（正确选 8R<sub>Th</sub>）2 分。</li><li>认知层次说明：L4 分析，综合考查复数运算、戴维南化简与功率公式辨析。</li><li>常见失分点：峰值相量误用 4R<sub>Th</sub> 导致功率多算一倍，或忘记对 Z<sub>Th</sub> 取共轭。</li>",
+    "lib": "ckt",
+    "id": "ckt-30",
+    "new": true
+  },
+  {
+    "no": "31",
+    "chapter": "第8章",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "并联 RLC 电路的谐振角频率、品质因数与带宽",
+    "q": "<p class=\"stem\">如图所示并联 RLC 谐振电路由交流电流源 I<sub>s</sub>(jω) 激励，已知 R<sub>1</sub> = 5 kΩ，R<sub>2</sub> = 20 kΩ，L = 25 mH，C = 10 μF。求：(1) 合并后的等效并联总电阻 R<sub>T</sub>；(2) 谐振角频率 ω<sub>r</sub>；(3) 品质因数 Q；(4) 半功率带宽 BW（rad/s）。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 492 218\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题31 并联 RLC 谐振电路\"><defs><marker id=\"ar-c31\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-c31\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-c31\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker></defs><line x1=\"88\" y1=\"50\" x2=\"432\" y2=\"50\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"178\" x2=\"432\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"50\" x2=\"88\" y2=\"93\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"135\" x2=\"88\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"88\" cy=\"114\" r=\"21\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><line x1=\"88\" y1=\"125\" x2=\"88\" y2=\"105\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-linecap=\"round\" marker-end=\"url(#ab-c31)\"/><text x=\"60\" y=\"118\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">I</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">s</tspan>(jω)</text><circle cx=\"174\" cy=\"50\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"174\" cy=\"178\" r=\"3.5\" fill=\"#1e293b\"/><polyline points=\"174,50 174,87.0 166.5,89.2 181.5,93.8 166.5,98.2 181.5,102.8 166.5,107.2 181.5,111.8 166.5,116.2 181.5,120.8 166.5,125.2 181.5,129.8 166.5,134.2 181.5,138.8 174,141.0 174,178\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"174\" y=\"34\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">1</tspan> = 5 kΩ</text><circle cx=\"260\" cy=\"50\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"260\" cy=\"178\" r=\"3.5\" fill=\"#1e293b\"/><line x1=\"260\" y1=\"50\" x2=\"260\" y2=\"84.0\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M 260 84.0 A 7.5 7.5 0 0 1 260 99.0 A 7.5 7.5 0 0 1 260 114.0 A 7.5 7.5 0 0 1 260 129.0 A 7.5 7.5 0 0 1 260 144.0\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"144.0\" x2=\"260\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"260\" y=\"34\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">L</tspan> = 25 mH</text><circle cx=\"346\" cy=\"50\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"346\" cy=\"178\" r=\"3.5\" fill=\"#1e293b\"/><line x1=\"346\" y1=\"50\" x2=\"346\" y2=\"109.5\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"346\" y1=\"118.5\" x2=\"346\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"330\" y1=\"109.5\" x2=\"362\" y2=\"109.5\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"330\" y1=\"118.5\" x2=\"362\" y2=\"118.5\" stroke=\"#1d4ed8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><text x=\"346\" y=\"34\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">C</tspan> = 10 μF</text><polyline points=\"432,50 432,87.0 424.5,89.2 439.5,93.8 424.5,98.2 439.5,102.8 424.5,107.2 439.5,111.8 424.5,116.2 439.5,120.8 424.5,125.2 439.5,129.8 424.5,134.2 439.5,138.8 432,141.0 432,178\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"432\" y=\"34\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">2</tspan> = 20 kΩ</text><text x=\"260\" y=\"204\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">并联谐振电路：求谐振角频率 ω<tspan baseline-shift=\"sub\" font-size=\"10.5\">r</tspan>、品质因数 <tspan font-style=\"italic\">Q</tspan> 与带宽 BW</text></svg>",
+    "steps": [
+      "(1) 两并联电阻合并为单一等效并联电阻：R<sub>T</sub> = R<sub>1</sub> ∥ R<sub>2</sub> = (5 × 20)/(5 + 20) = <strong>4 kΩ</strong>（4000 Ω）。",
+      "(2) 并联 RLC 谐振角频率：ω<sub>r</sub> = 1/√(LC) = 1/√(25×10<sup>−3</sup> × 10×10<sup>−6</sup>) = 1/√(2.5×10<sup>−7</sup>) = 1/(5×10<sup>−4</sup>) = <strong>2000 rad/s</strong>。",
+      "(3) 并联谐振品质因数（注意与串联公式互为倒数）：Q = ω<sub>r</sub> R<sub>T</sub> C = 2000 × 4000 × 10×10<sup>−6</sup> = <strong>80</strong>（亦可由 Q = R<sub>T</sub>/(ω<sub>r</sub>L) = 4000/(2000 × 0.025) = 80 交叉验算）。",
+      "(4) 带宽：BW = ω<sub>r</sub> / Q = 2000 / 80 = <strong>25 rad/s</strong>（亦可用并联公式 BW = 1/(R<sub>T</sub>C) = 1/(4000 × 10<sup>−5</sup>) = 25 rad/s 直接验算）。"
+    ],
+    "ans": "<p>(1) R<sub>T</sub> = 4 kΩ；(2) ω<sub>r</sub> = 2000 rad/s；(3) Q = 80；(4) BW = 25 rad/s。</p>",
+    "note": "串联 vs 并联谐振核心对比：<strong>并联 Q = R<sub>T</sub>/(ω<sub>r</sub>L) = ω<sub>r</sub>R<sub>T</sub>C</strong>（R 越大，损耗越小，Q 越高），而串联 Q = ω<sub>r</sub>L/R（R 越小 Q 越高）。切勿混用！",
+    "exp": [
+      "考点：并联 RLC 谐振参数（R<sub>T</sub>、ω<sub>r</sub>、Q、BW）计算与串并联公式辨析。",
+      "得分要点：R<sub>T</sub> 2 分；ω<sub>r</sub> 3 分；Q 3 分；BW 2 分。",
+      "认知层次说明：L3 应用，补全第 8 章除串联谐振外的并联谐振高频考点。"
+    ],
+    "exp_html": "<li>考点：并联 RLC 谐振参数（R<sub>T</sub>、ω<sub>r</sub>、Q、BW）计算与串并联公式辨析。</li><li>得分要点：R<sub>T</sub> 2 分；ω<sub>r</sub> 3 分；Q 3 分；BW 2 分。</li><li>认知层次说明：L3 应用，补全第 8 章除串联谐振外的并联谐振高频考点。</li><li>常见失分点：忘记先合并 R<sub>1</sub> ∥ R<sub>2</sub>，或错用串联品质因数公式 ω<sub>r</sub>L/R<sub>T</sub>。</li>",
+    "lib": "ckt",
+    "id": "ckt-31",
+    "new": true
+  },
+  {
+    "no": "32",
+    "chapter": "第8章",
+    "bloom": "L4 分析",
+    "type": "综合题",
+    "diff": 3,
+    "title": "由波特幅频渐近线图反推传递函数 H(jω)",
+    "q": "<p class=\"stem\">某最小相位系统的波特幅频渐近线图如图所示：当 ω ≤ 2 rad/s 时增益恒为 +20 dB（斜率 0 dB/dec）；在 2 ≤ ω ≤ 20 rad/s 区间斜率为 −20 dB/dec（在 ω = 20 rad/s 处降至 0 dB）；在 20 ≤ ω ≤ 200 rad/s 区间保持 0 dB（斜率 0 dB/dec）；当 ω ≥ 200 rad/s 时斜率变为 −40 dB/dec。反推该系统的传递函数 H(jω)（给出标准时间常数形式与多项式形式）。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 506 196\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题32 波特幅频渐近线图反推传递函数\"><defs><marker id=\"ar-c32\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-c32\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-c32\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker></defs><line x1=\"72\" y1=\"50.0\" x2=\"420\" y2=\"50.0\" stroke=\"#e2e8f0\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4,4\"/><text x=\"64\" y=\"54.0\" text-anchor=\"end\" fill=\"#475569\" font-size=\"11.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+20</text><line x1=\"72\" y1=\"86.0\" x2=\"420\" y2=\"86.0\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4,4\"/><text x=\"64\" y=\"90.0\" text-anchor=\"end\" fill=\"#475569\" font-size=\"11.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">0</text><line x1=\"72\" y1=\"122.0\" x2=\"420\" y2=\"122.0\" stroke=\"#e2e8f0\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4,4\"/><text x=\"64\" y=\"126.0\" text-anchor=\"end\" fill=\"#475569\" font-size=\"11.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−20</text><line x1=\"72\" y1=\"158.0\" x2=\"420\" y2=\"158.0\" stroke=\"#e2e8f0\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4,4\"/><text x=\"64\" y=\"162.0\" text-anchor=\"end\" fill=\"#475569\" font-size=\"11.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−40</text><line x1=\"105.7\" y1=\"36\" x2=\"105.7\" y2=\"168\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"3,3\"/><line x1=\"217.7\" y1=\"36\" x2=\"217.7\" y2=\"168\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"3,3\"/><line x1=\"329.7\" y1=\"36\" x2=\"329.7\" y2=\"168\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"3,3\"/><line x1=\"72\" y1=\"168\" x2=\"430\" y2=\"168\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#ak-c32)\"/><line x1=\"72\" y1=\"168\" x2=\"72\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#ak-c32)\"/><text x=\"436\" y=\"172\" text-anchor=\"start\" fill=\"#1e293b\" font-size=\"12\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">ω (log)</text><text x=\"64\" y=\"24\" text-anchor=\"end\" fill=\"#1e293b\" font-size=\"12\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">|H| (dB)</text><polyline points=\"72.0,50.0 105.7,50.0 217.7,86.0 329.7,86.0 408.0,136.3\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"105.7\" cy=\"50.0\" r=\"3.8\" fill=\"#dc2626\"/><circle cx=\"217.7\" cy=\"86.0\" r=\"3.8\" fill=\"#dc2626\"/><circle cx=\"329.7\" cy=\"86.0\" r=\"3.8\" fill=\"#dc2626\"/><text x=\"72.0\" y=\"184\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"11.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">1</text><text x=\"105.7\" y=\"184\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"11.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">2</text><text x=\"217.7\" y=\"184\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"11.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">20</text><text x=\"329.7\" y=\"184\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"11.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">200</text><text x=\"408.0\" y=\"184\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"11.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">1000</text><text x=\"88.9\" y=\"40\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"11\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">0 dB/dec</text><text x=\"173.7\" y=\"62\" text-anchor=\"start\" fill=\"#1d4ed8\" font-size=\"11.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−20 dB/dec</text><text x=\"273.7\" y=\"76\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"11.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">0 dB/dec</text><text x=\"347.7\" y=\"134\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"11.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−40 dB/dec</text></svg>",
+    "steps": [
+      "读取低频直流增益 K：ω ≤ 2 rad/s 时幅频渐近线水平且为 +20 dB，由 20 lg K = 20 得 K = 10<sup>20/20</sup> = <strong>10</strong>（不含原点处的积分或微分因子）。",
+      "逐个分析转折频率处的斜率变化量 Δm（后段斜率 − 前段斜率）：① 在 ω<sub>1</sub> = 2 rad/s 处，斜率由 0 变为 −20 dB/dec，Δm = −20 dB/dec，对应分母一阶极点因子 <strong>1 / (1 + jω/2)</strong>。",
+      "② 在 ω<sub>2</sub> = 20 rad/s 处，斜率由 −20 变为 0 dB/dec，Δm = +20 dB/dec，对应分子一阶零点因子 <strong>(1 + jω/20)</strong>。",
+      "③ 在 ω<sub>3</sub> = 200 rad/s 处，斜率由 0 变为 −40 dB/dec，Δm = −40 dB/dec，对应分母二重极点因子 <strong>1 / (1 + jω/200)²</strong>。",
+      "拼装标准时间常数形式：<strong>H(jω) = 10(1 + jω/20) / [(1 + jω/2)(1 + jω/200)²]</strong>。",
+      "化简为首一多项式形式：分子提 1/20、分母提 1/(2 × 200²) = 1/80000，常数因子为 10 × (80000/20) = 40000，故 <strong>H(jω) = 40000(20 + jω) / [(2 + jω)(200 + jω)²]</strong>。验算：ω → 0 时 H(0) = 40000×20/(2×40000) = 10（+20 dB），无误。"
+    ],
+    "ans": "<p>标准形式：H(jω) = 10(1 + jω/20) / [(1 + jω/2)(1 + jω/200)²]；多项式形式：H(jω) = 40000(20 + jω) / [(2 + jω)(200 + jω)²]。</p>",
+    "note": "波特图反推四步法：① 先由低频水平段求 K = 10<sup>dB/20</sup>；② 每个转折点只看<strong>斜率变化量 Δm</strong>（+20 对应分子一阶零点，−20 对应分母一阶极点，−40 对应分母二重极点）；③ 写出 (1 + jω/ω<sub>c</sub>) 标准型；④ 令 ω → 0 代回核对直流增益。",
+    "exp": [
+      "考点：由波特幅频渐近线图反推直流增益、转折频率及零极点阶次。",
+      "得分要点：低频增益 K 2 分；三个转折点斜率变化分析 5 分；标准型与多项式化简 3 分。",
+      "认知层次说明：L4 分析，逆向考查波特图与传递函数的双向对应关系。"
+    ],
+    "exp_html": "<li>考点：由波特幅频渐近线图反推直流增益、转折频率及零极点阶次。</li><li>得分要点：低频增益 K 2 分；三个转折点斜率变化分析 5 分；标准型与多项式化简 3 分。</li><li>认知层次说明：L4 分析，逆向考查波特图与传递函数的双向对应关系。</li><li>常见失分点：直接用当前段斜率而非「斜率变化量 Δm」判断零极点，或多项式化简时漏算常数系数。</li>",
+    "lib": "ckt",
+    "id": "ckt-32",
+    "new": true
+  },
+  {
+    "no": "01",
+    "chapter": "第1章 矢量分析",
+    "bloom": "L2 理解",
+    "type": "综合辨析",
+    "diff": 2,
+    "title": "矢量恒等式、曲线坐标单位矢量与静电场判别",
+    "q": "<p class=\"stem\">(1) 判断下列关于矢量分析与场论的说法正误并简述理由：① 圆柱坐标系下的单位矢量 e<sub>r</sub>、e<sub>φ</sub> 在空间各点方向恒定不变；② 有限区域内只要已知矢量场 F 的散度与旋度，即可唯一确定该矢量场；③ 对任意光滑标量场 φ 与矢量场 A，恒有 ∇ × (∇φ) = 0 及 ∇ · (∇ × A) = 0；④ 标量场梯度的方向是该标量变化率最大的方向。(2) 已知 a = 2e<sub>x</sub> − e<sub>y</sub> + 2e<sub>z</sub>，若 b = e<sub>x</sub> + ke<sub>y</sub> + e<sub>z</sub> 与 a 垂直，求 k，并说明点积为 0 与叉积为 0 的几何意义。(3) 判别 E<sub>1</sub> = 2ye<sub>x</sub> + 2xe<sub>y</sub> + 4ze<sub>z</sub> 与 E<sub>2</sub> = 3ye<sub>x</sub> + xe<sub>y</sub> + 2ze<sub>z</sub> 中哪一个可能是静电场。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 480 226\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题01 圆柱坐标系单位矢量随空间位置变化示意图\"><defs><marker id=\"ar-e01\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e01\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e01\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e01\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><line x1=\"66\" y1=\"152\" x2=\"361\" y2=\"152\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#ak-e01)\"/><line x1=\"186\" y1=\"198\" x2=\"186\" y2=\"26\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#ak-e01)\"/><text x=\"370\" y=\"157\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">x</tspan></text><text x=\"186\" y=\"18\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">y</tspan></text><text x=\"176\" y=\"168\" text-anchor=\"end\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">O</text><circle cx=\"186\" cy=\"152\" r=\"76\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/><line x1=\"186\" y1=\"152\" x2=\"255\" y2=\"120\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"3,3\"/><circle cx=\"255\" cy=\"120\" r=\"3.8\" fill=\"#1d4ed8\"/><line x1=\"255\" y1=\"120\" x2=\"291\" y2=\"103\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-linecap=\"round\" marker-end=\"url(#ab-e01)\"/><line x1=\"255\" y1=\"120\" x2=\"238\" y2=\"84\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-linecap=\"round\" marker-end=\"url(#ar-e01)\"/><text x=\"297\" y=\"106\" text-anchor=\"start\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">e<tspan baseline-shift=\"sub\" font-size=\"10.5\">r</tspan>(P₁)</text><text x=\"241\" y=\"76\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">e<tspan baseline-shift=\"sub\" font-size=\"10.5\">φ</tspan>(P₁)</text><line x1=\"186\" y1=\"152\" x2=\"132\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"3,3\"/><circle cx=\"132\" cy=\"98\" r=\"3.8\" fill=\"#1d4ed8\"/><line x1=\"132\" y1=\"98\" x2=\"104\" y2=\"70\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-linecap=\"round\" marker-end=\"url(#ab-e01)\"/><line x1=\"132\" y1=\"98\" x2=\"104\" y2=\"126\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-linecap=\"round\" marker-end=\"url(#ar-e01)\"/><text x=\"98\" y=\"70\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">e<tspan baseline-shift=\"sub\" font-size=\"10.5\">r</tspan>(P₂)</text><text x=\"98\" y=\"134\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">e<tspan baseline-shift=\"sub\" font-size=\"10.5\">φ</tspan>(P₂)</text><text x=\"240\" y=\"214\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">曲线坐标系（如圆柱坐标）中不同位置处的单位矢量示意</text></svg>",
+    "steps": [
+      "(1) ① <strong>错误</strong>：直角坐标单位矢量方向恒定，但圆柱坐标的 e<sub>r</sub>、e<sub>φ</sub>（以及球坐标的 e<sub>r</sub>、e<sub>θ</sub>、e<sub>φ</sub>）方向随空间方位角变化；② <strong>错误</strong>：由亥姆霍兹定理，有限区域内除散度与旋度外，还必须给定<strong>边界条件</strong>才能唯一确定矢量场；③ <strong>正确</strong>：梯度的旋度恒为零、旋度的散度恒为零；④ <strong>正确</strong>：梯度方向即方向导数最大（变化率最大）的方向。",
+      "(2) 两矢量垂直 ⇔ 点积为 0：a · b = 2×1 + (−1)×k + 2×1 = 4 − k = 0 ⇒ <strong>k = 4</strong>。几何意义：点积为 0 表示两矢量相互<strong>垂直</strong>，叉积为 0 表示两矢量相互<strong>平行</strong>。",
+      "(3) 静电场是无旋场（保守场），必满足 ∇ × E = 0（且 ∮<sub>C</sub> E · dl = 0，存在标量电位使 E = −∇φ）。分别求旋度：∇ × E<sub>1</sub> = (0−0)e<sub>x</sub> + (0−0)e<sub>y</sub> + (2−2)e<sub>z</sub> = <strong>0</strong>；而 ∇ × E<sub>2</sub> = (1−3)e<sub>z</sub> = −2e<sub>z</sub> ≠ 0。故 <strong>E<sub>1</sub> 可能是静电场</strong>，E<sub>2</sub> 不可能。"
+    ],
+    "ans": "<p>(1) ① ×、② ×、③ ✓、④ ✓；(2) k = 4（点积为 0 垂直，叉积为 0 平行）；(3) E<sub>1</sub> 可能是静电场（满足 ∇ × E<sub>1</sub> = 0）。</p>",
+    "note": "概念高频坑点：静电场是<strong>无旋场</strong>（∇ × E = 0），<strong>不是无散场</strong>（∇ · E = ρ/ε ≠ 0）；只有恒定磁场 B（∇ · B = 0）和恒定电场中的电流密度 J（∇ · J = 0）才是无散场。",
+    "exp": [
+      "考点：矢量恒等式、亥姆霍兹定理、曲线坐标单位矢量、静电场的无旋性判别。",
+      "得分要点：(1) 4 分；(2) 2 分；(3) 旋度计算与结论 4 分。",
+      "认知层次说明：L2 理解，整合覆盖填空、选择、判断全部场论基础概念。"
+    ],
+    "exp_html": "<li>考点：矢量恒等式、亥姆霍兹定理、曲线坐标单位矢量、静电场的无旋性判别。</li><li>得分要点：(1) 4 分；(2) 2 分；(3) 旋度计算与结论 4 分。</li><li>认知层次说明：L2 理解，整合覆盖填空、选择、判断全部场论基础概念。</li><li>常见失分点：混淆无旋场与无散场，或忘记有限域唯一性需要边界条件。</li>",
+    "lib": "em",
+    "id": "em-01",
+    "new": true
+  },
+  {
+    "no": "02",
+    "chapter": "第1章 矢量分析",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "由无旋场条件确定待定系数并检验散度",
+    "q": "<p class=\"stem\">已知三维矢量场 F = (pxy + z²)e<sub>x</sub> + (2x² + qyz)e<sub>y</sub> + (rxz + 3y²)e<sub>z</sub>。(1) 试确定常数 p、q、r 的值，使 F 为无旋场（保守场）；(2) 在上述 p、q、r 取值下，计算 ∇ · F 并判断 F 是否为无散场。</p>",
+    "steps": [
+      "(1) 在直角坐标系中计算旋度 ∇ × F 的三个分量：",
+      "x 分量：∂F<sub>z</sub>/∂y − ∂F<sub>y</sub>/∂z = 6y − qy = (6 − q)y；",
+      "y 分量：∂F<sub>x</sub>/∂z − ∂F<sub>z</sub>/∂x = 2z − rz = (2 − r)z；",
+      "z 分量：∂F<sub>y</sub>/∂x − ∂F<sub>x</sub>/∂y = 4x − px = (4 − p)x。",
+      "令 ∇ × F ≡ 0 对全空间 (x, y, z) 恒成立，得 6 − q = 0、2 − r = 0、4 − p = 0 ⇒ <strong>p = 4，q = 6，r = 2</strong>。",
+      "(2) 代入求散度：∇ · F = ∂F<sub>x</sub>/∂x + ∂F<sub>y</sub>/∂y + ∂F<sub>z</sub>/∂z = py + qz + rx = <strong>2x + 4y + 6z</strong> ≠ 0，故该场是无旋场但<strong>不是无散场</strong>。"
+    ],
+    "ans": "<p>(1) p = 4，q = 6，r = 2；(2) ∇ · F = 2x + 4y + 6z，不是无散场。</p>",
+    "note": "计算旋度行列式时，y 分量容易写反符号：记住循环顺序 (x,y,z) → (y,z,x) → (z,x,y)，即 (∇×F)<sub>y</sub> = ∂F<sub>x</sub>/∂z − ∂F<sub>z</sub>/∂x。",
+    "exp": [
+      "考点：直角坐标系下旋度与散度的偏导数计算、无旋场与无散场的定义。",
+      "得分要点：三个旋度分量 6 分；求解 p, q, r 2 分；散度与判断 2 分。",
+      "认知层次说明：L3 应用，是第 1 章矢量微积分必考计算题型。"
+    ],
+    "exp_html": "<li>考点：直角坐标系下旋度与散度的偏导数计算、无旋场与无散场的定义。</li><li>得分要点：三个旋度分量 6 分；求解 p, q, r 2 分；散度与判断 2 分。</li><li>认知层次说明：L3 应用，是第 1 章矢量微积分必考计算题型。</li><li>常见失分点：y 分量偏导顺序颠倒导致正负号错误。</li>",
+    "lib": "em",
+    "id": "em-02",
+    "new": true
+  },
+  {
+    "no": "03",
+    "chapter": "第1章 矢量分析",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "无限长均匀带电圆柱面的电场（高斯定理与线电荷极限）",
+    "q": "<p class=\"stem\">如图所示，一无限长空心圆柱面沿 z 轴放置，半径为 R，表面均匀分布面电荷密度 ρ<sub>s</sub>，周围空间充满介电常数为 ε 的均匀线性电介质。利用高斯定理求：(1) 圆柱面内部（r &lt; R）与外部（r &gt; R）的电位移矢量 D 和电场强度 E；(2) 若保持单位长度总电荷 ρ<sub>l</sub> = 2πRρ<sub>s</sub> 不变，令 R → 0 且取真空 ε = ε<sub>0</sub>，写出无限长线电荷的电场表达式。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 472 232\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题03 无限长均匀带电圆柱面与同轴高斯面\"><defs><marker id=\"ar-e03\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e03\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e03\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e03\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><line x1=\"224\" y1=\"206\" x2=\"224\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"1.7\" stroke-linecap=\"round\" marker-end=\"url(#ak-e03)\"/><text x=\"236\" y=\"24\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">z</tspan></text><rect x=\"188\" y=\"42\" width=\"72\" height=\"148\" fill=\"#eff6ff\" stroke=\"none\"/><line x1=\"188\" y1=\"42\" x2=\"188\" y2=\"190\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"42\" x2=\"260\" y2=\"190\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><ellipse cx=\"224\" cy=\"42\" rx=\"36\" ry=\"10\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2.0\"/><path d=\"M 188 190 A 36 10 0 0 0 260 190\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.0\"/><path d=\"M 188 190 A 36 10 0 0 1 260 190\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/><line x1=\"140\" y1=\"72\" x2=\"140\" y2=\"160\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-dasharray=\"5,4\"/><line x1=\"308\" y1=\"72\" x2=\"308\" y2=\"160\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-dasharray=\"5,4\"/><ellipse cx=\"224\" cy=\"72\" rx=\"84\" ry=\"18\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/><path d=\"M 140 160 A 84 18 0 0 0 308 160\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/><line x1=\"224\" y1=\"54\" x2=\"258\" y2=\"54\" stroke=\"#1d4ed8\" stroke-width=\"1.6\" stroke-linecap=\"round\" marker-end=\"url(#ab-e03)\"/><text x=\"241\" y=\"49\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan></text><line x1=\"224\" y1=\"116\" x2=\"304\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#ar-e03)\"/><circle cx=\"308\" cy=\"116\" r=\"3.8\" fill=\"#dc2626\"/><text x=\"280\" y=\"108\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">r</tspan></text><text x=\"320\" y=\"120\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">P</tspan>（高斯面）</text><line x1=\"112\" y1=\"72\" x2=\"134\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"112\" y1=\"160\" x2=\"134\" y2=\"160\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"118\" y1=\"72\" x2=\"118\" y2=\"160\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"106\" y=\"120\" text-anchor=\"end\" fill=\"#334155\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">l</tspan></text><text x=\"174\" y=\"48\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">面电荷 ρ<tspan baseline-shift=\"sub\" font-size=\"10.5\">s</tspan></text><text x=\"332\" y=\"162\" text-anchor=\"start\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">均匀介质 ε</text><text x=\"224\" y=\"218\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">无限长均匀带电圆柱面（半径 R）及同轴圆柱高斯面</text></svg>",
+    "steps": [
+      "(1) 由无限长轴对称性，在圆柱坐标系中场强与电位移仅沿径向且只与 r 有关：D = D<sub>r</sub>(r)e<sub>r</sub>，E = E<sub>r</sub>(r)e<sub>r</sub>。",
+      "作半径为 r、高度为 l 的同轴圆柱高斯面：上下底面 D ⊥ dS 通量为 0，侧面 D ∥ dS，故总电通量 ∮<sub>S</sub> D · dS = D<sub>r</sub>(r) · 2πrl。",
+      "当 <strong>r &lt; R</strong>（柱内）时，高斯面不包围任何自由电荷，Q<sub>enc</sub> = 0 ⇒ 2πrl D<sub>r</sub> = 0 ⇒ <strong>D = 0，E = 0</strong>。",
+      "当 <strong>r &gt; R</strong>（柱外）时，包围自由电荷 Q<sub>enc</sub> = ρ<sub>s</sub> · 2πRl。由高斯定理 2πrl D<sub>r</sub> = 2πRlρ<sub>s</sub> ⇒ D<sub>r</sub> = Rρ<sub>s</sub>/r，结合本构关系 D = εE 得：<strong>D = (Rρ<sub>s</sub>/r)e<sub>r</sub>，E = [Rρ<sub>s</sub>/(εr)]e<sub>r</sub></strong>。",
+      "(2) 代入 ρ<sub>l</sub> = 2πRρ<sub>s</sub>（即 Rρ<sub>s</sub> = ρ<sub>l</sub>/(2π)）与 ε = ε<sub>0</sub>，即退化为真空中无限长线电荷的电场：<strong>E = [ρ<sub>l</sub> / (2πε<sub>0</sub>r)]e<sub>r</sub></strong>。"
+    ],
+    "ans": "<p>(1) r &lt; R 时 D = 0、E = 0；r &gt; R 时 D = (Rρ<sub>s</sub>/r)e<sub>r</sub>、E = [Rρ<sub>s</sub>/(εr)]e<sub>r</sub>；(2) 无限长线电荷 E = [ρ<sub>l</sub>/(2πε<sub>0</sub>r)]e<sub>r</sub>。</p>",
+    "note": "同轴圆柱高斯面务必说明“上下底面通量为零、仅侧面有通量 2πrlD<sub>r</sub>”；介质中优先对 D 用高斯定理 ∮ D·dS = Q<sub>free</sub>，再用 E = D/ε。",
+    "exp": [
+      "考点：轴对称高斯定理、电位移矢量与本构关系、无限长线电荷电场推导。",
+      "得分要点：对称性与高斯面 3 分；内外分区求解 5 分；线电荷退化极限 2 分。",
+      "认知层次说明：L3 应用，涵盖无限长柱面与线电荷两类典型轴对称场。"
+    ],
+    "exp_html": "<li>考点：轴对称高斯定理、电位移矢量与本构关系、无限长线电荷电场推导。</li><li>得分要点：对称性与高斯面 3 分；内外分区求解 5 分；线电荷退化极限 2 分。</li><li>认知层次说明：L3 应用，涵盖无限长柱面与线电荷两类典型轴对称场。</li><li>常见失分点：漏写矢量方向 e<sub>r</sub>，或把柱面面积 2πRl 错写为 πR²l。</li>",
+    "lib": "em",
+    "id": "em-03",
+    "new": true
+  },
+  {
+    "no": "04",
+    "chapter": "第2章 静电场与边界",
+    "bloom": "L4 分析",
+    "type": "计算题",
+    "diff": 3,
+    "title": "球形非均匀体电荷分布的全空间电场（分区域高斯定理）",
+    "q": "<p class=\"stem\">如图所示，真空中半径为 R 的球形区域内分布着球对称体电荷，体电荷密度为 ρ(r) = ρ<sub>0</sub>(r / R)（r ≤ R，ρ<sub>0</sub> 为正常数），球外无电荷。利用高斯定理求：(1) 球内（r ≤ R）的电场强度 E；(2) 球外（r ≥ R）的电场强度 E；(3) 检验 r = R 处电场强度的连续性。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 504 232\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题04 球形非均匀体电荷分布与同心高斯球面\"><defs><marker id=\"ar-e04\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e04\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e04\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e04\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><circle cx=\"224\" cy=\"112\" r=\"88\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/><circle cx=\"224\" cy=\"112\" r=\"58\" fill=\"#e0f2fe\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><circle cx=\"224\" cy=\"112\" r=\"32\" fill=\"none\" stroke=\"#0f7a55\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/><circle cx=\"224\" cy=\"112\" r=\"3.2\" fill=\"#0f172a\"/><line x1=\"224\" y1=\"112\" x2=\"253\" y2=\"102\" stroke=\"#0f7a55\" stroke-width=\"1.6\" stroke-linecap=\"round\" marker-end=\"url(#ag-e04)\"/><text x=\"238\" y=\"96\" text-anchor=\"middle\" fill=\"#0f7a55\" font-size=\"12\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">r</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">1</tspan></text><line x1=\"224\" y1=\"112\" x2=\"172\" y2=\"136\" stroke=\"#1d4ed8\" stroke-width=\"1.7\" stroke-linecap=\"round\" marker-end=\"url(#ab-e04)\"/><text x=\"190\" y=\"144\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">R</tspan></text><line x1=\"224\" y1=\"112\" x2=\"286\" y2=\"174\" stroke=\"#dc2626\" stroke-width=\"1.7\" stroke-linecap=\"round\" marker-end=\"url(#ar-e04)\"/><text x=\"274\" y=\"156\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">r</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">2</tspan></text><text x=\"332\" y=\"62\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">球外高斯面 (r &gt; R)</text><text x=\"332\" y=\"108\" text-anchor=\"start\" fill=\"#0f7a55\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">球内高斯面 (r &lt; R)</text><text x=\"332\" y=\"152\" text-anchor=\"start\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">体电荷区：ρ(r) = ρ₀(r/R)</text><text x=\"224\" y=\"218\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">球对称非均匀体电荷分布（真空区域，r ≤ R）</text></svg>",
+    "steps": [
+      "由球对称性，在球坐标系中 E = E<sub>r</sub>(r)e<sub>r</sub>。作半径为 r 的同心球高斯面，通量为 ∮<sub>S</sub> E · dS = 4πr² E<sub>r</sub>(r)。",
+      "(1) <strong>球内（r ≤ R）</strong>：半径 r 球面内包围的电荷为 Q(r) = ∫<sub>0</sub><sup>r</sup> ρ<sub>0</sub>(r′/R) · 4πr′² dr′ = (4πρ<sub>0</sub>/R) ∫<sub>0</sub><sup>r</sup> r′³ dr′ = (4πρ<sub>0</sub>/R) · (r⁴/4) = <strong>πρ<sub>0</sub>r⁴ / R</strong>。",
+      "由高斯定理 4πr² E<sub>r</sub> = Q(r)/ε<sub>0</sub> = πρ<sub>0</sub>r⁴/(ε<sub>0</sub>R) ⇒ <strong>E = [ρ<sub>0</sub>r² / (4ε<sub>0</sub>R)]e<sub>r</sub></strong>（r ≤ R）。",
+      "(2) <strong>球外（r ≥ R）</strong>：高斯面包围全部电荷 Q<sub>tot</sub> = Q(R) = <strong>πρ<sub>0</sub>R³</strong>。",
+      "由高斯定理 4πr² E<sub>r</sub> = Q<sub>tot</sub>/ε<sub>0</sub> ⇒ <strong>E = [ρ<sub>0</sub>R³ / (4ε<sub>0</sub>r²)]e<sub>r</sub></strong>（r ≥ R）。可见球外电场完全等效于全部电荷 Q<sub>tot</sub> 集中在球心的静止点电荷电场 E = [Q<sub>tot</sub>/(4πε<sub>0</sub>r²)]e<sub>r</sub> = Q<sub>tot</sub>r / (4πε<sub>0</sub>r³)。",
+      "(3) <strong>连续性检验</strong>：r = R<sup>−</sup> 时 E<sub>r</sub>(R<sup>−</sup>) = ρ<sub>0</sub>R²/(4ε<sub>0</sub>R) = ρ<sub>0</sub>R/(4ε<sub>0</sub>)；r = R<sup>+</sup> 时 E<sub>r</sub>(R<sup>+</sup>) = ρ<sub>0</sub>R³/(4ε<sub>0</sub>R²) = ρ<sub>0</sub>R/(4ε<sub>0</sub>)，两者相等，结果自洽。"
+    ],
+    "ans": "<p>r ≤ R 时 E = [ρ<sub>0</sub>r²/(4ε<sub>0</sub>R)]e<sub>r</sub>；r ≥ R 时 E = [ρ<sub>0</sub>R³/(4ε<sub>0</sub>r²)]e<sub>r</sub>；在 r = R 处连续且均等于 ρ<sub>0</sub>R/(4ε<sub>0</sub>)。</p>",
+    "note": "分区域高斯定理铁律：求球内场强时积分上限是<strong>变量 r</strong>（不是常数 R），求球外场强时积分上限才是 R；算完必须把 r = R 代入内外两式核对是否相等！",
+    "exp": [
+      "考点：球对称非均匀体电荷的高斯定理分区积分与边界连续性检验。",
+      "得分要点：球内电荷积分与 E 4 分；球外总电荷与 E 4 分；r = R 连续性校验 2 分。",
+      "认知层次说明：L4 分析，要求熟练掌握球壳体积元 dτ = 4πr′²dr′ 积分。"
+    ],
+    "exp_html": "<li>考点：球对称非均匀体电荷的高斯定理分区积分与边界连续性检验。</li><li>得分要点：球内电荷积分与 E 4 分；球外总电荷与 E 4 分；r = R 连续性校验 2 分。</li><li>认知层次说明：L4 分析，要求熟练掌握球壳体积元 dτ = 4πr′²dr′ 积分。</li><li>常见失分点：球内直接代入总电荷 Q(R)，或体积元漏写 4πr′²。</li>",
+    "lib": "em",
+    "id": "em-04",
+    "new": true
+  },
+  {
+    "no": "05",
+    "chapter": "第2章 静电场与边界",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "平行板电容器的一维拉普拉斯方程（上极板接地变式）",
+    "q": "<p class=\"stem\">如图所示，平行板电容器两极板面积为 S、间距为 d，板间充满介电常数为 ε 的均匀无源理想介质。设下极板位于 z = 0 处接直流电压 U<sub>0</sub>，上极板位于 z = d 处接地（φ = 0）。忽略边缘效应，利用拉普拉斯方程求：(1) 极板间的电位分布 φ(z)；(2) 极板间的电场强度 E 与电位移矢量 D；(3) 下、上极板上的面电荷密度及电容量 C。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 504 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题05 上极板接地的平行板电容器\"><defs><marker id=\"ar-e05\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e05\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e05\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e05\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><rect x=\"148\" y=\"60\" width=\"212\" height=\"96\" fill=\"#f0f9ff\" stroke=\"none\"/><rect x=\"148\" y=\"50\" width=\"212\" height=\"10\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"148\" y=\"156\" width=\"212\" height=\"10\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"148\" y1=\"178\" x2=\"148\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#ak-e05)\"/><text x=\"136\" y=\"26\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">z</tspan></text><text x=\"136\" y=\"60\" text-anchor=\"end\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">z</tspan> = <tspan font-style=\"italic\">d</tspan></text><text x=\"136\" y=\"166\" text-anchor=\"end\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">z</tspan> = 0</text><line x1=\"360\" y1=\"55\" x2=\"396\" y2=\"55\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"396\" y1=\"55\" x2=\"396\" y2=\"67\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"384\" y1=\"67\" x2=\"408\" y2=\"67\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"388\" y1=\"72\" x2=\"404\" y2=\"72\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"392\" y1=\"77\" x2=\"400\" y2=\"77\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><text x=\"408\" y=\"48\" text-anchor=\"start\" fill=\"#0f7a55\" font-size=\"12\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">φ = 0（接地）</text><line x1=\"76\" y1=\"55\" x2=\"148\" y2=\"55\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"76\" y1=\"161\" x2=\"148\" y2=\"161\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"76\" y1=\"55\" x2=\"76\" y2=\"103\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"76\" y1=\"113\" x2=\"76\" y2=\"161\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"69\" y1=\"103\" x2=\"83\" y2=\"103\" stroke=\"#1e293b\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><line x1=\"63\" y1=\"113\" x2=\"89\" y2=\"113\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"56\" y=\"104\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−</text><text x=\"56\" y=\"120\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"44\" y=\"112\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"14\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">U</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">0</tspan></text><line x1=\"376\" y1=\"60\" x2=\"376\" y2=\"156\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"370\" y1=\"60\" x2=\"382\" y2=\"60\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"370\" y1=\"156\" x2=\"382\" y2=\"156\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"388\" y=\"112\" text-anchor=\"start\" fill=\"#334155\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">d</tspan></text><text x=\"254\" y=\"112\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">均匀理想介质 ε（面积 S）</text><text x=\"254\" y=\"186\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">下极板接 +<tspan font-style=\"italic\">U</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">0</tspan>，上极板接地，求 φ(z) 与 E</text></svg>",
+    "steps": [
+      "(1) 板间无自由电荷（ρ = 0），电位满足拉普拉斯方程 ∇²φ = 0。忽略边缘效应，φ 仅随 z 变化，方程退化为 d²φ/dz² = 0。",
+      "积分两次得通解：φ(z) = c<sub>1</sub>z + c<sub>2</sub>。",
+      "代入边界条件：φ(0) = U<sub>0</sub> ⇒ c<sub>2</sub> = U<sub>0</sub>；φ(d) = 0 ⇒ c<sub>1</sub>d + U<sub>0</sub> = 0 ⇒ c<sub>1</sub> = −U<sub>0</sub>/d。故电位分布为 <strong>φ(z) = U<sub>0</sub>(1 − z/d)</strong>。",
+      "(2) 由 E = −∇φ = −e<sub>z</sub>(dφ/dz) 得：<strong>E = +(U<sub>0</sub>/d)e<sub>z</sub></strong>（方向沿 +z，由高电位下极板指向低电位上极板）；由本构关系得 <strong>D = εE = +(εU<sub>0</sub>/d)e<sub>z</sub></strong>。",
+      "(3) 下极板外法向为 +e<sub>z</sub>，面电荷密度 ρ<sub>s,下</sub> = D · e<sub>z</sub> = <strong>+εU<sub>0</sub>/d</strong>；上极板外法向为 −e<sub>z</sub>，ρ<sub>s,上</sub> = D · (−e<sub>z</sub>) = <strong>−εU<sub>0</sub>/d</strong>。极板带电量 Q = ρ<sub>s,下</sub> S = εSU<sub>0</sub>/d，故电容 <strong>C = Q/U<sub>0</sub> = εS/d</strong>。"
+    ],
+    "ans": "<p>(1) φ(z) = U<sub>0</sub>(1 − z/d)；(2) E = +(U<sub>0</sub>/d)e<sub>z</sub>，D = +(εU<sub>0</sub>/d)e<sub>z</sub>；(3) ρ<sub>s,下</sub> = +εU<sub>0</sub>/d，ρ<sub>s,上</sub> = −εU<sub>0</sub>/d，C = εS/d。</p>",
+    "note": "符号自检法：电场线永远<strong>从高电位指向低电位</strong>！本题下极板（z = 0）电位高、上极板（z = d）接地，故 E 必须沿 +e<sub>z</sub> 方向，切勿死背教材上正下负时的 −e<sub>z</sub>。",
+    "exp": [
+      "考点：无源区拉普拉斯方程 ∇²φ = 0 求解、电位与电场梯度关系、极板电荷与电容。",
+      "得分要点：拉普拉斯方程与通解 3 分；边界条件定常数 3 分；E、D 方向与电容 4 分。",
+      "认知层次说明：L3 应用，强化边界电位互换时的正负号判断。"
+    ],
+    "exp_html": "<li>考点：无源区拉普拉斯方程 ∇²φ = 0 求解、电位与电场梯度关系、极板电荷与电容。</li><li>得分要点：拉普拉斯方程与通解 3 分；边界条件定常数 3 分；E、D 方向与电容 4 分。</li><li>认知层次说明：L3 应用，强化边界电位互换时的正负号判断。</li><li>常见失分点：未看清哪块极板接地而直接照抄 −e<sub>z</sub>U<sub>0</sub>/d。</li>",
+    "lib": "em",
+    "id": "em-05",
+    "new": true
+  },
+  {
+    "no": "06",
+    "chapter": "第2章 静电场与边界",
+    "bloom": "L4 分析",
+    "type": "计算题",
+    "diff": 3,
+    "title": "含非均匀空间电荷的两平行板电极（一维泊松方程）",
+    "q": "<p class=\"stem\">如图所示，两无限大平行导体板分别位于 x = 0（接地，φ = 0）和 x = d（电位 φ = U<sub>0</sub>），板间为真空，充满体电荷密度为 ρ(x) = ρ<sub>0</sub>(1 − x/d) 的空间电荷（ρ<sub>0</sub> &gt; 0 为常数）。利用泊松方程求：(1) 极板间的电位分布 φ(x)；(2) 极板间的电场强度 E(x)。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 472 210\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题06 含非均匀空间电荷的两无限大平行板电极\"><defs><marker id=\"ar-e06\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e06\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e06\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e06\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><rect x=\"130\" y=\"38\" width=\"200\" height=\"128\" fill=\"#fef2f2\" stroke=\"none\"/><rect x=\"120\" y=\"38\" width=\"10\" height=\"128\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"330\" y=\"38\" width=\"10\" height=\"128\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"92\" y1=\"178\" x2=\"392\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#ak-e06)\"/><text x=\"400\" y=\"182\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">x</tspan></text><text x=\"125\" y=\"196\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">x</tspan> = 0</text><text x=\"335\" y=\"196\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">x</tspan> = <tspan font-style=\"italic\">d</tspan></text><line x1=\"94\" y1=\"102\" x2=\"120\" y2=\"102\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"94\" y1=\"102\" x2=\"94\" y2=\"114\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"82\" y1=\"114\" x2=\"106\" y2=\"114\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"86\" y1=\"119\" x2=\"102\" y2=\"119\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"90\" y1=\"124\" x2=\"98\" y2=\"124\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><text x=\"86\" y=\"86\" text-anchor=\"end\" fill=\"#0f7a55\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">φ = 0</text><line x1=\"340\" y1=\"102\" x2=\"370\" y2=\"102\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><circle cx=\"370\" cy=\"102\" r=\"3.6\" fill=\"#dc2626\"/><text x=\"380\" y=\"106\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">φ = <tspan font-style=\"italic\">U</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">0</tspan></text><text x=\"230\" y=\"92\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">真空体电荷区</text><text x=\"230\" y=\"116\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">ρ(x) = ρ<tspan baseline-shift=\"sub\" font-size=\"10.5\">0</tspan>(1 − x/d)</text><text x=\"152\" y=\"58\" text-anchor=\"middle\" fill=\"#ef4444\" font-size=\"12\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"152\" y=\"146\" text-anchor=\"middle\" fill=\"#ef4444\" font-size=\"12\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"186\" y=\"58\" text-anchor=\"middle\" fill=\"#ef4444\" font-size=\"12\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"186\" y=\"146\" text-anchor=\"middle\" fill=\"#ef4444\" font-size=\"12\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"230\" y=\"58\" text-anchor=\"middle\" fill=\"#ef4444\" font-size=\"12\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"230\" y=\"146\" text-anchor=\"middle\" fill=\"#ef4444\" font-size=\"12\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"294\" y=\"58\" text-anchor=\"middle\" fill=\"#ef4444\" font-size=\"12\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"294\" y=\"146\" text-anchor=\"middle\" fill=\"#ef4444\" font-size=\"12\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text></svg>",
+    "steps": [
+      "(1) 有源区电位满足泊松方程 ∇²φ = −ρ/ε<sub>0</sub>。由无限大平板对称性，φ 仅与 x 有关：d²φ/dx² = −(ρ<sub>0</sub>/ε<sub>0</sub>)(1 − x/d)。",
+      "对 x 积分一次：dφ/dx = −(ρ<sub>0</sub>/ε<sub>0</sub>)(x − x²/(2d)) + C<sub>1</sub>。",
+      "对 x 再积分一次：φ(x) = −(ρ<sub>0</sub>/ε<sub>0</sub>)(x²/2 − x³/(6d)) + C<sub>1</sub>x + C<sub>2</sub>。",
+      "代入边界条件：x = 0 时 φ(0) = 0 ⇒ <strong>C<sub>2</sub> = 0</strong>；x = d 时 φ(d) = −(ρ<sub>0</sub>/ε<sub>0</sub>)(d²/2 − d²/6) + C<sub>1</sub>d = −ρ<sub>0</sub>d²/(3ε<sub>0</sub>) + C<sub>1</sub>d = U<sub>0</sub> ⇒ <strong>C<sub>1</sub> = U<sub>0</sub>/d + ρ<sub>0</sub>d/(3ε<sub>0</sub>)</strong>。",
+      "整理得电位分布：<strong>φ(x) = ρ<sub>0</sub>x³/(6ε<sub>0</sub>d) − ρ<sub>0</sub>x²/(2ε<sub>0</sub>) + [U<sub>0</sub>/d + ρ<sub>0</sub>d/(3ε<sub>0</sub>)]x</strong>。",
+      "(2) 由 E = −∇φ = −(dφ/dx)e<sub>x</sub> 得：<strong>E(x) = [ (ρ<sub>0</sub>/ε<sub>0</sub>)(x − x²/(2d)) − U<sub>0</sub>/d − ρ<sub>0</sub>d/(3ε<sub>0</sub>) ]e<sub>x</sub></strong>。"
+    ],
+    "ans": "<p>(1) φ(x) = ρ<sub>0</sub>x³/(6ε<sub>0</sub>d) − ρ<sub>0</sub>x²/(2ε<sub>0</sub>) + [U<sub>0</sub>/d + ρ<sub>0</sub>d/(3ε<sub>0</sub>)]x；(2) E(x) = [(ρ<sub>0</sub>/ε<sub>0</sub>)(x − x²/(2d)) − U<sub>0</sub>/d − ρ<sub>0</sub>d/(3ε<sub>0</sub>)]e<sub>x</sub>。</p>",
+    "note": "泊松方程右侧<strong>自带负号</strong>（∇²φ = −ρ/ε<sub>0</sub>），且求电场时 E = −∇φ <strong>再取一次负号</strong>；最后把 x = 0 与 x = d 代回 φ(x) 验算边界条件可秒查算术错误。",
+    "exp": [
+      "考点：一维泊松方程的建立、两次积分定常数及由电位梯度求电场。",
+      "得分要点：列泊松方程 2 分；积分求通解与定 C<sub>1</sub>、C<sub>2</sub> 5 分；求电场矢量 E(x) 3 分。",
+      "认知层次说明：L4 分析，重点考查含分布体电荷时的边值问题求解。"
+    ],
+    "exp_html": "<li>考点：一维泊松方程的建立、两次积分定常数及由电位梯度求电场。</li><li>得分要点：列泊松方程 2 分；积分求通解与定 C<sub>1</sub>、C<sub>2</sub> 5 分；求电场矢量 E(x) 3 分。</li><li>认知层次说明：L4 分析，重点考查含分布体电荷时的边值问题求解。</li><li>常见失分点：泊松方程漏掉负号，或积分 x²/(2d) 漏除 3 写成 x³/(2d)。</li>",
+    "lib": "em",
+    "id": "em-06",
+    "new": true
+  },
+  {
+    "no": "07",
+    "chapter": "第2章 静电场与边界",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "左右并列填充双介质的平行板电容器（切向边界条件与并联电容）",
+    "q": "<p class=\"stem\">如图所示，矩形平行板电容器极板长为 a、宽为 b、板间距为 d，上极板加电压 U<sub>0</sub>、下极板接地（z 轴垂直极板向上）。板间沿长度方向左右并列填充两种理想介质：左侧占宽度 a/3，相对介电常数 ε<sub>r1</sub> = 5；右侧占宽度 2a/3，相对介电常数 ε<sub>r2</sub> = 2。求：(1) 两种介质中的电场强度 E<sub>1</sub>、E<sub>2</sub> 与电位移矢量 D<sub>1</sub>、D<sub>2</sub>；(2) 上极板左右两部分对应的面电荷密度 ρ<sub>s1</sub>、ρ<sub>s2</sub>；(3) 电容器的总电容 C。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 456 208\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题07 左右不等宽并联填充双介质平行板电容器\"><defs><marker id=\"ar-e07\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e07\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e07\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e07\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><rect x=\"136\" y=\"54\" width=\"80\" height=\"96\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><rect x=\"216\" y=\"54\" width=\"160\" height=\"96\" fill=\"#ecfdf5\" stroke=\"#0f7a55\" stroke-width=\"1.6\"/><rect x=\"136\" y=\"44\" width=\"240\" height=\"10\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"136\" y=\"150\" width=\"240\" height=\"10\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"74\" y1=\"49\" x2=\"136\" y2=\"49\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"74\" y1=\"155\" x2=\"136\" y2=\"155\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"74\" y1=\"49\" x2=\"74\" y2=\"97\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"74\" y1=\"107\" x2=\"74\" y2=\"155\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"61\" y1=\"97\" x2=\"87\" y2=\"97\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"67\" y1=\"107\" x2=\"81\" y2=\"107\" stroke=\"#1e293b\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><text x=\"58\" y=\"98\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"58\" y=\"114\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−</text><text x=\"42\" y=\"106\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"14\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">U</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">0</tspan></text><text x=\"176\" y=\"98\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">ε<tspan baseline-shift=\"sub\" font-size=\"10.5\">r1</tspan> = 5</text><text x=\"176\" y=\"120\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">介质 1</text><text x=\"296\" y=\"98\" text-anchor=\"middle\" fill=\"#0f7a55\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">ε<tspan baseline-shift=\"sub\" font-size=\"10.5\">r2</tspan> = 2</text><text x=\"296\" y=\"120\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">介质 2</text><line x1=\"392\" y1=\"54\" x2=\"392\" y2=\"150\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"386\" y1=\"54\" x2=\"398\" y2=\"54\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"386\" y1=\"150\" x2=\"398\" y2=\"150\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"404\" y=\"106\" text-anchor=\"start\" fill=\"#334155\" font-size=\"14\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">d</tspan></text><line x1=\"136\" y1=\"168\" x2=\"136\" y2=\"180\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"216\" y1=\"168\" x2=\"216\" y2=\"180\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"376\" y1=\"168\" x2=\"376\" y2=\"180\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"136\" y1=\"174\" x2=\"376\" y2=\"174\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"176\" y=\"194\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">a / 3</text><text x=\"296\" y=\"194\" text-anchor=\"middle\" fill=\"#0f7a55\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">2a / 3</text><text x=\"256\" y=\"30\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">极板长 a、宽 b（左右并列填充双介质）</text></svg>",
+    "steps": [
+      "(1) 两介质分界面与极板垂直，电场方向（−e<sub>z</sub>）平行于分界面。由切向电场连续条件 E<sub>1t</sub> = E<sub>2t</sub> 及电压关系 U<sub>0</sub> = Ed，得两部分电场相同：<strong>E<sub>1</sub> = E<sub>2</sub> = −(U<sub>0</sub>/d)e<sub>z</sub></strong>。",
+      "由本构关系 D = ε<sub>0</sub>ε<sub>r</sub>E 得两区域电位移不同：<strong>D<sub>1</sub> = −(5ε<sub>0</sub>U<sub>0</sub>/d)e<sub>z</sub></strong>，<strong>D<sub>2</sub> = −(2ε<sub>0</sub>U<sub>0</sub>/d)e<sub>z</sub></strong>。",
+      "(2) 上极板为正极板，面电荷密度等于紧贴表面法向电位移大小：<strong>ρ<sub>s1</sub> = 5ε<sub>0</sub>U<sub>0</sub>/d</strong>，<strong>ρ<sub>s2</sub> = 2ε<sub>0</sub>U<sub>0</sub>/d</strong>（下极板对应为 −ρ<sub>s1</sub>、−ρ<sub>s2</sub>）。",
+      "(3) 上极板总自由电荷 Q = (ab/3)ρ<sub>s1</sub> + (2ab/3)ρ<sub>s2</sub> = (abε<sub>0</sub>U<sub>0</sub>/d)(5/3 + 4/3) = <strong>3ε<sub>0</sub>abU<sub>0</sub>/d</strong>。",
+      "故总电容 <strong>C = Q/U<sub>0</sub> = 3ε<sub>0</sub>ab/d</strong>（亦可按两电容并联验算：C = C<sub>1</sub> + C<sub>2</sub> = 5ε<sub>0</sub>(ab/3)/d + 2ε<sub>0</sub>(2ab/3)/d = 3ε<sub>0</sub>ab/d）。"
+    ],
+    "ans": "<p>(1) E<sub>1</sub> = E<sub>2</sub> = −(U<sub>0</sub>/d)e<sub>z</sub>，D<sub>1</sub> = −(5ε<sub>0</sub>U<sub>0</sub>/d)e<sub>z</sub>，D<sub>2</sub> = −(2ε<sub>0</sub>U<sub>0</sub>/d)e<sub>z</sub>；(2) ρ<sub>s1</sub> = 5ε<sub>0</sub>U<sub>0</sub>/d，ρ<sub>s2</sub> = 2ε<sub>0</sub>U<sub>0</sub>/d；(3) C = 3ε<sub>0</sub>ab/d。</p>",
+    "note": "快速判别口诀：两介质<strong>左右并列 = 电容并联</strong>（切向 E 相等、电压相同、D 不等、总电容 C = C<sub>1</sub> + C<sub>2</sub>）；与下一题上下叠放形成鲜明对比。",
+    "exp": [
+      "考点：切向电场连续边界条件、分段面积电荷积分与并联复合介质电容。",
+      "得分要点：E<sub>1</sub>、E<sub>2</sub> 与 D<sub>1</sub>、D<sub>2</sub> 4 分；面电荷密度 3 分；总电容 3 分。",
+      "认知层次说明：L3 应用，考查不等宽并联介质的面积加权。"
+    ],
+    "exp_html": "<li>考点：切向电场连续边界条件、分段面积电荷积分与并联复合介质电容。</li><li>得分要点：E<sub>1</sub>、E<sub>2</sub> 与 D<sub>1</sub>、D<sub>2</sub> 4 分；面电荷密度 3 分；总电容 3 分。</li><li>认知层次说明：L3 应用，考查不等宽并联介质的面积加权。</li><li>常见失分点：误将左右并列当串联处理，或面积权重 1/3 与 2/3 写反。</li>",
+    "lib": "em",
+    "id": "em-07",
+    "new": true
+  },
+  {
+    "no": "08",
+    "chapter": "第2章 静电场与边界",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "上下叠放双层理想介质的平行板电容器（法向 D 连续与串联电容）",
+    "q": "<p class=\"stem\">如图所示，平行板电容器极板面积为 S、总间距为 d，上极板加电压 U<sub>0</sub>、下极板接地。板间上下叠放两层无自由电荷的理想介质：下层为厚度 d/3 的陶瓷（ε<sub>r1</sub> = 4），上层为厚度 2d/3 的云母（ε<sub>r2</sub> = 2）。求：(1) 两层介质中的电场强度大小 E<sub>1</sub>、E<sub>2</sub>；(2) 上、下极板上的面电荷密度 ρ<sub>s,上</sub>、ρ<sub>s,下</sub>；(3) 电容器的总电容 C。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 464 202\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题08 上下串联叠放双层理想介质平行板电容器\"><defs><marker id=\"ar-e08\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e08\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e08\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e08\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><rect x=\"148\" y=\"50\" width=\"216\" height=\"72\" fill=\"#ecfdf5\" stroke=\"#0f7a55\" stroke-width=\"1.6\"/><rect x=\"148\" y=\"122\" width=\"216\" height=\"36\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><rect x=\"148\" y=\"40\" width=\"216\" height=\"10\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"148\" y=\"158\" width=\"216\" height=\"10\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"80\" y1=\"45\" x2=\"148\" y2=\"45\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"163\" x2=\"148\" y2=\"163\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"45\" x2=\"80\" y2=\"99\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"109\" x2=\"80\" y2=\"163\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"67\" y1=\"99\" x2=\"93\" y2=\"99\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"73\" y1=\"109\" x2=\"87\" y2=\"109\" stroke=\"#1e293b\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><text x=\"64\" y=\"100\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"64\" y=\"116\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−</text><text x=\"48\" y=\"108\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"14\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">U</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">0</tspan></text><line x1=\"256\" y1=\"168\" x2=\"256\" y2=\"180\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"244\" y1=\"180\" x2=\"268\" y2=\"180\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"248\" y1=\"185\" x2=\"264\" y2=\"185\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"252\" y1=\"190\" x2=\"260\" y2=\"190\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><text x=\"256\" y=\"90\" text-anchor=\"middle\" fill=\"#0f7a55\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">上层云母：ε<tspan baseline-shift=\"sub\" font-size=\"10.5\">r2</tspan> = 2（无自由电荷）</text><text x=\"256\" y=\"145\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">下层陶瓷：ε<tspan baseline-shift=\"sub\" font-size=\"10.5\">r1</tspan> = 4</text><line x1=\"380\" y1=\"50\" x2=\"380\" y2=\"158\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"374\" y1=\"50\" x2=\"386\" y2=\"50\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"374\" y1=\"122\" x2=\"386\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"374\" y1=\"158\" x2=\"386\" y2=\"158\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"394\" y=\"90\" text-anchor=\"start\" fill=\"#0f7a55\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">2d / 3</text><text x=\"394\" y=\"145\" text-anchor=\"start\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">d / 3</text><text x=\"256\" y=\"26\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">极板面积 S · 上下叠放双层理想介质</text></svg>",
+    "steps": [
+      "(1) 两层介质水平叠放，电场垂直于分界面。因分界面无自由电荷（ρ<sub>s</sub> = 0），法向电位移连续：D<sub>1n</sub> = D<sub>2n</sub> ⇒ 4ε<sub>0</sub>E<sub>1</sub> = 2ε<sub>0</sub>E<sub>2</sub> ⇒ <strong>E<sub>2</sub> = 2E<sub>1</sub></strong>。",
+      "板间总电压为两层电压之和：U<sub>0</sub> = E<sub>1</sub>(d/3) + E<sub>2</sub>(2d/3) = E<sub>1</sub>(d/3) + 2E<sub>1</sub>(2d/3) = (5/3)E<sub>1</sub>d。",
+      "解得两层场强大小：<strong>E<sub>1</sub> = 3U<sub>0</sub>/(5d)</strong>（陶瓷层），<strong>E<sub>2</sub> = 6U<sub>0</sub>/(5d)</strong>（云母层）。",
+      "(2) 两层电位移大小相同：D = 4ε<sub>0</sub>E<sub>1</sub> = 2ε<sub>0</sub>E<sub>2</sub> = 12ε<sub>0</sub>U<sub>0</sub>/(5d)。故上极板面电荷密度 <strong>ρ<sub>s,上</sub> = +12ε<sub>0</sub>U<sub>0</sub>/(5d)</strong>，下极板面电荷密度 <strong>ρ<sub>s,下</sub> = −12ε<sub>0</sub>U<sub>0</sub>/(5d)</strong>。",
+      "(3) 极板总电荷 Q = ρ<sub>s,上</sub> S = 12ε<sub>0</sub>SU<sub>0</sub>/(5d)，故电容 <strong>C = Q/U<sub>0</sub> = 12ε<sub>0</sub>S/(5d)</strong>（串联验算：1/C = (d/3)/(4ε<sub>0</sub>S) + (2d/3)/(2ε<sub>0</sub>S) = 5d/(12ε<sub>0</sub>S)，完全一致）。"
+    ],
+    "ans": "<p>(1) E<sub>1</sub> = 3U<sub>0</sub>/(5d)，E<sub>2</sub> = 6U<sub>0</sub>/(5d)；(2) ρ<sub>s,上</sub> = +12ε<sub>0</sub>U<sub>0</sub>/(5d)，ρ<sub>s,下</sub> = −12ε<sub>0</sub>U<sub>0</sub>/(5d)；(3) C = 12ε<sub>0</sub>S/(5d)。</p>",
+    "note": "物理直觉检查：串联理想介质中 D 相等，因此<strong>介电常数 ε<sub>r</sub> 越小的地方电场强度 E 反而越大</strong>（云母 ε<sub>r</sub> = 2 的场强是陶瓷 ε<sub>r</sub> = 4 的 2 倍），高压绝缘设计中空气隙最容易先击穿正是这个道理。",
+    "exp": [
+      "考点：法向电位移连续边界条件、多层介质电压分配与串联电容。",
+      "得分要点：D 连续与电压方程 4 分；E<sub>1</sub>、E<sub>2</sub> 2 分；面电荷与电容 4 分。",
+      "认知层次说明：L3 应用，与题 07 并联结构形成完整对照。"
+    ],
+    "exp_html": "<li>考点：法向电位移连续边界条件、多层介质电压分配与串联电容。</li><li>得分要点：D 连续与电压方程 4 分；E<sub>1</sub>、E<sub>2</sub> 2 分；面电荷与电容 4 分。</li><li>认知层次说明：L3 应用，与题 07 并联结构形成完整对照。</li><li>常见失分点：把 E<sub>1</sub> = E<sub>2</sub> 错误套用到上下叠放结构中。</li>",
+    "lib": "em",
+    "id": "em-08",
+    "new": true
+  },
+  {
+    "no": "09",
+    "chapter": "第2章 静电场与边界",
+    "bloom": "L4 分析",
+    "type": "计算题",
+    "diff": 3,
+    "title": "同轴电缆单位长度电容、最大场强与电场储能",
+    "q": "<p class=\"stem\">如图所示同轴电缆，内导体半径 a = 2 mm，外导体内半径 b = 2e mm（≈ 5.437 mm，故 ln(b/a) = 1），内外导体间填充相对介电常数 ε<sub>r</sub> = 4 的聚乙烯介质，外加直流电压 U = 100 V（ε<sub>0</sub> ≈ 8.854×10<sup>−12</sup> F/m）。求：(1) 介质中电场强度 E(r) 的表达式及最大场强 E<sub>max</sub>；(2) 单位长度电容量 C<sub>0</sub>；(3) 通过对能量密度 w<sub>e</sub> = (1/2)εE² 积分求单位长度储存的电场能量 W<sub>e</sub>，并用 (1/2)C<sub>0</sub>U² 交叉检验。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 478 226\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题09 同轴电缆横截面与参数示意图\"><defs><marker id=\"ar-e09\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e09\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e09\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e09\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><circle cx=\"172\" cy=\"112\" r=\"84\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"2.0\"/><circle cx=\"172\" cy=\"112\" r=\"70\" fill=\"#e0f2fe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><circle cx=\"172\" cy=\"112\" r=\"26\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.0\"/><circle cx=\"172\" cy=\"112\" r=\"2.8\" fill=\"#0f172a\"/><line x1=\"172\" y1=\"112\" x2=\"195\" y2=\"101\" stroke=\"#0f172a\" stroke-width=\"1.6\" stroke-linecap=\"round\" marker-end=\"url(#ak-e09)\"/><text x=\"182\" y=\"96\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">a</tspan></text><line x1=\"172\" y1=\"112\" x2=\"224\" y2=\"156\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#ab-e09)\"/><text x=\"214\" y=\"140\" text-anchor=\"start\" fill=\"#1d4ed8\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">b</tspan></text><rect x=\"284\" y=\"42\" width=\"174\" height=\"140\" rx=\"10\" fill=\"#f8fbff\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><text x=\"371\" y=\"68\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">同轴电缆参数</text><text x=\"371\" y=\"94\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">内半径 <tspan font-style=\"italic\">a</tspan> = 2 mm</text><text x=\"371\" y=\"116\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">外内半径 <tspan font-style=\"italic\">b</tspan> = 2e mm</text><text x=\"371\" y=\"138\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">聚乙烯介质 ε<tspan baseline-shift=\"sub\" font-size=\"10.5\">r</tspan> = 4</text><text x=\"371\" y=\"162\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">直流电压 <tspan font-style=\"italic\">U</tspan> = 100 V</text><text x=\"172\" y=\"214\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">同轴电缆横截面示意图</text></svg>",
+    "steps": [
+      "(1) 设内导体单位长度带自由电荷 +ρ<sub>l</sub>，由同轴高斯定理得 2πrεE<sub>r</sub> = ρ<sub>l</sub> ⇒ E<sub>r</sub> = ρ<sub>l</sub>/(2πεr)（a &lt; r &lt; b）。",
+      "由电压积分 U = ∫<sub>a</sub><sup>b</sup> E<sub>r</sub> dr = [ρ<sub>l</sub>/(2πε)] ln(b/a) ⇒ ρ<sub>l</sub> = 2πεU / ln(b/a)，代入得 E(r) = {U / [r ln(b/a)]}e<sub>r</sub>。因 ln(b/a) = 1、U = 100 V，故 <strong>E(r) = (100/r)e<sub>r</sub> V/m</strong>。",
+      "场强随 r 减小而增大，最大场强出现在内导体表面 r = a = 2×10<sup>−3</sup> m 处：<strong>E<sub>max</sub> = 100 / (2×10<sup>−3</sup>) = 5×10<sup>4</sup> V/m = 50 kV/m</strong>。",
+      "(2) 单位长度电容：C<sub>0</sub> = ρ<sub>l</sub>/U = 2πε / ln(b/a) = 2π(4ε<sub>0</sub>)/1 = <strong>8πε<sub>0</sub> ≈ 2.225×10<sup>−10</sup> F/m（222.5 pF/m）</strong>。",
+      "(3) 能量密度 w<sub>e</sub> = (1/2)εE² = εU² / [2r² ln²(b/a)]。在单位长度截面上以体积元 dτ = 2πr dr 积分：W<sub>e</sub> = ∫<sub>a</sub><sup>b</sup> w<sub>e</sub> · 2πr dr = [πεU² / ln²(b/a)] ∫<sub>a</sub><sup>b</sup> (dr/r) = <strong>πεU² / ln(b/a)</strong>。",
+      "代入数值：W<sub>e</sub> = π(4ε<sub>0</sub>)(100)² / 1 = <strong>4×10<sup>4</sup>πε<sub>0</sub> ≈ 1.113×10<sup>−6</sup> J/m（1.113 μJ/m）</strong>。用 (1/2)C<sub>0</sub>U² = (1/2)(8πε<sub>0</sub>)(10<sup>4</sup>) = 4×10<sup>4</sup>πε<sub>0</sub> 交叉检验完全吻合。"
+    ],
+    "ans": "<p>(1) E(r) = (100/r)e<sub>r</sub> V/m，E<sub>max</sub> = 50 kV/m（在 r = a 处）；(2) C<sub>0</sub> = 8πε<sub>0</sub> ≈ 222.5 pF/m；(3) W<sub>e</sub> = πεU²/ln(b/a) = 4×10<sup>4</sup>πε<sub>0</sub> ≈ 1.113 μJ/m。</p>",
+    "note": "同轴柱面积分最常见失误：单位长度柱壳体积元是 <strong>2πr dr</strong>，绝对不要漏掉 r（漏掉 r 会导致积分出现 −1/r 而不是 ln(b/a)）。",
+    "exp": [
+      "考点：同轴线电场、最大场强定位、单位长度电容及能量密度体积分。",
+      "得分要点：E(r) 与 E<sub>max</sub> 4 分；C<sub>0</sub> 2 分；能量密度积分与 (1/2)C<sub>0</sub>U² 校验 4 分。",
+      "认知层次说明：L4 分析，综合高斯定理、电位积分与能量积分三大核心技能。"
+    ],
+    "exp_html": "<li>考点：同轴线电场、最大场强定位、单位长度电容及能量密度体积分。</li><li>得分要点：E(r) 与 E<sub>max</sub> 4 分；C<sub>0</sub> 2 分；能量密度积分与 (1/2)C<sub>0</sub>U² 校验 4 分。</li><li>认知层次说明：L4 分析，综合高斯定理、电位积分与能量积分三大核心技能。</li><li>常见失分点：能量积分中漏乘圆柱周长 2πr，或忘记把 mm 换算成 m。</li>",
+    "lib": "em",
+    "id": "em-09",
+    "new": true
+  },
+  {
+    "no": "10",
+    "chapter": "第2章 静电场与边界",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "理想介质分界面与理想导体表面的边界条件综合计算",
+    "q": "<p class=\"stem\">(1) 如图所示，平面 y = 0 为两种无自由电荷的理想介质分界面：y &gt; 0 为介质 1（ε<sub>r1</sub> = 3），y &lt; 0 为介质 2（ε<sub>r2</sub> = 6）。已知介质 1 侧紧靠分界面处电场强度为 E<sub>1</sub> = 4e<sub>x</sub> + 8e<sub>y</sub> − 2e<sub>z</sub> V/m，求介质 2 侧紧靠分界面处的 E<sub>2</sub> 与 D<sub>2</sub>。(2) 若将 y &lt; 0 区域换为理想导体，写出理想导体表面电磁场的四个边界条件；若外侧紧贴导体表面处 D<sub>1</sub> = 6e<sub>y</sub> nC/m²、H<sub>1</sub> = 5e<sub>x</sub> A/m，求导体表面自由电荷密度 ρ<sub>s</sub> 与表面电流密度大小 J<sub>s</sub>。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 472 204\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题10 两理想介质分界面 y=0 边界条件示意图\"><defs><marker id=\"ar-e10\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e10\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e10\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e10\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><rect x=\"36\" y=\"26\" width=\"400\" height=\"82\" fill=\"#eff6ff\" stroke=\"none\"/><rect x=\"36\" y=\"108\" width=\"400\" height=\"82\" fill=\"#ecfdf5\" stroke=\"none\"/><line x1=\"36\" y1=\"108\" x2=\"436\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"424\" y=\"100\" text-anchor=\"end\" fill=\"#0f172a\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">分界面 y = 0</text><line x1=\"224\" y1=\"108\" x2=\"224\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\" marker-end=\"url(#ak-e10)\"/><text x=\"234\" y=\"52\" text-anchor=\"start\" fill=\"#1e293b\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">e<tspan baseline-shift=\"sub\" font-size=\"10.5\">y</tspan>（法向）</text><line x1=\"224\" y1=\"108\" x2=\"152\" y2=\"50\" stroke=\"#1d4ed8\" stroke-width=\"2.3\" stroke-linecap=\"round\" marker-end=\"url(#ab-e10)\"/><text x=\"166\" y=\"86\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">E<tspan baseline-shift=\"sub\" font-size=\"10.5\">1</tspan> = (4, 8, −2)</text><line x1=\"224\" y1=\"108\" x2=\"304\" y2=\"166\" stroke=\"#dc2626\" stroke-width=\"2.3\" stroke-linecap=\"round\" marker-end=\"url(#ar-e10)\"/><text x=\"312\" y=\"170\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">E<tspan baseline-shift=\"sub\" font-size=\"10.5\">2</tspan> = ?</text><text x=\"48\" y=\"48\" text-anchor=\"start\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">介质 1 (y &gt; 0)：ε<tspan baseline-shift=\"sub\" font-size=\"10.5\">r1</tspan> = 3</text><text x=\"48\" y=\"174\" text-anchor=\"start\" fill=\"#0f7a55\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">介质 2 (y &lt; 0)：ε<tspan baseline-shift=\"sub\" font-size=\"10.5\">r2</tspan> = 6（理想介质）</text></svg>",
+    "steps": [
+      "(1) 分界面为 y = 0 平面，因此<strong>法向为 y 方向</strong>，<strong>切向为 x 与 z 方向</strong>。",
+      "由切向电场连续 E<sub>1t</sub> = E<sub>2t</sub>，直接得：E<sub>2x</sub> = E<sub>1x</sub> = 4 V/m，E<sub>2z</sub> = E<sub>1z</sub> = −2 V/m。",
+      "因两介质均为理想介质且界面无自由电荷（ρ<sub>s</sub> = 0），法向电位移连续 D<sub>1y</sub> = D<sub>2y</sub> ⇒ ε<sub>0</sub>ε<sub>r1</sub>E<sub>1y</sub> = ε<sub>0</sub>ε<sub>r2</sub>E<sub>2y</sub> ⇒ 3 × 8 = 6 E<sub>2y</sub> ⇒ <strong>E<sub>2y</sub> = 4 V/m</strong>。",
+      "合并得：<strong>E<sub>2</sub> = 4e<sub>x</sub> + 4e<sub>y</sub> − 2e<sub>z</sub> V/m</strong>；<strong>D<sub>2</sub> = 6ε<sub>0</sub>E<sub>2</sub> = ε<sub>0</sub>(24e<sub>x</sub> + 24e<sub>y</sub> − 12e<sub>z</sub>) C/m²</strong>。",
+      "(2) 理想导体内部电磁场为零，故外表面四个边界条件为：<strong>E<sub>1t</sub> = 0，B<sub>1n</sub> = 0，D<sub>1n</sub> = ρ<sub>s</sub>，H<sub>1t</sub> = J<sub>s</sub></strong>。",
+      "代入题给数值（法向 e<sub>n</sub> = e<sub>y</sub>，切向为 x 方向）：<strong>ρ<sub>s</sub> = D<sub>1y</sub> = 6 nC/m²</strong>，<strong>J<sub>s</sub> = H<sub>1x</sub> = 5 A/m</strong>。"
+    ],
+    "ans": "<p>(1) E<sub>2</sub> = 4e<sub>x</sub> + 4e<sub>y</sub> − 2e<sub>z</sub> V/m，D<sub>2</sub> = ε<sub>0</sub>(24e<sub>x</sub> + 24e<sub>y</sub> − 12e<sub>z</sub>) C/m²；(2) E<sub>1t</sub> = 0、B<sub>1n</sub> = 0、D<sub>1n</sub> = ρ<sub>s</sub>、H<sub>1t</sub> = J<sub>s</sub>；ρ<sub>s</sub> = 6 nC/m²，J<sub>s</sub> = 5 A/m。</p>",
+    "note": "分界面计算题第一步先看清<strong>哪个坐标是法向</strong>！本题界面是 y = 0（法向是 y），只有 y 分量按 ε<sub>r1</sub>/ε<sub>r2</sub> 折算，x、z 两个切向分量保持不变。",
+    "exp": [
+      "考点：理想介质边界条件矢量折算、理想导体表面四条边界条件。",
+      "得分要点：(1) 切向与法向分量求解及 D<sub>2</sub> 6 分；(2) 四条边界条件与 ρ<sub>s</sub>、J<sub>s</sub> 4 分。",
+      "认知层次说明：L3 应用，全覆盖 PDF 填空 5–8、11 及选择 6、8 全部边界条件考点。"
+    ],
+    "exp_html": "<li>考点：理想介质边界条件矢量折算、理想导体表面四条边界条件。</li><li>得分要点：(1) 切向与法向分量求解及 D<sub>2</sub> 6 分；(2) 四条边界条件与 ρ<sub>s</sub>、J<sub>s</sub> 4 分。</li><li>认知层次说明：L3 应用，全覆盖 PDF 填空 5–8、11 及选择 6、8 全部边界条件考点。</li><li>常见失分点：惯性把 z 分量当法向，或把理想介质的 D<sub>1n</sub> − D<sub>2n</sub> = 0 错记成 ρ<sub>s</sub>。</li>",
+    "lib": "em",
+    "id": "em-10",
+    "new": true
+  },
+  {
+    "no": "11",
+    "chapter": "第3章 恒定场",
+    "bloom": "L4 分析",
+    "type": "计算题",
+    "diff": 3,
+    "title": "两层有损介质平行板电容器的漏电导与界面自由电荷",
+    "q": "<p class=\"stem\">如图所示，两层有损介质串联填充于极板面积为 S 的平行板电容器中，外加直流电压 U（上正下负）：上层介质 1 厚度 d<sub>1</sub> = d，参数 ε<sub>1</sub> = 2ε<sub>0</sub>、σ<sub>1</sub> = σ<sub>0</sub>；下层介质 2 厚度 d<sub>2</sub> = 2d，参数 ε<sub>2</sub> = 5ε<sub>0</sub>、σ<sub>2</sub> = 4σ<sub>0</sub>。求：(1) 两层介质中的电场强度 E<sub>1</sub>、E<sub>2</sub> 与传导电流密度 J；(2) 该电容器的总漏电导 G；(3) 上、下极板及两介质分界面上的自由面电荷密度 ρ<sub>s1</sub>、ρ<sub>s2</sub>、ρ<sub>s</sub>。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 472 206\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题11 两层有损介质平行板电容器漏电导示意图\"><defs><marker id=\"ar-e11\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e11\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e11\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e11\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><rect x=\"148\" y=\"46\" width=\"216\" height=\"38\" fill=\"#fef3c7\" stroke=\"#b7791f\" stroke-width=\"1.6\"/><rect x=\"148\" y=\"84\" width=\"216\" height=\"76\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><rect x=\"148\" y=\"36\" width=\"216\" height=\"10\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"148\" y=\"160\" width=\"216\" height=\"10\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"78\" y1=\"41\" x2=\"148\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"78\" y1=\"165\" x2=\"148\" y2=\"165\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"78\" y1=\"41\" x2=\"78\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"78\" y1=\"108\" x2=\"78\" y2=\"165\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"65\" y1=\"98\" x2=\"91\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"71\" y1=\"108\" x2=\"85\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><text x=\"62\" y=\"99\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+</text><text x=\"62\" y=\"115\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">−</text><text x=\"46\" y=\"107\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"14.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">U</tspan></text><text x=\"244\" y=\"70\" text-anchor=\"middle\" fill=\"#92400e\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">介质 1：ε<tspan baseline-shift=\"sub\" font-size=\"10.5\">1</tspan>=2ε<tspan baseline-shift=\"sub\" font-size=\"10.5\">0</tspan>，σ<tspan baseline-shift=\"sub\" font-size=\"10.5\">1</tspan>=σ<tspan baseline-shift=\"sub\" font-size=\"10.5\">0</tspan></text><text x=\"244\" y=\"126\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">介质 2：ε<tspan baseline-shift=\"sub\" font-size=\"10.5\">2</tspan>=5ε<tspan baseline-shift=\"sub\" font-size=\"10.5\">0</tspan>，σ<tspan baseline-shift=\"sub\" font-size=\"10.5\">2</tspan>=4σ<tspan baseline-shift=\"sub\" font-size=\"10.5\">0</tspan></text><line x1=\"346\" y1=\"56\" x2=\"346\" y2=\"148\" stroke=\"#dc2626\" stroke-width=\"2.0\" stroke-linecap=\"round\" marker-end=\"url(#ar-e11)\"/><text x=\"336\" y=\"106\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">J</tspan></text><line x1=\"380\" y1=\"46\" x2=\"380\" y2=\"160\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"374\" y1=\"46\" x2=\"386\" y2=\"46\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"374\" y1=\"84\" x2=\"386\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"374\" y1=\"160\" x2=\"386\" y2=\"160\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"394\" y=\"70\" text-anchor=\"start\" fill=\"#92400e\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">d</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">1</tspan> = <tspan font-style=\"italic\">d</tspan></text><text x=\"394\" y=\"126\" text-anchor=\"start\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">d</tspan><tspan baseline-shift=\"sub\" font-size=\"10.5\">2</tspan> = 2<tspan font-style=\"italic\">d</tspan></text><text x=\"256\" y=\"192\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">恒定电流场：极板面积 S，求漏电导 G 与各面自由电荷密度</text></svg>",
+    "steps": [
+      "(1) 恒定电流场中，法向传导电流密度连续：J<sub>1</sub> = J<sub>2</sub> = J ⇒ σ<sub>1</sub>E<sub>1</sub> = σ<sub>2</sub>E<sub>2</sub>，即 σ<sub>0</sub>E<sub>1</sub> = 4σ<sub>0</sub>E<sub>2</sub> ⇒ <strong>E<sub>1</sub> = 4E<sub>2</sub></strong>。",
+      "总电压为两层电压之和：U = E<sub>1</sub>d<sub>1</sub> + E<sub>2</sub>d<sub>2</sub> = 4E<sub>2</sub>d + E<sub>2</sub>(2d) = 6E<sub>2</sub>d ⇒ <strong>E<sub>2</sub> = U/(6d)</strong>，<strong>E<sub>1</sub> = 2U/(3d)</strong>。",
+      "传导电流密度：<strong>J = σ<sub>1</sub>E<sub>1</sub> = 2σ<sub>0</sub>U/(3d)</strong>（向下）。",
+      "(2) 总漏电流 I = JS = 2σ<sub>0</sub>SU/(3d)，故总漏电导 <strong>G = I/U = 2σ<sub>0</sub>S/(3d)</strong>（串联电导校验：G<sub>1</sub> = σ<sub>0</sub>S/d，G<sub>2</sub> = 4σ<sub>0</sub>S/(2d) = 2σ<sub>0</sub>S/d，G = G<sub>1</sub>G<sub>2</sub>/(G<sub>1</sub>+G<sub>2</sub>) = 2σ<sub>0</sub>S/(3d)）。",
+      "(3) 两层电位移（方向均向下）：D<sub>1</sub> = ε<sub>1</sub>E<sub>1</sub> = 4ε<sub>0</sub>U/(3d)，D<sub>2</sub> = ε<sub>2</sub>E<sub>2</sub> = 5ε<sub>0</sub>U/(6d)。",
+      "上极板：<strong>ρ<sub>s1</sub> = +D<sub>1</sub> = +4ε<sub>0</sub>U/(3d)</strong>；下极板：<strong>ρ<sub>s2</sub> = −D<sub>2</sub> = −5ε<sub>0</sub>U/(6d)</strong>；在分界面作扁圆柱高斯面（D<sub>1</sub> 流入上底面、D<sub>2</sub> 流出下底面），由高斯定理得界面自由电荷 <strong>ρ<sub>s</sub> = D<sub>2</sub> − D<sub>1</sub> = 5ε<sub>0</sub>U/(6d) − 4ε<sub>0</sub>U/(3d) = −ε<sub>0</sub>U/(2d)</strong>。总电荷守恒检验：ρ<sub>s1</sub> + ρ<sub>s</sub> + ρ<sub>s2</sub> = 4/3 − 1/2 − 5/6 = 0，完全自洽！"
+    ],
+    "ans": "<p>(1) E<sub>1</sub> = 2U/(3d)，E<sub>2</sub> = U/(6d)，J = 2σ<sub>0</sub>U/(3d)；(2) G = 2σ<sub>0</sub>S/(3d)；(3) ρ<sub>s1</sub> = +4ε<sub>0</sub>U/(3d)，ρ<sub>s2</sub> = −5ε<sub>0</sub>U/(6d)，ρ<sub>s</sub> = −ε<sub>0</sub>U/(2d)。</p>",
+    "note": "恒定电流场核心区别：连续的是法向电流密度 <strong>J = σE</strong>（不是 D！），因此当 ε<sub>1</sub>/σ<sub>1</sub> ≠ ε<sub>2</sub>/σ<sub>2</sub> 时分界面必然积累自由电荷。<strong>用总电荷守恒 ρ<sub>s1</sub> + ρ<sub>s</sub> + ρ<sub>s2</sub> = 0 可一秒核对界面电荷正负号</strong>，避免方向记反。",
+    "exp": [
+      "考点：恒定电流场法向 J 连续、串联漏电导计算、分界面自由电荷密度与电荷守恒。",
+      "得分要点：E<sub>1</sub>、E<sub>2</sub> 与 J 3 分；漏电导 G 3 分；三处面电荷密度与符号校验 4 分。",
+      "认知层次说明：L4 分析，是第 3 章恒定电场最经典的综合大题。"
+    ],
+    "exp_html": "<li>考点：恒定电流场法向 J 连续、串联漏电导计算、分界面自由电荷密度与电荷守恒。</li><li>得分要点：E<sub>1</sub>、E<sub>2</sub> 与 J 3 分；漏电导 G 3 分；三处面电荷密度与符号校验 4 分。</li><li>认知层次说明：L4 分析，是第 3 章恒定电场最经典的综合大题。</li><li>常见失分点：误用静电场 D<sub>1</sub> = D<sub>2</sub> 求解场强，或写反界面自由电荷 ρ<sub>s</sub> 的正负号。</li>",
+    "lib": "em",
+    "id": "em-11",
+    "new": true
+  },
+  {
+    "no": "12",
+    "chapter": "第3章 恒定场",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 2,
+    "title": "同心球形接地电极的漏电导与静电—恒定场对偶关系",
+    "q": "<p class=\"stem\">如图所示，同心球形接地电极由半径为 a 的内导体球与内半径为 b 的外导体球壳组成（b &gt; a），两电极间充满电导率为 σ 的均匀导电媒质，内外电极间加直流电压 U（内正外接地）。(1) 求媒质中的电流密度 J(r) 与电场强度 E(r)；(2) 求两电极间的总漏电导 G 与接地电阻 R；(3) 利用对偶关系 G/C = σ/ε，写出同轴圆柱结构（内外半径 a、b）单位长度漏电导 G<sub>coax</sub> 的表达式。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 478 224\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题12 同心球形接地电极恒定电流场示意图\"><defs><marker id=\"ar-e12\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e12\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e12\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e12\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><circle cx=\"196\" cy=\"110\" r=\"84\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"2.0\"/><circle cx=\"196\" cy=\"110\" r=\"72\" fill=\"#ecfdf5\" stroke=\"#0f7a55\" stroke-width=\"1.8\"/><circle cx=\"196\" cy=\"110\" r=\"28\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.0\"/><text x=\"196\" y=\"115\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">+<tspan font-style=\"italic\">U</tspan></text><line x1=\"224\" y1=\"110\" x2=\"260\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"1.9\" stroke-linecap=\"round\" marker-end=\"url(#ar-e12)\"/><line x1=\"168\" y1=\"110\" x2=\"132\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"1.9\" stroke-linecap=\"round\" marker-end=\"url(#ar-e12)\"/><line x1=\"196\" y1=\"82\" x2=\"196\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"1.9\" stroke-linecap=\"round\" marker-end=\"url(#ar-e12)\"/><text x=\"242\" y=\"102\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">J</tspan></text><line x1=\"196\" y1=\"110\" x2=\"178\" y2=\"130\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\" marker-end=\"url(#ak-e12)\"/><text x=\"188\" y=\"132\" text-anchor=\"start\" fill=\"#0f172a\" font-size=\"12\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">a</tspan></text><line x1=\"196\" y1=\"110\" x2=\"248\" y2=\"160\" stroke=\"#0f7a55\" stroke-width=\"1.7\" stroke-linecap=\"round\" marker-end=\"url(#ag-e12)\"/><text x=\"234\" y=\"162\" text-anchor=\"end\" fill=\"#0f7a55\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">b</tspan></text><line x1=\"280\" y1=\"110\" x2=\"310\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"310\" y1=\"110\" x2=\"310\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"298\" y1=\"122\" x2=\"322\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"302\" y1=\"127\" x2=\"318\" y2=\"127\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"306\" y1=\"132\" x2=\"314\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><text x=\"328\" y=\"104\" text-anchor=\"start\" fill=\"#0f7a55\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">外球壳接地</text><text x=\"328\" y=\"154\" text-anchor=\"start\" fill=\"#334155\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">导电媒质：电导率 σ</text><text x=\"196\" y=\"212\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">同心球形接地电极（内半径 a，外内半径 b）</text></svg>",
+    "steps": [
+      "(1) 设由内球向外球壳流出的总恒定电流为 I。由球对称性及恒定电流连续性（∇ · J = 0），半径 r 球面上的电流密度为 J(r) = I / (4πr²)，即 J = [I/(4πr²)]e<sub>r</sub>。",
+      "由微分欧姆定律 J = σE 得：E(r) = [I / (4πσr²)]e<sub>r</sub>（a &lt; r &lt; b）。",
+      "沿径向积分求电极间电压：U = ∫<sub>a</sub><sup>b</sup> E · dr = [I/(4πσ)] ∫<sub>a</sub><sup>b</sup> (dr/r²) = [I/(4πσ)](1/a − 1/b) = I(b − a) / (4πσab)。",
+      "反解 I = 4πσabU / (b − a)，代回得：<strong>J(r) = {σUab / [(b − a)r²]}e<sub>r</sub></strong>，<strong>E(r) = {Uab / [(b − a)r²]}e<sub>r</sub></strong>。",
+      "(2) 总漏电导与接地电阻：<strong>G = I/U = 4πσab / (b − a)</strong>，<strong>R = 1/G = (b − a) / (4πσab)</strong>。",
+      "(3) 静电场与恒定电场满足对偶关系 G/C = σ/ε。已知同轴线单位长度电容 C<sub>0</sub> = 2πε / ln(b/a)，直接得同轴线单位长度漏电导：<strong>G<sub>coax</sub> = (σ/ε)C<sub>0</sub> = 2πσ / ln(b/a)</strong>。"
+    ],
+    "ans": "<p>(1) J(r) = {σUab/[(b−a)r²]}e<sub>r</sub>，E(r) = {Uab/[(b−a)r²]}e<sub>r</sub>；(2) G = 4πσab/(b−a)，R = (b−a)/(4πσab)；(3) 同轴线 G<sub>coax</sub> = 2πσ/ln(b/a)。</p>",
+    "note": "恒定电场中可直接用“设总电流 I → 写 J → 得 E = J/σ → 积分得 U → 算 G = I/U”五步法；也可先求电容 C 再由对偶公式 <strong>G = (σ/ε)C</strong> 秒出答案并交叉校验。",
+    "exp": [
+      "考点：恒定电流场对称性求解、微分欧姆定律 J = σE、静电/恒定场对偶关系。",
+      "得分要点：J(r) 与 E(r) 5 分；漏电导 G 与电阻 R 3 分；同轴线对偶公式 2 分。",
+      "认知层次说明：L3 应用，同时涵盖球形与同轴线两类漏电导计算。"
+    ],
+    "exp_html": "<li>考点：恒定电流场对称性求解、微分欧姆定律 J = σE、静电/恒定场对偶关系。</li><li>得分要点：J(r) 与 E(r) 5 分；漏电导 G 与电阻 R 3 分；同轴线对偶公式 2 分。</li><li>认知层次说明：L3 应用，同时涵盖球形与同轴线两类漏电导计算。</li><li>常见失分点：积分 ∫(1/r²)dr 写错符号，把 (1/a − 1/b) 算成 (1/b − 1/a)。</li>",
+    "lib": "em",
+    "id": "em-12",
+    "new": true
+  },
+  {
+    "no": "13",
+    "chapter": "第3章 恒定场",
+    "bloom": "L3 应用",
+    "type": "计算题",
+    "diff": 3,
+    "title": "空心厚壁圆柱导体的恒定磁场（安培环路定律分区域求解）",
+    "q": "<p class=\"stem\">如图所示，一无限长空心厚壁直圆柱导体沿 z 轴放置，内半径为 a、外半径为 b，管壁截面上沿 +z 方向通有均匀分布的恒定总电流 I（周围为真空 μ<sub>0</sub>）。(1) 利用安培环路定律 ∮<sub>C</sub> B · dl = μ<sub>0</sub>I<sub>enc</sub>，求 r &lt; a、a ≤ r ≤ b 及 r &gt; b 三个区域的磁感应强度 B；(2) 验证 r = a 与 r = b 处的连续性，并简述恒定电场中 ∇ · J 与电场性质。</p>",
+    "fig": "<svg class=\"circuit-svg\" viewBox=\"0 0 486 226\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"题13 空心厚壁圆柱导体恒定磁场安培环路示意图\"><defs><marker id=\"ar-e13\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker><marker id=\"ab-e13\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1d4ed8\"/></marker><marker id=\"ak-e13\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#1e293b\"/></marker><marker id=\"ag-e13\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#0f7a55\"/></marker></defs><circle cx=\"190\" cy=\"112\" r=\"88\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/><circle cx=\"190\" cy=\"112\" r=\"66\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><circle cx=\"190\" cy=\"112\" r=\"48\" fill=\"none\" stroke=\"#0f7a55\" stroke-width=\"1.7\" stroke-dasharray=\"4,3\"/><circle cx=\"190\" cy=\"112\" r=\"30\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2.0\"/><circle cx=\"190\" cy=\"112\" r=\"2.8\" fill=\"#0f172a\"/><circle cx=\"190\" cy=\"56\" r=\"5.5\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/><circle cx=\"190\" cy=\"56\" r=\"2.0\" fill=\"#1d4ed8\"/><circle cx=\"190\" cy=\"168\" r=\"5.5\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/><circle cx=\"190\" cy=\"168\" r=\"2.0\" fill=\"#1d4ed8\"/><circle cx=\"134\" cy=\"112\" r=\"5.5\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/><circle cx=\"134\" cy=\"112\" r=\"2.0\" fill=\"#1d4ed8\"/><circle cx=\"246\" cy=\"112\" r=\"5.5\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/><circle cx=\"246\" cy=\"112\" r=\"2.0\" fill=\"#1d4ed8\"/><line x1=\"190\" y1=\"112\" x2=\"164\" y2=\"100\" stroke=\"#0f172a\" stroke-width=\"1.6\" stroke-linecap=\"round\" marker-end=\"url(#ak-e13)\"/><text x=\"178\" y=\"96\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">a</tspan></text><line x1=\"190\" y1=\"112\" x2=\"234\" y2=\"64\" stroke=\"#1d4ed8\" stroke-width=\"1.7\" stroke-linecap=\"round\" marker-end=\"url(#ab-e13)\"/><text x=\"228\" y=\"90\" text-anchor=\"start\" fill=\"#1d4ed8\" font-size=\"13\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\"><tspan font-style=\"italic\">b</tspan></text><text x=\"304\" y=\"62\" text-anchor=\"start\" fill=\"#1d4ed8\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">管壁均匀恒定电流 I (⊙ +z)</text><text x=\"304\" y=\"96\" text-anchor=\"start\" fill=\"#475569\" font-size=\"12.5\" font-weight=\"600\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">管内空腔：r &lt; a</text><text x=\"304\" y=\"128\" text-anchor=\"start\" fill=\"#0f7a55\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">导体壁内：a ≤ r ≤ b</text><text x=\"304\" y=\"160\" text-anchor=\"start\" fill=\"#dc2626\" font-size=\"12.5\" font-weight=\"700\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">管外空间：r &gt; b</text><text x=\"190\" y=\"214\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"12\" font-weight=\"500\" font-family=\"'Times New Roman', 'PingFang SC', 'Microsoft YaHei', serif\">无限长空心厚壁圆柱导体横截面与安培环路</text></svg>",
+    "steps": [
+      "(1) 由无限长轴对称性与右手螺旋定则，磁感应强度沿周向且仅与 r 有关：B = B<sub>φ</sub>(r)e<sub>φ</sub>。取半径为 r 的同轴圆形安培环路，环路积分为 ∮<sub>C</sub> B · dl = 2πr B<sub>φ</sub>(r)。",
+      "<strong>区域一（管内空腔 r &lt; a）</strong>：安培环路不包围任何电流，I<sub>enc</sub> = 0 ⇒ <strong>B = 0</strong>。",
+      "<strong>区域二（管壁内 a ≤ r ≤ b）</strong>：电流密度 J = I / [π(b² − a²)]，环路包围面积为 π(r² − a²)，故 I<sub>enc</sub> = I(r² − a²)/(b² − a²)。由 2πr B<sub>φ</sub> = μ<sub>0</sub>I<sub>enc</sub> 得：<strong>B = {μ<sub>0</sub>I(r² − a²) / [2πr(b² − a²)]}e<sub>φ</sub></strong>。",
+      "<strong>区域三（管外空间 r &gt; b）</strong>：环路包围全部电流 I<sub>enc</sub> = I ⇒ 2πr B<sub>φ</sub> = μ<sub>0</sub>I ⇒ <strong>B = [μ<sub>0</sub>I / (2πr)]e<sub>φ</sub></strong>。",
+      "(2) <strong>连续性验证</strong>：r = a 时区域二得 0，与区域一连续；r = b 时区域二得 μ<sub>0</sub>I/(2πb)，与区域三连续。补充概念：恒定电流产生恒定磁场；在恒定电场中，电流密度散度 <strong>∇ · J = 0</strong>（无散场），电场仍为<strong>保守场</strong>（∇ × E = 0）。"
+    ],
+    "ans": "<p>(1) r &lt; a 时 B = 0；a ≤ r ≤ b 时 B = {μ<sub>0</sub>I(r²−a²)/[2πr(b²−a²)]}e<sub>φ</sub>；r &gt; b 时 B = [μ<sub>0</sub>I/(2πr)]e<sub>φ</sub>；(2) r = a、b 处均连续；恒定电场中 ∇ · J = 0，E 为保守场。</p>",
+    "note": "导体内包围电流按<strong>有效导电截面积之比</strong>计算：空心厚壁管是 (r² − a²)/(b² − a²)，切忌直接套用实心圆柱的 r²/b²！此外在均匀线性各向同性磁介质中，磁感应强度与磁场强度满足本构关系 <strong>B = μH</strong>（真空中 B = μ<sub>0</sub>H），分界面满足 B<sub>1n</sub> = B<sub>2n</sub>、H<sub>1t</sub> − H<sub>2t</sub> = J<sub>s</sub>。",
+    "exp": [
+      "考点：安培环路定律分区域求解、电流截面积占比、恒定场基本性质。",
+      "得分要点：三区域 B 表达式 7 分；连续性检验与恒定电场性质 3 分。",
+      "认知层次说明：L3 应用，全面覆盖恒定磁场安培定律与恒定电场核心概念。"
+    ],
+    "exp_html": "<li>考点：安培环路定律分区域求解、电流截面积占比、恒定场基本性质。</li><li>得分要点：三区域 B 表达式 7 分；连续性检验与恒定电场性质 3 分。</li><li>认知层次说明：L3 应用，全面覆盖恒定磁场安培定律与恒定电场核心概念。</li><li>常见失分点：空心管壁内忘记减去内圆面积 πa²，或漏写单位矢量 e<sub>φ</sub>。</li>",
+    "lib": "em",
+    "id": "em-13",
+    "new": true
   }
 ];
 
@@ -1653,7 +2282,8 @@ const MASTERY_KEY = "qa_mastery_v2";
 const PREF_KEY = "qa_prefs_v1";
 const CHAPTER_ORDER = {
   ode: ["第1章", "第2章", "第3章"],
-  ckt: ["第1·2章", "第2章", "第3章", "第5章", "第6章", "第7章", "第8章"]
+  ckt: ["第1·2章", "第2章", "第3章", "第4章", "第5章", "第6章", "第7章", "第8章"],
+  em: ["第1章 矢量分析", "第2章 静电场与边界", "第3章 恒定场"]
 };
 const MASTERY_FILTERS = [
   { key: "all", label: "全部" },
@@ -1675,11 +2305,13 @@ let revealed = loadJSON(STORE_KEY, {});
 let mastery = loadJSON(MASTERY_KEY, {});
 let prefs = loadJSON(PREF_KEY, { lib: "ode", view: "list" });
 
-let activeLib = prefs.lib === "ckt" ? "ckt" : "ode";
+let activeLib = ["ode", "ckt", "em"].includes(prefs.lib) ? prefs.lib : "ode";
 let viewMode = prefs.view === "single" ? "single" : "list";
 let activeChapter = "全部";
 let activeMastery = "all";
 let singleIndex = 0;
+let searchQuery = "";
+let resetConfirmTimer = null;
 
 function savePrefs(){
   saveJSON(PREF_KEY, { lib: activeLib, view: viewMode });
@@ -1697,10 +2329,17 @@ function matchesMastery(q, filterKey){
   if(filterKey === "unseen") return !revealed[q.id];
   return true;
 }
+function matchesSearch(q, kw){
+  if(!kw) return true;
+  const hay = (q.no + " " + q.title + " " + q.chapter + " " + q.type + " " + q.q).replace(/<[^>]+>/g, " ").toLowerCase();
+  return kw.split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
+}
 function filteredQuestions(){
+  const kw = searchQuery.trim().toLowerCase();
   return libQuestions().filter(q =>
     (activeChapter === "全部" || q.chapter === activeChapter) &&
-    matchesMastery(q, activeMastery)
+    matchesMastery(q, activeMastery) &&
+    matchesSearch(q, kw)
   );
 }
 function chaptersFor(lib){
@@ -1725,6 +2364,7 @@ function renderLibTabs(){
   });
   document.getElementById("heroOde").hidden = activeLib !== "ode";
   document.getElementById("heroCkt").hidden = activeLib !== "ckt";
+  document.getElementById("heroEm").hidden = activeLib !== "em";
   document.getElementById("listHeading").textContent = viewMode === "single" ? "单题专注模式" : "题目列表";
 }
 
@@ -1799,7 +2439,7 @@ function questionCard(q){
       q.steps.map(s => '<li>' + s + '</li>').join('') + '</ol></div>';
   }
   if(q.ans){
-    body += '<div class="ans-box"><div class="ans-title">' + (q.lib === "ckt" ? "✅ 答 · 最终答案" : "✅ 参考答案") + '</div>' + q.ans + '</div>';
+    body += '<div class="ans-box"><div class="ans-title">' + (q.lib === "ode" ? "✅ 参考答案" : "✅ 答 · 最终答案") + '</div>' + q.ans + '</div>';
   }
   if(q.note){
     body += '<div class="note-box"><div class="note-title">⚠️ 避坑提示</div><p>' + q.note + '</p></div>';
@@ -1808,7 +2448,7 @@ function questionCard(q){
     body += '<div class="exp-box"><div class="exp-title">📝 考点与评分要点</div><ul class="exp-list">' + q.exp_html + '</ul></div>';
   }
   body += rateBar(q);
-  const figHtml = q.fig ? '<figure class="fig" tabindex="0" role="button" title="点击放大查看电路图">' + q.fig + '<span class="zoom-badge" aria-hidden="true">点击放大</span></figure>' : "";
+  const figHtml = q.fig ? '<figure class="fig" tabindex="0" role="button" title="点击放大查看配图">' + q.fig + '<span class="zoom-badge" aria-hidden="true">点击放大</span></figure>' : "";
   return '<article class="qa-item" data-id="' + q.id + '">' +
     '<div class="qa-tags">' +
       '<span class="qa-no">Q' + q.no + '</span>' +
@@ -1983,6 +2623,11 @@ document.querySelectorAll("#libTabs .lib-tab").forEach(btn => {
     activeLib = btn.dataset.lib;
     activeChapter = "全部";
     activeMastery = "all";
+    searchQuery = "";
+    const si = document.getElementById("searchInput");
+    if(si) si.value = "";
+    const sc = document.getElementById("searchClearBtn");
+    if(sc) sc.hidden = true;
     singleIndex = 0;
     savePrefs();
     renderAll();
@@ -2024,12 +2669,76 @@ document.getElementById("hideAllBtn").addEventListener("click", () => {
   updateStats();
 });
 document.getElementById("printBtn").addEventListener("click", () => { window.print(); });
-document.getElementById("resetBtn").addEventListener("click", () => {
+const resetBtn = document.getElementById("resetBtn");
+function cancelResetConfirm(){
+  if(resetConfirmTimer){ clearTimeout(resetConfirmTimer); resetConfirmTimer = null; }
+  resetBtn.classList.remove("is-confirm");
+  resetBtn.textContent = "清空本库记录";
+}
+resetBtn.addEventListener("click", () => {
+  if(!resetBtn.classList.contains("is-confirm")){
+    resetBtn.classList.add("is-confirm");
+    resetBtn.textContent = "再点一次确认清空";
+    resetConfirmTimer = setTimeout(cancelResetConfirm, 3500);
+    return;
+  }
+  cancelResetConfirm();
   libQuestions().forEach(q => { delete revealed[q.id]; delete mastery[q.id]; });
   saveJSON(STORE_KEY, revealed);
   saveJSON(MASTERY_KEY, mastery);
   singleIndex = 0;
   renderAll();
+});
+
+document.getElementById("randomBtn").addEventListener("click", () => {
+  let pool = filteredQuestions();
+  if(!pool.length){
+    activeChapter = "全部"; activeMastery = "all"; searchQuery = "";
+    document.getElementById("searchInput").value = "";
+    document.getElementById("searchClearBtn").hidden = true;
+    pool = libQuestions();
+  }
+  const priority = pool.filter(q => mastery[q.id] === 1 || mastery[q.id] === 2 || !revealed[q.id]);
+  const pickFrom = priority.length ? priority : pool;
+  const chosen = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+  viewMode = "single";
+  savePrefs();
+  renderLibTabs();
+  renderChips();
+  renderMasteryChips();
+  const items = filteredQuestions();
+  const idx = items.findIndex(x => x.id === chosen.id);
+  singleIndex = idx >= 0 ? idx : 0;
+  renderList();
+  renderQgrid();
+  document.getElementById("singleNav").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+const searchInput = document.getElementById("searchInput");
+const searchClearBtn = document.getElementById("searchClearBtn");
+searchInput.addEventListener("input", () => {
+  searchQuery = searchInput.value;
+  searchClearBtn.hidden = !searchQuery.trim();
+  singleIndex = 0;
+  renderList();
+  renderQgrid();
+});
+searchClearBtn.addEventListener("click", () => {
+  searchQuery = "";
+  searchInput.value = "";
+  searchClearBtn.hidden = true;
+  singleIndex = 0;
+  renderList();
+  renderQgrid();
+  searchInput.focus();
+});
+
+const backToTop = document.getElementById("backToTop");
+window.addEventListener("scroll", () => {
+  backToTop.classList.toggle("is-visible", window.scrollY > 380);
+}, { passive: true });
+backToTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 // Keyboard shortcuts in single mode
@@ -2073,7 +2782,7 @@ document.addEventListener("keydown", function(e){
     const card = fig.closest(".qa-item");
     const q = card ? QUESTIONS.find(x => x.id === card.dataset.id) : null;
     const cap = fig.dataset.cap ? (" · " + fig.dataset.cap) : "";
-    modalTitle.textContent = q ? ("Q" + q.no + " · " + q.title + cap) : "电路图放大";
+    modalTitle.textContent = q ? ("Q" + q.no + " · " + q.title + cap) : "配图放大";
     const svg = fig.querySelector("svg");
     modalBody.innerHTML = svg ? cloneSvgSafe(svg) : "";
     modal.classList.add("open");
