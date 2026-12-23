@@ -32,7 +32,7 @@
     --shadow:0 6px 24px rgba(15,23,42,.055);
     --radius:15px;
     --sidebar-w:292px;
-    --drawer-w:460px;
+    --drawer-w:520px;
   }
   body[data-subject="ckt"]{
     --brand:#0f766e; --brand-2:#115e59; --brand-soft:#f0fdfa; --brand-ring:#99f6e4;
@@ -441,6 +441,9 @@
   .cheat-table th,.cheat-table td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
   .cheat-table th{background:#f8fafc;font-weight:700}
   .cheat-sec{font-size:13.5px;font-weight:800;color:var(--brand);margin:12px 0 6px}
+  .cheat-sub{font-size:12.5px;font-weight:800;color:var(--ink-2);margin:10px 0 4px}
+  .cheat-table.k2 td:first-child{width:28%}
+  .cheat-tip{display:block;margin-top:4px;color:#b45309;font-size:11.5px;font-weight:600}
 
   /* ====== MODALS (FIGURE ZOOM & BACKUP) ====== */
   .modal-backdrop{
@@ -647,19 +650,118 @@
     </div>
 
     <div id="cheat-em" hidden>
-      <div class="cheat-sec">1. 分界面边界条件与双介质电容</div>
-      <table class="cheat-table">
-        <thead><tr><th>场景</th><th>关键方程</th><th>高频陷阱</th></tr></thead>
+      <div class="cheat-sec">一、矢量分析与场论基础</div>
+      <table class="cheat-table k2">
+        <thead><tr><th>知识点</th><th>公式 / 结论与易错点</th></tr></thead>
         <tbody>
-          <tr><td><strong>理想介质界面</strong></td><td>E<sub>1t</sub> = E<sub>2t</sub>，D<sub>1n</sub> = D<sub>2n</sub> (ε<sub>1</sub>E<sub>1n</sub> = ε<sub>2</sub>E<sub>2n</sub>)</td><td>认清法向坐标；ε 越大 E<sub>n</sub> 越小</td></tr>
-          <tr><td><strong>有漏电双层介质</strong></td><td>J<sub>1n</sub> = J<sub>2n</sub> ⇒ σ<sub>1</sub>E<sub>1</sub> = σ<sub>2</sub>E<sub>2</sub>；界面 ρ<sub>s</sub> = D<sub>2</sub> − D<sub>1</sub></td><td>连续的是 J 不是 D！</td></tr>
-          <tr><td><strong>双介质电容</strong></td><td>左右并列：E 同（并联相加）；上下叠放：D 同（串联倒数）</td><td>界面平行/垂直 E 判断反了</td></tr>
-          <tr><td><strong>无旋与无散</strong></td><td>静电场：无旋有散 (∇×E=0)；恒定磁场：无散有旋 (∇·B=0)</td><td>把静电场错说成无散场</td></tr>
+          <tr><td><strong>点积与叉积</strong></td><td><b>a</b>·<b>b</b> = a<sub>x</sub>b<sub>x</sub> + a<sub>y</sub>b<sub>y</sub> + a<sub>z</sub>b<sub>z</sub> = 0（两矢量垂直）；<b>A</b>×<b>B</b> = 0（两矢量平行）。<span class="cheat-tip">叉积展开 y 分量自带负号：(<b>A</b>×<b>B</b>)<sub>y</sub> = A<sub>z</sub>B<sub>x</sub> − A<sub>x</sub>B<sub>z</sub> = −(A<sub>x</sub>B<sub>z</sub> − A<sub>z</sub>B<sub>x</sub>)。</span></td></tr>
+          <tr><td><strong>方向导数</strong></td><td>∂u/∂l = ∇u · <b>e</b><sub>l</sub>，其中 <b>e</b><sub>l</sub> = <b>l</b>/|<b>l</b>|。<span class="cheat-tip">结果是标量；梯度方向即变化率最大的方向。</span></td></tr>
+          <tr><td><strong>散度</strong></td><td>直角：∇·<b>F</b> = ∂F<sub>x</sub>/∂x + ∂F<sub>y</sub>/∂y + ∂F<sub>z</sub>/∂z<br>圆柱：∇·<b>B</b> = (1/r)∂(rB<sub>r</sub>)/∂r + (1/r)∂B<sub>φ</sub>/∂φ + ∂B<sub>z</sub>/∂z</td></tr>
+          <tr><td><strong>旋度（直角）</strong></td><td>循环顺序 x→y→z：<br>(∇×<b>F</b>)<sub>x</sub> = ∂F<sub>z</sub>/∂y − ∂F<sub>y</sub>/∂z<br>(∇×<b>F</b>)<sub>y</sub> = ∂F<sub>x</sub>/∂z − ∂F<sub>z</sub>/∂x<br>(∇×<b>F</b>)<sub>z</sub> = ∂F<sub>y</sub>/∂x − ∂F<sub>x</sub>/∂y<span class="cheat-tip">y 分量负号最易漏。</span></td></tr>
+          <tr><td><strong>两大恒等式</strong></td><td>∇×(∇φ) ≡ 0（梯度无旋）；∇·(∇×<b>A</b>) ≡ 0（旋度无散）。</td></tr>
+          <tr><td><strong>场型判别</strong></td><td>静电场：无旋有散（∇×<b>E</b> = 0，∇·<b>E</b> = ρ/ε ≠ 0）；恒定磁场：无散有旋（∇·<b>B</b> = 0）；恒定电流场：<b>J</b> 无散（∇·<b>J</b> = 0）。</td></tr>
+          <tr><td><strong>亥姆霍兹唯一性</strong></td><td>有限区域内确定矢量场，必须同时给定<b>散度、旋度和边界条件</b>。</td></tr>
+          <tr><td><strong>常用微元</strong></td><td>圆柱侧面：S = 2πrl；单位长度柱壳：dV = 2πr dr（<b>切勿漏 r</b>）。<br>球面面元：d<b>S</b> = <b>e</b><sub>r</sub> R² sinθ dθ dφ（θ∈[0,π]，φ∈[0,2π]）；球壳：dV = 4πr² dr。<span class="cheat-tip">单位立方体通量外法线：坐标 = 1 面取正，坐标 = 0 面取负。</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="cheat-sec">二、静电场与边界条件</div>
+      <div class="cheat-sub">2.1 基本方程与电位</div>
+      <table class="cheat-table k2">
+        <tbody>
+          <tr><td><strong>基本方程</strong></td><td>微分：∇×<b>E</b> = 0，∇·<b>D</b> = ρ<br>积分：∮<b>E</b>·d<b>l</b> = 0，∮<b>D</b>·d<b>S</b> = Q<sub>free</sub><span class="cheat-tip">高斯定理对 <b>D</b> 不含 1/ε。</span></td></tr>
+          <tr><td><strong>本构关系</strong></td><td><b>D</b> = ε<b>E</b> = ε<sub>0</sub>ε<sub>r</sub><b>E</b>，ε<sub>0</sub> ≈ 8.854×10<sup>−12</sup> F/m。</td></tr>
+          <tr><td><strong>电位与电场</strong></td><td><b>E</b> = −∇φ（电场线从高电位指向低电位）；U = ∫<b>E</b>·d<b>l</b>。<br>球坐标：E<sub>r</sub> = −∂φ/∂r，E<sub>θ</sub> = −(1/r)∂φ/∂θ（<b>勿漏 1/r</b>）。<br>分段电场求球内电位（φ(∞) = 0）：φ(r) = ∫<sub>r</sub><sup>a</sup><b>E</b><sub>in</sub>·d<b>l</b> + φ(a)。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cheat-sub">2.2 典型带电体的电场与电位</div>
+      <table class="cheat-table k2">
+        <tbody>
+          <tr><td><strong>有限长线电荷换元</strong></td><td>z′ = z − r cotθ ⇒ dz′ = (r/sin²θ)dθ，R = r/sinθ。</td></tr>
+          <tr><td><strong>无限长均匀带电圆柱面</strong><br>（半径 R，面密度 ρ<sub>s</sub>）</td><td>柱内 r &lt; R：<b>D</b> = 0，<b>E</b> = 0。<br>柱外 r &gt; R：<b>D</b> = (Rρ<sub>s</sub>/r)<b>e</b><sub>r</sub>，<b>E</b> = [Rρ<sub>s</sub>/(εr)]<b>e</b><sub>r</sub>。</td></tr>
+          <tr><td><strong>无限长线电荷</strong></td><td>ρ<sub>l</sub> = 2πRρ<sub>s</sub>；<b>E</b> = [ρ<sub>l</sub>/(2πε<sub>0</sub>r)]<b>e</b><sub>r</sub>。</td></tr>
+          <tr><td><strong>均匀带电圆环轴线</strong></td><td><b>E</b> = <b>e</b><sub>z</sub> · ρ<sub>l</sub> a z / [2ε<sub>0</sub>(a² + z²)<sup>3/2</sup>]。<span class="cheat-tip">分子保留 z，不加绝对值；z 可正可负。</span></td></tr>
+          <tr><td><strong>电偶极子远场</strong></td><td>1/r<sub>1</sub> − 1/r<sub>2</sub> ≈ (l cosθ)/r² ⇒ φ = q l cosθ/(4πε<sub>0</sub>r²) = (<b>p</b>·<b>r</b>)/(4πε<sub>0</sub>r³)。</td></tr>
+          <tr><td><strong>非均匀带电球体</strong><br>ρ(r) = ρ<sub>0</sub>(r/R)</td><td>球内 r ≤ R：Q(r) = ∫<sub>0</sub><sup>r</sup>ρ(r′)·4πr′²dr′ = πρ<sub>0</sub>r⁴/R ⇒ <b>E</b> = [ρ<sub>0</sub>r²/(4ε<sub>0</sub>R)]<b>e</b><sub>r</sub>（积分上限为变量 r）。<br>球外 r ≥ R：Q<sub>tot</sub> = πρ<sub>0</sub>R³ ⇒ <b>E</b> = [ρ<sub>0</sub>R³/(4ε<sub>0</sub>r²)]<b>e</b><sub>r</sub>。<span class="cheat-tip">无面电荷边界：E<sub>r</sub>(R<sup>−</sup>) = E<sub>r</sub>(R<sup>+</sup>)，φ(R<sup>−</sup>) = φ(R<sup>+</sup>)。</span></td></tr>
+          <tr><td><strong>同轴电缆</strong><br>内半径 a、外半径 b、电压 U</td><td><b>E</b>(r) = [U/(r ln(b/a))]<b>e</b><sub>r</sub>；最大场强在 r = a：E<sub>max</sub> = U/[a ln(b/a)]。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cheat-sub">2.3 泊松/拉普拉斯方程与分离变量</div>
+      <table class="cheat-table k2">
+        <tbody>
+          <tr><td><strong>泊松方程</strong></td><td>∇²φ = −ρ/ε<sub>0</sub>；一维：d²φ/dx² = −ρ(x)/ε<sub>0</sub>（<b>右侧自带负号</b>）。</td></tr>
+          <tr><td><strong>拉普拉斯方程</strong></td><td>∇²φ = 0。<br>平行板（下板 z = 0 接 U<sub>0</sub>，上板 z = d 接地）：φ(z) = U<sub>0</sub>(1 − z/d)，<b>E</b> = +(U<sub>0</sub>/d)<b>e</b><sub>z</sub>。</td></tr>
+          <tr><td><strong>直角坐标分离变量</strong></td><td>长方体五面接地：X(x) = sin(nπx/a)，Y(y) = sin(mπy/b)。<br>Z″ − γ²Z = 0 且 Z(0) = 0 ⇒ 只留 Z(z) = sinh(γz)；顶面 z = c 归一化写成 sinh(γz)/sinh(γc)。<br>无限长金属槽（y→+∞ 有界）：只保留指数衰减项 Y(y) = e<sup>−nπy/a</sup>。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cheat-sub">2.4 分界面边界条件</div>
+      <table class="cheat-table k2">
+        <tbody>
+          <tr><td><strong>理想介质界面</strong><br>(ρ<sub>s</sub> = 0，J<sub>s</sub> = 0)</td><td>E<sub>1t</sub> = E<sub>2t</sub>，D<sub>1n</sub> = D<sub>2n</sub>（即 ε<sub>1</sub>E<sub>1n</sub> = ε<sub>2</sub>E<sub>2n</sub>，ε 越大 E<sub>n</sub> 越小）。<br>磁场同形式：H<sub>1t</sub> = H<sub>2t</sub>，B<sub>1n</sub> = B<sub>2n</sub>。</td></tr>
+          <tr><td><strong>理想导体表面</strong></td><td>E<sub>1t</sub> = 0，B<sub>1n</sub> = 0，D<sub>1n</sub> = ρ<sub>s</sub>，H<sub>1t</sub> = J<sub>s</sub>（4 条）。<span class="cheat-tip">导体内场全为 0，表面电荷 ρ<sub>s</sub> = <b>n</b>·<b>D</b>。</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="cheat-sub">2.5 电容、双介质组合与静电能量</div>
+      <table class="cheat-table k2">
+        <tbody>
+          <tr><td><strong>电容定义与常见结构</strong></td><td>C = Q/U；平行板：C = εS/d；同轴电缆单位长度：C<sub>0</sub> = 2πε/ln(b/a)。</td></tr>
+          <tr><td><strong>双介质平行板（左右并列）</strong></td><td>界面平行 <b>E</b>：E<sub>1</sub> = E<sub>2</sub> = U/d，等效<b>并联</b> C = C<sub>1</sub> + C<sub>2</sub>。</td></tr>
+          <tr><td><strong>双介质平行板（上下叠放）</strong></td><td>界面垂直 <b>E</b>：D<sub>1</sub> = D<sub>2</sub>（ε<sub>1</sub>E<sub>1</sub> = ε<sub>2</sub>E<sub>2</sub>），U = E<sub>1</sub>d<sub>1</sub> + E<sub>2</sub>d<sub>2</sub>，等效<b>串联</b> 1/C = 1/C<sub>1</sub> + 1/C<sub>2</sub>。</td></tr>
+          <tr><td><strong>静电能量</strong></td><td>能量密度：w<sub>e</sub> = ½εE²；总储能：W<sub>e</sub> = ∫w<sub>e</sub>dV = ½CU² = q<sub>l</sub>²/(2C)（同轴线严格证明）。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cheat-sec">三、恒定电场（导电媒质）与静电比拟</div>
+      <table class="cheat-table k2">
+        <tbody>
+          <tr><td><strong>基本方程与欧姆定律</strong></td><td><b>J</b> = σ<b>E</b>，∇·<b>J</b> = 0，∇×<b>E</b> = 0。</td></tr>
+          <tr><td><strong>有漏电双层介质分界面</strong></td><td>法向电流密度连续：J<sub>1n</sub> = J<sub>2n</sub> ⇒ σ<sub>1</sub>E<sub>1</sub> = σ<sub>2</sub>E<sub>2</sub>。<br>界面积累自由面电荷：ρ<sub>s</sub> = D<sub>2n</sub> − D<sub>1n</sub>（按法向指向介质 2 记；ρ<sub>s1</sub> + ρ<sub>s</sub> + ρ<sub>s2</sub> = 0）。<span class="cheat-tip">连续的是 <b>J</b> 不是 <b>D</b>；ε<sub>1</sub>/σ<sub>1</sub> ≠ ε<sub>2</sub>/σ<sub>2</sub> 时 ρ<sub>s</sub> 必不为零。</span></td></tr>
+          <tr><td><strong>漏电导与接地电阻</strong></td><td>G = I/U，R = 1/G。<br>同心球电极（半径 a、b，电导率 σ）：<b>J</b>(r) = [I/(4πr²)]<b>e</b><sub>r</sub>，G = 4πσab/(b − a)，R = (b − a)/(4πσab)。</td></tr>
+          <tr><td><strong>静电—恒定场对偶</strong></td><td>G/C = σ/ε；同轴线单位长度漏电导：G<sub>coax</sub> = (σ/ε)C<sub>0</sub> = 2πσ/ln(b/a)。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cheat-sec">四、恒定磁场与电感</div>
+      <div class="cheat-sub">4.1 基本方程与典型载流结构</div>
+      <table class="cheat-table k2">
+        <tbody>
+          <tr><td><strong>基本方程</strong></td><td>∇·<b>B</b> = 0，<b>B</b> = μ<b>H</b>；∮<b>B</b>·d<b>l</b> = μ<sub>0</sub>I<sub>enc</sub>（或 ∮<b>H</b>·d<b>l</b> = I<sub>enc</sub>）。</td></tr>
+          <tr><td><strong>无限长直导线</strong></td><td>B = μ<sub>0</sub>I/(2πr)（毕奥–萨伐尔取 α<sub>1</sub> = π/2，α<sub>2</sub> = −π/2）。</td></tr>
+          <tr><td><strong>实心均匀载流圆柱内部</strong><br>(r ≤ a)</td><td>I<sub>enc</sub> = I(r²/a²) ⇒ B<sub>φ</sub> = μ<sub>0</sub>Ir/(2πa²)。</td></tr>
+          <tr><td><strong>空心厚壁圆柱导体</strong><br>内半径 a、外半径 b</td><td>r &lt; a：<b>B</b> = 0。<br>a ≤ r ≤ b：I<sub>enc</sub> = I(r² − a²)/(b² − a²) ⇒ <b>B</b> = [μ<sub>0</sub>I(r² − a²)/(2πr(b² − a²))]<b>e</b><sub>φ</sub>。<br>r &gt; b：<b>B</b> = [μ<sub>0</sub>I/(2πr)]<b>e</b><sub>φ</sub>。</td></tr>
+          <tr><td><strong>同轴线厚外导体内部</strong><br>(b ≤ r ≤ c，内外电流反向)</td><td>I<sub>enc</sub> = I(c² − r²)/(c² − b²)。</td></tr>
+          <tr><td><strong>开气隙环形铁芯螺线管</strong></td><td>B<sub>i</sub> = B<sub>g</sub> = B（磁通连续），H 跳变：H<sub>i</sub>(2πR − t) + H<sub>g</sub>t = NI。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cheat-sub">4.2 磁场能量与平行双导线自感</div>
+      <table class="cheat-table k2">
+        <tbody>
+          <tr><td><strong>磁场能量密度</strong></td><td>w<sub>m</sub> = B²/(2μ<sub>0</sub>)。</td></tr>
+          <tr><td><strong>单根导线单位长度内自感</strong></td><td>W<sub>mi1</sub> = ∫<sub>0</sub><sup>a</sup>[B<sub>i</sub>²/(2μ<sub>0</sub>)]·2πr dr = μ<sub>0</sub>I²/(16π) ⇒ L<sub>i1</sub> = μ<sub>0</sub>/(8π)。<br>两根总内自感：L<sub>i</sub> = 2L<sub>i1</sub> = μ<sub>0</sub>/(4π)。</td></tr>
+          <tr><td><strong>平行双导线外自感</strong><br>导线半径 a，间距 D ≫ a</td><td>Φ<sub>e</sub> = ∫<sub>a</sub><sup>D−a</sup>[μ<sub>0</sub>I/(2πx) + μ<sub>0</sub>I/(2π(D−x))]dx ≈ (μ<sub>0</sub>I/π)ln(D/a)。<br>⇒ L<sub>e</sub> ≈ (μ<sub>0</sub>/π)ln(D/a)。<span class="cheat-tip">两根导线内自感 ×2，别只算一根。</span></td></tr>
+          <tr><td><strong>单位长度总自感</strong></td><td>L = L<sub>i</sub> + L<sub>e</sub> ≈ μ<sub>0</sub>/(4π) + (μ<sub>0</sub>/π)ln(D/a)。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cheat-sec">五、时变电磁场与辐射基础</div>
+      <table class="cheat-table k2">
+        <tbody>
+          <tr><td><strong>法拉第电磁感应</strong><br>时变磁场中旋转线圈</td><td>设 B = B<sub>0</sub>sin(ωt)，转角 θ = ωt ⇒ Φ = ½B<sub>0</sub>hw sin(2ωt)。<br>感应电动势：ε = −dΦ/dt = −ωB<sub>0</sub>hw cos(2ωt)。<span class="cheat-tip">注意倍频 2ω。</span></td></tr>
+          <tr><td><strong>位移电流</strong></td><td><b>J</b><sub>d</sub> = ∂<b>D</b>/∂t；I<sub>d</sub> = ∬<sub>S</sub><b>J</b><sub>d</sub>·d<b>S</b>。<br>圆柱电容器 u(t) = U<sub>0</sub>sin(ωt)：I<sub>d</sub> = I<sub>c</sub> = C(du/dt) = [2πε<sub>0</sub>l/ln(b/a)]ωU<sub>0</sub>cos(ωt)（与半径 r 无关）。</td></tr>
+          <tr><td><strong>媒质导电性判据</strong></td><td>σ/(ωε) ≫ 1 ⇒ 良导体特性（传导电流占优）；σ/(ωε) ≪ 1 ⇒ 介质特性（位移电流占优）。</td></tr>
+          <tr><td><strong>坡印廷矢量</strong></td><td>瞬时：<b>S</b>(t) = <b>E</b>(t)×<b>H</b>(t)；平均：<b>S</b><sub>av</sub> = ½Re[<b>Ė</b>×<b>Ḣ</b>*]。<span class="cheat-tip">驻波场 <b>Ė</b> 与 <b>Ḣ</b> 相位差 90° ⇒ <b>Ė</b>×<b>Ḣ</b>* 为纯虚数 ⇒ <b>S</b><sub>av</sub> = 0，无净能流；z = λ/8 等处瞬时能流非零：sin(2kz)sin(2ωt)。</span></td></tr>
+          <tr><td><strong>垂直电流元远区场</strong><br>k = β = 2π/λ</td><td><b>Ė</b> = <b>e</b><sub>θ</sub> · j[60π I dl/(λr)]sinθ · e<sup>−jβr</sup><br><b>Ḣ</b> = <b>e</b><sub>φ</sub> · j[I dl/(2λr)]sinθ · e<sup>−jβr</sup></td></tr>
+          <tr><td><strong>平均能流密度</strong></td><td><b>S</b><sub>av</sub> = <b>e</b><sub>r</sub> · [15π I²(dl)²/(λ²r²)]sin²θ。</td></tr>
+          <tr><td><strong>总辐射功率</strong><br>∫<sub>0</sub><sup>π</sup>sin³θ dθ = 4/3</td><td>用电流峰值 I：P<sub>r</sub> = 40π²I²(dl/λ)²。<br>用电流有效值 I<sub>e</sub>：P<sub>r</sub> = 80π²I<sub>e</sub>²(dl/λ)²。<span class="cheat-tip">区分峰值 I 与有效值 I<sub>e</sub>，系数差 2 倍！</span></td></tr>
         </tbody>
       </table>
     </div>
-
-    <div id="cheat-ac">
+      <div id="cheat-ac">
       <div class="cheat-sec">1. 机械平移 / 旋转 / 电路（力-电压类比）s 域阻抗</div>
       <table class="cheat-table">
         <thead><tr><th>物理作用</th><th>平移 (x, f)</th><th>旋转 (θ, T)</th><th>电路 (q, v)</th><th>s 域阻抗</th></tr></thead>
